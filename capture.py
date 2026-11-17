@@ -41,22 +41,24 @@ try:
     target=Path('C:/TutorialTrial/7-Zip')
     completed=False
     for step in range(10):
-        ws=[x for x in Desktop(backend='win32').windows() if x.is_visible() and x.window_text()=='7-Zip 26.06']
+        ws=[x for x in Desktop(backend='win32').windows() if x.is_visible() and '7-Zip 26.06' in x.window_text()]
         if not ws:break
         w=ws[0];w.set_focus();snap('wizard-%02d'%step)
-        ui=Desktop(backend='uia').window(title='7-Zip 26.06')
+        ui=Desktop(backend='uia').window(handle=w.handle)
         controls=[{'text':c.window_text(),'type':c.element_info.control_type,'id':c.element_info.automation_id} for c in ui.descendants()]
         log.append({'wizard_step':step,'controls':controls})
         text=' '.join(c['text'] for c in controls).lower()
-        if 'destination' in text or 'install to' in text or 'installation folder' in text:
+        if 'destination' in text or 'install to' in text or 'installation folder' in text or 'choose install location' in text:
             edits=w.descendants(class_name='Edit')
             if len(edits)!=1:break
             edits[0].set_edit_text(str(target));snap('destination-selected')
-            w.child_window(control_id=1,class_name='Button').click_input();time.sleep(1)
+            w.child_window(control_id=1,class_name='Button').click_input();time.sleep(2)
         elif 'ready to install' in text or 'ready to begin' in text:
             w.child_window(control_id=1,class_name='Button').click_input();time.sleep(7)
         elif 'completing' in text or 'successfully installed' in text or 'installation complete' in text:
             snap('installation-complete');completed=True;break
+        elif 'installing' in text or 'extracting' in text:
+            time.sleep(5)
         else:break
     log.append({'completion_page_seen':completed,'target_exists':(target/'7zFM.exe').exists()})
     if completed and (target/'7zFM.exe').exists():
