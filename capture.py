@@ -43,7 +43,7 @@ try:
     for step in range(10):
         ws=[x for x in Desktop(backend='win32').windows() if x.is_visible() and '7-Zip 26.06' in x.window_text()]
         if not ws:break
-        w=ws[0];w.set_focus();snap('wizard-%02d'%step)
+        w=app.window(handle=ws[0].handle);w.set_focus();snap('wizard-%02d'%step)
         ui=Desktop(backend='uia').window(handle=w.handle)
         controls=[{'text':c.window_text(),'type':c.element_info.control_type,'id':c.element_info.automation_id} for c in ui.descendants()]
         log.append({'wizard_step':step,'controls':controls})
