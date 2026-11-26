@@ -91,19 +91,27 @@ try:
             if app: break
     L("app window: " + (app.window_text() if app else "none"))
     if app:
-        time.sleep(25)
         try: app.maximize()
         except Exception: pass
+        for k in range(40):
+            time.sleep(4)
+            n = len(app.descendants(control_type="DataItem")) + len(app.descendants(control_type="ListItem"))
+            L(f"wait list {k}: items={n}")
+            if n > 5:
+                break
         time.sleep(3)
-        shot(app, "main")
+        shot(app, "main-list")
         dump(app, "main")
-        for c in app.descendants():
-            try:
-                tx = c.window_text().lower()
-                if tx in ("settings", "options", "language"):
-                    L("candidate " + tx + " " + str(c.element_info.control_type))
-            except Exception:
-                pass
-
+        try:
+            app.child_window(title="Settings", control_type="Button").click_input()
+            time.sleep(4)
+            for w in d.windows():
+                L("after settings: " + w.window_text())
+            sw = find(["Settings", "Properties", "Options"])
+            if sw:
+                shot(sw, "settings")
+                dump(sw, "settings")
+        except Exception as e:
+            L("settings err " + repr(e))
 except Exception:
     L('EXC ' + traceback.format_exc())
