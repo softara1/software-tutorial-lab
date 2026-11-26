@@ -103,16 +103,36 @@ try:
         shot(app, "main-list")
         dump(app, "main")
         try:
-            sb = [c for c in app.descendants(control_type="Button") if c.window_text() == "Settings"][0]
-            sb.click_input()
-            time.sleep(4)
-            for w in d.windows():
-                L("after settings: " + w.window_text())
-            sw = find(["Settings", "Properties", "Options"])
-            if sw:
-                shot(sw, "settings")
-                dump(sw, "settings")
+            cb = [c for c in app.descendants(control_type="ComboBox") if c.element_info.automation_id == "comboBoxLanguage"][0]
+            cb.expand(); time.sleep(2)
+            names = []
+            for it in app.descendants(control_type="ListItem"):
+                names.append(it.window_text())
+            L("language items: " + repr(names[:80]))
+            shot(app, "language-list")
+            cb.collapse()
+            target = [n for n in names if "arab" in n.lower() or "العر" in n]
+            L("arabic candidates: " + repr(target))
+            if target:
+                cb.select(target[0]); time.sleep(1)
+                shot(app, "language-selected")
+                ap = [c for c in app.descendants(control_type="Button") if c.element_info.automation_id == "buttonLanguageApply"][0]
+                ap.click_input()
+                time.sleep(20)
+                app2 = None
+                for k in range(60):
+                    app2 = find(["Bulk Crap", "BCU", "\u0645\u0646\u0638"]) 
+                    if app2 and app2.window_text() != "": break
+                    time.sleep(3)
+                L("after apply windows: " + repr([w.window_text() for w in d.windows()]))
+                if app2:
+                    time.sleep(40)
+                    try: app2.maximize()
+                    except Exception: pass
+                    time.sleep(3)
+                    shot(app2, "arabic-ui")
+                    dump(app2, "arabic")
         except Exception as e:
-            L("settings err " + repr(e))
+            L("lang err " + repr(e))
 except Exception:
     L('EXC ' + traceback.format_exc())
