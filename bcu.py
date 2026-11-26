@@ -93,17 +93,18 @@ try:
     if app:
         try: app.maximize()
         except Exception: pass
-        for k in range(40):
+        for k in range(100):
             time.sleep(4)
-            n = len(app.descendants(control_type="DataItem")) + len(app.descendants(control_type="ListItem"))
-            L(f"wait list {k}: items={n}")
-            if n > 5:
+            n = len(app.descendants(control_type="ProgressBar"))
+            L(f"wait scan {k}: progressbars={n}")
+            if n == 0:
                 break
         time.sleep(3)
         shot(app, "main-list")
         dump(app, "main")
         try:
-            app.child_window(title="Settings", control_type="Button").click_input()
+            sb = [c for c in app.descendants(control_type="Button") if c.window_text() == "Settings"][0]
+            sb.click_input()
             time.sleep(4)
             for w in d.windows():
                 L("after settings: " + w.window_text())
