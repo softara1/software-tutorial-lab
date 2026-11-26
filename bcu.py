@@ -143,17 +143,22 @@ try:
                     time.sleep(3)
                     shot(app2, "ar-wizard-1")
                     fb = None
-                    for page in range(8):
-                        try:
-                            fin = [c for c in app2.descendants(control_type="Button") if c.element_info.automation_id == "buttonFinish" and c.is_visible()]
-                            nxt = [c for c in app2.descendants(control_type="Button") if c.element_info.automation_id == "buttonNext" and c.is_visible()]
-                            if fin:
-                                shot(app2, "ar-wizard-last")
-                                fin[0].click_input(); L("clicked finish wizard"); break
-                            if nxt:
-                                nxt[0].click_input(); time.sleep(2); shot(app2, f"ar-wizard-p{page+2}")
-                        except Exception as e:
-                            L("wizard err " + repr(e)); break
+                    def pressbtn(aid):
+                        for c in app2.descendants(control_type="Button"):
+                            if c.element_info.automation_id == aid:
+                                try:
+                                    c.invoke(); return True
+                                except Exception as e:
+                                    try:
+                                        c.click_input(); return True
+                                    except Exception as e2:
+                                        L("press err " + aid + " " + repr(e2))
+                        return False
+                    for page in range(5):
+                        ok = pressbtn("buttonNext"); L(f"wizard next {page}: {ok}")
+                        time.sleep(2); shot(app2, f"ar-wizard-p{page+2}")
+                    L("wizard finish: " + str(pressbtn("buttonFinish")))
+                    time.sleep(3)
                     time.sleep(3)
                     try: app2.maximize()
                     except Exception: pass
@@ -170,10 +175,13 @@ try:
                         btns[5].click_input()
                         L("clicked uninstall button")
                         seen = set()
-                        for k in range(30):
+                        for k in range(24):
                             time.sleep(5)
                             ws = [w for w in d.windows() if w.window_text() not in ("Taskbar", "Program Manager") and not w.window_text().startswith("C:\\")]
                             names = [w.window_text() for w in ws]
+                            try:
+                                if k % 3 == 0: ImageGrab.grab().save(f"evidence/shots/fs-{k:02d}.png")
+                            except Exception as e: L("fs err " + repr(e))
                             L(f"uninst {k}: windows={names!r} exists={os.path.exists(r'C:/Program Files/7-Zip')}")
                             for w in ws:
                                 key = w.window_text()
