@@ -211,11 +211,25 @@ try:
                         L("clicked uninstall button")
                         time.sleep(6)
                         dump(app2, "uninst-dialog-1")
-                        for page in range(30):
+                        for page in range(24):
                             time.sleep(4)
                             shot(app2, f"uw-p{page+1}")
                             try: ImageGrab.grab().save(f"evidence/shots/fsuw-{page+1:02d}.png")
                             except Exception: pass
+                            try:
+                                for w in d.windows():
+                                    t = w.window_text()
+                                    if t.endswith("Uninstall") and "Bulk" not in t and t != "":
+                                        shot(w, "vendor-uninstaller")
+                                        L("vendor dialog: " + t + " buttons=" + repr([(b.window_text(), b.element_info.automation_id) for b in w.descendants(control_type="Button")]))
+                                        for b in w.descendants(control_type="Button"):
+                                            if b.window_text() == "Uninstall":
+                                                try: b.invoke()
+                                                except Exception: b.click_input()
+                                                L("clicked vendor Uninstall"); break
+                                        time.sleep(10)
+                            except Exception as e:
+                                L("vendor err " + repr(e))
                             bl = []
                             for c in app2.descendants(control_type="Button"):
                                 try:
