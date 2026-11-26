@@ -209,6 +209,37 @@ try:
                         L("toolbar buttons: " + repr([b.window_text() for b in btns]))
                         btns[5].click_input()
                         L("clicked uninstall button")
+                        time.sleep(6)
+                        dump(app2, "uninst-dialog-1")
+                        for page in range(10):
+                            time.sleep(4)
+                            shot(app2, f"uw-p{page+1}")
+                            try: ImageGrab.grab().save(f"evidence/shots/fsuw-{page+1:02d}.png")
+                            except Exception: pass
+                            bl = []
+                            for c in app2.descendants(control_type="Button"):
+                                try:
+                                    if c.is_visible():
+                                        bl.append((c.window_text(), c.element_info.automation_id, c.is_enabled()))
+                                except Exception: pass
+                            L(f"uw page {page+1} buttons: " + repr(bl[:25]))
+                            L(f"uw exists7zip={os.path.exists(r'C:/Program Files/7-Zip')}")
+                            pick = [b for b in bl if b[2] and b[1] in ("buttonNext", "buttonContinue", "buttonBegin", "buttonStart", "buttonFinish", "buttonClose")]
+                            L("uw pick " + repr(pick))
+                            if not pick:
+                                pick = [b for b in bl if b[2] and any(w in b[0] for w in ("\u0627\u0633\u062a\u0645\u0631\u0627\u0631", "Continue", "Next", "\u0627\u0628\u062f\u0623", "Begin", "Start", "\u0627\u0646\u0647\u0627\u0621", "Finish", "\u0625\u0646\u0647\u0627\u0621"))]
+                            if not pick: break
+                            for c in app2.descendants(control_type="Button"):
+                                if c.is_visible() and c.window_text() == pick[0][0] and c.element_info.automation_id == pick[0][1]:
+                                    try: c.invoke()
+                                    except Exception: c.click_input()
+                                    break
+                            time.sleep(8)
+                        for k2 in range(12):
+                            time.sleep(15)
+                            L(f"uw wait {k2}: exists7zip={os.path.exists(r'C:/Program Files/7-Zip')}")
+                            try: ImageGrab.grab().save(f"evidence/shots/fsw-{k2:02d}.png")
+                            except Exception: pass
                         seen = set()
                         for k in range(24):
                             time.sleep(5)
