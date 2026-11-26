@@ -159,6 +159,16 @@ try:
                         time.sleep(2); shot(app2, f"ar-wizard-p{page+2}")
                     L("wizard finish: " + str(pressbtn("buttonFinish")))
                     time.sleep(3)
+                    time.sleep(5)
+                    try:
+                        from pywinauto import mouse
+                        r = app2.rectangle()
+                        shot(app2, "ar-popup-before")
+                        mouse.click(coords=(r.left + 347, r.top + 494))
+                        time.sleep(2)
+                        L("popup click at " + repr((r.left, r.top)))
+                    except Exception as e:
+                        L("popup err " + repr(e))
                     time.sleep(3)
                     try: app2.maximize()
                     except Exception: pass
