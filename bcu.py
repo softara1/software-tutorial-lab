@@ -121,7 +121,7 @@ try:
                 time.sleep(20)
                 app2 = None
                 for k in range(60):
-                    app2 = find(["Bulk Crap", "BCU", "\u0645\u0646\u0638"]) 
+                    app2 = find(["Bulk Crap", "BCU", "v6.3"]) 
                     if app2 and app2.window_text() != "": break
                     time.sleep(3)
                 L("after apply windows: " + repr([w.window_text() for w in d.windows()]))
@@ -130,7 +130,7 @@ try:
                     L("relaunched exe manually")
                     for k in range(40):
                         time.sleep(3)
-                        app2 = find(["Bulk Crap", "BCU", "\u0645\u0646\u0638"])
+                        app2 = find(["Bulk Crap", "BCU", "v6.3"])
                         if app2: break
                     L("after relaunch windows: " + repr([w.window_text() for w in d.windows()]))
                 if app2:
