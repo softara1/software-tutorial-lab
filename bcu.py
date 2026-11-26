@@ -211,7 +211,7 @@ try:
                         L("clicked uninstall button")
                         time.sleep(6)
                         dump(app2, "uninst-dialog-1")
-                        for page in range(24):
+                        for page in range(16):
                             time.sleep(4)
                             shot(app2, f"uw-p{page+1}")
                             try: ImageGrab.grab().save(f"evidence/shots/fsuw-{page+1:02d}.png")
