@@ -25,7 +25,7 @@ def shot(w, tag):
 def find(prefixes):
     for w in d.windows():
         t = w.window_text()
-        if any(t.startswith(p) for p in prefixes):
+        if any(p in t for p in prefixes):
             return w
     return None
 def dump(w, name):
@@ -42,8 +42,9 @@ for w in d.windows():
 subprocess.Popen(["setup.exe"])
 time.sleep(5)
 for step in range(25):
-    w = find(["Select Setup Language", "Setup - BCU"])
+    w = find(["Select Setup Language", "Setup - BCU", "BCUninstaller 6"])
     if w is None:
+        L("no setup window; titles=" + repr([x.window_text() for x in d.windows()]))
         time.sleep(2)
         if step > 8 and os.path.exists(r"C:\Program Files\BCUninstaller\BCUninstaller.exe"):
             break
