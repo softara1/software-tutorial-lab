@@ -140,11 +140,50 @@ try:
                         L(f"wait scan2 {k}: progressbars={n2}")
                         if n2 == 0 and k > 3:
                             break
+                    time.sleep(3)
+                    shot(app2, "ar-wizard-1")
+                    fb = None
+                    for page in range(8):
+                        try:
+                            fin = [c for c in app2.descendants(control_type="Button") if c.element_info.automation_id == "buttonFinish" and c.is_visible()]
+                            nxt = [c for c in app2.descendants(control_type="Button") if c.element_info.automation_id == "buttonNext" and c.is_visible()]
+                            if fin:
+                                shot(app2, "ar-wizard-last")
+                                fin[0].click_input(); L("clicked finish wizard"); break
+                            if nxt:
+                                nxt[0].click_input(); time.sleep(2); shot(app2, f"ar-wizard-p{page+2}")
+                        except Exception as e:
+                            L("wizard err " + repr(e)); break
+                    time.sleep(3)
                     try: app2.maximize()
                     except Exception: pass
                     time.sleep(3)
-                    shot(app2, "arabic-ui")
-                    dump(app2, "arabic")
+                    shot(app2, "arabic-main")
+                    dump(app2, "arabic-main")
+                    try:
+                        item = [c for c in app2.descendants(control_type="ListItem") if c.window_text().startswith("7-Zip 26")][0]
+                        item.click_input(); time.sleep(2)
+                        shot(app2, "ar-selected-7zip")
+                        tb = [c for c in app2.descendants(control_type="ToolBar") if c.element_info.automation_id == "toolStrip"][0]
+                        btns = [c for c in tb.children() if c.element_info.control_type == "Button"]
+                        L("toolbar buttons: " + repr([b.window_text() for b in btns]))
+                        btns[5].click_input()
+                        L("clicked uninstall button")
+                        seen = set()
+                        for k in range(30):
+                            time.sleep(5)
+                            ws = [w for w in d.windows() if w.window_text() not in ("Taskbar", "Program Manager") and not w.window_text().startswith("C:\\")]
+                            names = [w.window_text() for w in ws]
+                            L(f"uninst {k}: windows={names!r} exists={os.path.exists(r'C:/Program Files/7-Zip')}")
+                            for w in ws:
+                                key = w.window_text()
+                                if key not in seen and key != app2.window_text():
+                                    seen.add(key); shot(w, f"uninst-{len(seen)}")
+                                    try:
+                                        L("buttons: " + repr([(b.window_text(), b.element_info.automation_id) for b in w.descendants(control_type="Button")][:20]))
+                                    except Exception as e: L("btn err " + repr(e))
+                    except Exception:
+                        L("uninstall err " + traceback.format_exc())
         except Exception as e:
             L("lang err " + repr(e))
 except Exception:
