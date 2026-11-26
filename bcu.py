@@ -111,7 +111,7 @@ try:
             L("language items: " + repr(names[:80]))
             shot(app, "language-list")
             cb.collapse()
-            target = [n for n in names if "arab" in n.lower() or "العر" in n]
+            target = [n for n in names if "Saudi Arabia" in n and "Arab" in n] or [n for n in names if "arab" in n.lower()]
             L("arabic candidates: " + repr(target))
             if target:
                 cb.select(target[0]); time.sleep(1)
@@ -125,6 +125,14 @@ try:
                     if app2 and app2.window_text() != "": break
                     time.sleep(3)
                 L("after apply windows: " + repr([w.window_text() for w in d.windows()]))
+                if app2 is None or not app2.window_text():
+                    subprocess.Popen([exe])
+                    L("relaunched exe manually")
+                    for k in range(40):
+                        time.sleep(3)
+                        app2 = find(["Bulk Crap", "BCU", "\u0645\u0646\u0638"])
+                        if app2: break
+                    L("after relaunch windows: " + repr([w.window_text() for w in d.windows()]))
                 if app2:
                     time.sleep(40)
                     try: app2.maximize()
