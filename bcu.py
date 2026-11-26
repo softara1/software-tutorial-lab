@@ -134,7 +134,12 @@ try:
                         if app2: break
                     L("after relaunch windows: " + repr([w.window_text() for w in d.windows()]))
                 if app2:
-                    time.sleep(40)
+                    for k in range(100):
+                        time.sleep(4)
+                        n2 = len(app2.descendants(control_type="ProgressBar"))
+                        L(f"wait scan2 {k}: progressbars={n2}")
+                        if n2 == 0 and k > 3:
+                            break
                     try: app2.maximize()
                     except Exception: pass
                     time.sleep(3)
