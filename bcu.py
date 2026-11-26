@@ -177,8 +177,33 @@ try:
                     dump(app2, "arabic-main")
                     try:
                         item = [c for c in app2.descendants(control_type="ListItem") if c.window_text().startswith("7-Zip 26")][0]
-                        item.click_input(); time.sleep(2)
+                        def issel():
+                            try:
+                                return bool(item.iface_selection_item.CurrentIsSelected)
+                            except Exception as e:
+                                L("issel err " + repr(e)); return None
+                        L("item rect " + repr(item.rectangle()) + " selected0=" + repr(issel()))
+                        okSel = False; vals = []
+                        for meth in ("subitem", "select", "click", "keys"):
+                            try:
+                                if meth == "subitem":
+                                    sub = [c for c in item.descendants() if c.element_info.automation_id == "ListViewSubItem-0"]
+                                    (sub[0] if sub else item).click_input()
+                                elif meth == "select":
+                                    item.iface_selection_item.Select()
+                                elif meth == "click":
+                                    item.click_input()
+                                else:
+                                    item.set_focus(); item.type_keys("{SPACE}")
+                            except Exception as e:
+                                L(f"sel {meth} err " + repr(e))
+                            time.sleep(1.5)
+                            v = issel(); L(f"sel {meth}: {v}"); vals.append(v)
+                            if v: okSel = True; break
                         shot(app2, "ar-selected-7zip")
+                        L("selection verified: " + str(okSel))
+                        if not okSel and any(x is not None for x in vals):
+                            raise RuntimeError("selection not verified; not clicking uninstall")
                         tb = [c for c in app2.descendants(control_type="ToolBar") if c.element_info.automation_id == "toolStrip"][0]
                         btns = [c for c in tb.children() if c.element_info.control_type == "Button"]
                         L("toolbar buttons: " + repr([b.window_text() for b in btns]))
