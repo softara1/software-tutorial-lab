@@ -40,6 +40,11 @@ for w in d.windows():
         try: w.minimize()
         except Exception as e: L("min err " + str(e))
 import traceback
+def en(b):
+    try:
+        return b.is_enabled()
+    except Exception:
+        return True
 try:
     subprocess.Popen(["setup.exe"])
     time.sleep(5)
@@ -61,8 +66,8 @@ try:
         clicked = False
         for b in w.descendants(control_type="Button"):
             tx = b.window_text().replace("&", "").strip().lower()
-            L("  btn " + tx + " enabled=" + str(b.is_enabled()))
-            if not clicked and tx in ("ok", "next >", "next", "install", "finish") and b.is_enabled():
+            L("  btn " + tx + " enabled=" + str(en(b)))
+            if not clicked and tx in ("ok", "next >", "next", "install", "finish") and en(b):
                 b.click_input(); clicked = True
                 L("  clicked " + tx)
                 if tx == "finish":
