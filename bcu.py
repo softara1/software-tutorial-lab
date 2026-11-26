@@ -39,61 +39,66 @@ for w in d.windows():
     if "hosted-compute-agent" in w.window_text() or "GitHub" in w.window_text():
         try: w.minimize()
         except Exception as e: L("min err " + str(e))
-subprocess.Popen(["setup.exe"])
-time.sleep(5)
-for step in range(25):
-    w = find(["Select Setup Language", "Setup - BCU", "BCUninstaller 6"])
-    if w is None:
-        L("no setup window; titles=" + repr([x.window_text() for x in d.windows()]))
-        time.sleep(2)
-        if step > 8 and os.path.exists(r"C:\Program Files\BCUninstaller\BCUninstaller.exe"):
+import traceback
+try:
+    subprocess.Popen(["setup.exe"])
+    time.sleep(5)
+    for step in range(25):
+        w = find(["Select Setup Language", "Setup - BCU", "BCUninstaller 6"])
+        if w is None:
+            L("no setup window; titles=" + repr([x.window_text() for x in d.windows()]))
+            time.sleep(2)
+            if step > 8 and os.path.exists(r"C:\Program Files\BCUninstaller\BCUninstaller.exe"):
+                break
+            continue
+        time.sleep(1)
+        title = w.window_text()
+        shot(w, "setup")
+        L(f"step {step}: {title}")
+        for r in w.descendants(control_type="RadioButton"):
+            if r.window_text().lower().startswith("i accept"):
+                r.click_input(); time.sleep(1); shot(w, "setup-accepted")
+        clicked = False
+        for b in w.descendants(control_type="Button"):
+            tx = b.window_text().replace("&", "").strip().lower()
+            L("  btn " + tx + " enabled=" + str(b.is_enabled()))
+            if not clicked and tx in ("ok", "next >", "next", "install", "finish") and b.is_enabled():
+                b.click_input(); clicked = True
+                L("  clicked " + tx)
+                if tx == "finish":
+                    time.sleep(3)
+        if not clicked:
+            time.sleep(3)
+        time.sleep(3)
+        if os.path.exists(r"C:\Program Files\BCUninstaller\BCUninstaller.exe") and find(["Setup - BCU"]) is None:
             break
-        continue
-    time.sleep(1)
-    title = w.window_text()
-    shot(w, "setup")
-    L(f"step {step}: {title}")
-    for r in w.descendants(control_type="RadioButton"):
-        if r.window_text().lower().startswith("i accept"):
-            r.click_input(); time.sleep(1); shot(w, "setup-accepted")
-    clicked = False
-    for b in w.descendants(control_type="Button"):
-        tx = b.window_text().replace("&", "").strip().lower()
-        L("  btn " + tx + " enabled=" + str(b.is_enabled()))
-        if not clicked and tx in ("ok", "next >", "next", "install", "finish") and b.is_enabled():
-            b.click_input(); clicked = True
-            L("  clicked " + tx)
-            if tx == "finish":
-                time.sleep(3)
-    if not clicked:
+    time.sleep(5)
+    exe = r"C:\Program Files\BCUninstaller\BCUninstaller.exe"
+    L("exe exists " + str(os.path.exists(exe)))
+    if not os.path.exists(exe):
+        sys.exit(0)
+    app = find(["Bulk Crap Uninstaller", "BCU"])
+    if app is None:
+        subprocess.Popen([exe])
+        for i in range(30):
+            time.sleep(3)
+            app = find(["Bulk Crap Uninstaller", "BCU"])
+            if app: break
+    L("app window: " + (app.window_text() if app else "none"))
+    if app:
+        time.sleep(25)
+        try: app.maximize()
+        except Exception: pass
         time.sleep(3)
-    time.sleep(3)
-    if os.path.exists(r"C:\Program Files\BCUninstaller\BCUninstaller.exe") and find(["Setup - BCU"]) is None:
-        break
-time.sleep(5)
-exe = r"C:\Program Files\BCUninstaller\BCUninstaller.exe"
-L("exe exists " + str(os.path.exists(exe)))
-if not os.path.exists(exe):
-    sys.exit(0)
-app = find(["Bulk Crap Uninstaller", "BCU"])
-if app is None:
-    subprocess.Popen([exe])
-    for i in range(30):
-        time.sleep(3)
-        app = find(["Bulk Crap Uninstaller", "BCU"])
-        if app: break
-L("app window: " + (app.window_text() if app else "none"))
-if app:
-    time.sleep(25)
-    try: app.maximize()
-    except Exception: pass
-    time.sleep(3)
-    shot(app, "main")
-    dump(app, "main")
-    for c in app.descendants():
-        try:
-            tx = c.window_text().lower()
-            if tx in ("settings", "options", "language"):
-                L("candidate " + tx + " " + str(c.element_info.control_type))
-        except Exception:
-            pass
+        shot(app, "main")
+        dump(app, "main")
+        for c in app.descendants():
+            try:
+                tx = c.window_text().lower()
+                if tx in ("settings", "options", "language"):
+                    L("candidate " + tx + " " + str(c.element_info.control_type))
+            except Exception:
+                pass
+
+except Exception:
+    L('EXC ' + traceback.format_exc())
