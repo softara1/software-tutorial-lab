@@ -1,0 +1,26 @@
+name: capture-7zip-26
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pilot26.yml'
+     
+permissions:
+  contents: write
+jobs:
+  cap:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: capture
+        shell: powershell
+        run: ./cap.ps1
+      - name: commit
+        shell: bash
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add shots26
+          git commit -m "7zip 26.06 shots" || true
+          git pull --rebase || true
+          git push
