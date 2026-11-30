@@ -1,0 +1,5 @@
+2026-11-30T18:21:04 size 2486272
+2026-11-30T18:21:11 sample ready
+2026-11-30T18:22:15 install exit 0
+2026-11-30T18:22:15 exe C:\Program Files\WinDirStat\WinDirStat.exe
+2026-11-30T18:23:56 proc WinDirStat WinDirStat 2.9.3 (Administrator) - C:\Sample\
