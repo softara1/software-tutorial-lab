@@ -1,0 +1,143 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Notepad++ - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 12:15 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|C:\Users\runneradmin\Documents\notes.txt - Notepad++ [Administrator]|0,0,1024,700
+ControlType.Pane|Shopping list
+Milk
+Bread
+Rice
+Tea
+
+Meeting notes: call Sam on Monday.
+|10,102,1004,565
+ControlType.ScrollBar|Vertical Scroll Bar|995,104,17,561
+ControlType.Button|Back by small amount|995,104,17,17
+ControlType.Thumb|Thumb|995,121,17,435
+ControlType.Button|Forward by large amount|995,556,17,92
+ControlType.Button|Forward by small amount|995,648,17,17
+ControlType.Tab|Tab|8,76,1008,593
+ControlType.TabItem|hello.py|10,78,106,22
+ControlType.TabItem|notes.txt|116,78,109,22
+ControlType.StatusBar|Normal text file|8,669,1008,23
+ControlType.Edit|Normal text file|8,671,233,21
+ControlType.Edit|length: 77    lines: 8|243,671,218,21
+ControlType.Edit|Ln: 1    Col: 1    Pos: 1|463,671,258,21
+ControlType.Edit|Windows (CR LF)|723,671,108,21
+ControlType.Edit|UTF-8|833,671,118,21
+ControlType.Edit|INS|953,671,43,21
+ControlType.Custom||1000,676,16,16
+ControlType.Pane||8,51,1008,25
+ControlType.ToolBar||10,51,1006,25
+ControlType.Button||10,51,23,22
+ControlType.Button||33,51,23,22
+ControlType.Button||56,51,23,22
+ControlType.Button||79,51,23,22
+ControlType.Button||102,51,23,22
+ControlType.Button||125,51,23,22
+ControlType.Button||148,51,23,22
+ControlType.Button||179,51,23,22
+ControlType.Button||202,51,23,22
+ControlType.Button||225,51,23,22
+ControlType.Button||256,51,23,22
+ControlType.Button||279,51,23,22
+ControlType.Button||310,51,23,22
+ControlType.Button||333,51,23,22
+ControlType.Button||364,51,23,22
+ControlType.Button||387,51,23,22
+ControlType.Button||418,51,23,22
+ControlType.Button||441,51,23,22
+ControlType.Button||472,51,23,22
+ControlType.SplitButton||495,51,38,22
+ControlType.Button||533,51,23,22
+ControlType.Button||564,51,23,22
+ControlType.Button||587,51,23,22
+ControlType.Button||610,51,23,22
+ControlType.Button||633,51,23,22
+ControlType.Button||656,51,23,22
+ControlType.Button||687,51,23,22
+ControlType.Button||718,51,23,22
+ControlType.Button||741,51,23,22
+ControlType.Button||764,51,23,22
+ControlType.Button||787,51,23,22
+ControlType.Button||810,51,23,22
+ControlType.TitleBar|C:\Users\runneradmin\Documents\notes.txt - Notepad++ [Administrator]|8,8,1008,23
+ControlType.MenuBar|System Menu Bar|8,8,22,22
+ControlType.MenuItem|System|8,8,22,22
+ControlType.Button|Minimize|877,1,47,30
+ControlType.Button|Maximize|924,1,46,30
+ControlType.Button|Close|970,1,47,30
+ControlType.MenuBar|Application|8,31,1008,19
+ControlType.MenuItem|File|8,31,32,19
+ControlType.MenuItem|Edit|40,31,34,19
+ControlType.MenuItem|Search|74,31,49,19
+ControlType.MenuItem|View|123,31,39,19
+ControlType.MenuItem|Encoding|162,31,64,19
+ControlType.MenuItem|Language|226,31,66,19
+ControlType.MenuItem|Settings|292,31,56,19
+ControlType.MenuItem|Tools|348,31,42,19
+ControlType.MenuItem|Macro|390,31,48,19
+ControlType.MenuItem|Run|438,31,35,19
+ControlType.MenuItem|Plugins|473,31,53,19
+ControlType.MenuItem|Window|526,31,58,19
+ControlType.MenuItem|?|584,31,19,19
+ControlType.MenuItem|+|942,31,26,19
+ControlType.MenuItem|?|968,31,24,19
+ControlType.MenuItem|?|992,31,24,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
+ControlType.Pane||392,53,688,40
+ControlType.Pane||52,53,1028,626
+ControlType.Tab||52,61,340,32
+ControlType.List||77,61,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
+ControlType.Button|Close Tab|286,65,32,24
+ControlType.SplitButton|New Tab|329,65,63,24
+ControlType.Custom||52,93,1028,586
+ControlType.Text|Default|52,93,1028,586
+ControlType.ScrollBar|Vertical|1064,93,16,586
+ControlType.Button|Vertical Small Decrease|1064,93,16,16
+ControlType.Button|Vertical Large Decrease|1064,109,16,445
+ControlType.Button|Vertical Small Increase|1064,663,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
+ControlType.MenuBar|System Menu Bar|52,60,22,22
+ControlType.MenuItem|System|52,60,22,22
+ControlType.Button|Minimize|941,53,47,30
+ControlType.Button|Maximize|988,53,46,30
+ControlType.Button|Close|1034,53,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

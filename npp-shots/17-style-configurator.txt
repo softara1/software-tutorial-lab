@@ -1,0 +1,567 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Notepad++ - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 12:16 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|C:\Users\runneradmin\Documents\notes.txt - Notepad++ [Administrator]|0,0,1024,700
+ControlType.Window|Style Configurator|129,152,766,439
+ControlType.Text|Select theme:|146,196,125,13
+ControlType.ComboBox|Select theme:|280,194,156,21
+ControlType.List|Select theme:|0,21,156,301
+ControlType.ListItem|Default (stylers.xml)|1,22,154,13
+ControlType.ListItem|Bespin|1,35,154,13
+ControlType.ListItem|Black board|1,48,154,13
+ControlType.ListItem|Choco|1,61,154,13
+ControlType.ListItem|DansLeRuSH-Dark|1,74,154,13
+ControlType.ListItem|DarkModeDefault|1,87,154,13
+ControlType.ListItem|Deep Black|1,100,154,13
+ControlType.ListItem|Hello Kitty|1,113,154,13
+ControlType.ListItem|HotFudgeSundae|1,126,154,13
+ControlType.ListItem|khaki|1,139,154,13
+ControlType.ListItem|Mono Industrial|1,152,154,13
+ControlType.ListItem|Monokai|1,165,154,13
+ControlType.ListItem|MossyLawn|1,178,154,13
+ControlType.ListItem|Navajo|1,191,154,13
+ControlType.ListItem|Obsidian|1,204,154,13
+ControlType.ListItem|Plastic Code Wrap|1,217,154,13
+ControlType.ListItem|Ruby Blue|1,230,154,13
+ControlType.ListItem|Solarized-light|1,243,154,13
+ControlType.ListItem|Solarized|1,256,154,13
+ControlType.ListItem|Twilight|1,269,154,13
+ControlType.ListItem|Vibrant Ink|1,282,154,13
+ControlType.ListItem|vim Dark Blue|1,295,154,13
+ControlType.ListItem|Zenburn|1,308,154,13
+ControlType.Button|Drop Down Button|420,195,15,19
+ControlType.Group||148,222,249,345
+ControlType.Text|Language:|167,240,206,13
+ControlType.ComboBox|Language:|163,258,219,21
+ControlType.List|Language:|0,21,219,392
+ControlType.ListItem|Global Styles|1,22,200,13
+ControlType.ListItem|ADA|1,35,200,13
+ControlType.ListItem|ASN.1|1,48,200,13
+ControlType.ListItem|ASP|1,61,200,13
+ControlType.ListItem|ActionScript|1,74,200,13
+ControlType.ListItem|Assembly|1,87,200,13
+ControlType.ListItem|AutoIt|1,100,200,13
+ControlType.ListItem|AviSynth|1,113,200,13
+ControlType.ListItem|BaanC|1,126,200,13
+ControlType.ListItem|Bash|1,139,200,13
+ControlType.ListItem|Batch|1,152,200,13
+ControlType.ListItem|BlitzBasic|1,165,200,13
+ControlType.ListItem|C|1,178,200,13
+ControlType.ListItem|C#|1,191,200,13
+ControlType.ListItem|C++|1,204,200,13
+ControlType.ListItem|CMake|1,217,200,13
+ControlType.ListItem|COBOL|1,230,200,13
+ControlType.ListItem|CSS|1,243,200,13
+ControlType.ListItem|Caml|1,256,200,13
+ControlType.ListItem|CoffeeScript|1,269,200,13
+ControlType.ListItem|Csound|1,282,200,13
+ControlType.ListItem|D|1,295,200,13
+ControlType.ListItem|DOS Style|1,308,200,13
+ControlType.ListItem|Erlang|1,321,200,13
+ControlType.ListItem|ErrorList|1,334,200,13
+ControlType.ListItem|Escape Sequence (ANSI)|1,347,200,13
+ControlType.ListItem|Forth|1,360,200,13
+ControlType.ListItem|Fortran (fixed form)|1,373,200,13
+ControlType.ListItem|Fortran (free form)|1,386,200,13
+ControlType.ListItem|FreeBASIC|1,399,200,13
+ControlType.ListItem|GDScript|1,412,200,13
+ControlType.ListItem|Go|1,425,200,13
+ControlType.ListItem|Gui4Cli|1,438,200,13
+ControlType.ListItem|HTML|1,451,200,13
+ControlType.ListItem|Haskell|1,464,200,13
+ControlType.ListItem|Hollywood|1,477,200,13
+ControlType.ListItem|INI file|1,490,200,13
+ControlType.ListItem|InnoSetup|1,503,200,13
+ControlType.ListItem|Intel HEX|1,516,200,13
+ControlType.ListItem|JSON|1,529,200,13
+ControlType.ListItem|Java|1,542,200,13
+ControlType.ListItem|JavaScript|1,555,200,13
+ControlType.ListItem|JavaScript (embedded)|1,568,200,13
+ControlType.ListItem|KiXtart|1,581,200,13
+ControlType.ListItem|LISP|1,594,200,13
+ControlType.ListItem|LaTeX|1,607,200,13
+ControlType.ListItem|Lua|1,620,200,13
+ControlType.ListItem|MMIXAL|1,633,200,13
+ControlType.ListItem|MS T-SQL|1,646,200,13
+ControlType.ListItem|Makefile|1,659,200,13
+ControlType.ListItem|Matlab|1,672,200,13
+ControlType.ListItem|NSIS|1,685,200,13
+ControlType.ListItem|Nim|1,698,200,13
+ControlType.ListItem|OScript|1,711,200,13
+ControlType.ListItem|Objective-C|1,724,200,13
+ControlType.ListItem|PHP|1,737,200,13
+ControlType.ListItem|Pascal|1,750,200,13
+ControlType.ListItem|Perl|1,763,200,13
+ControlType.ListItem|Postscript|1,776,200,13
+ControlType.ListItem|PowerShell|1,789,200,13
+ControlType.ListItem|Properties file|1,802,200,13
+ControlType.ListItem|PureBasic|1,815,200,13
+ControlType.ListItem|Python|1,828,200,13
+ControlType.ListItem|R|1,841,200,13
+ControlType.ListItem|REBOL|1,854,200,13
+ControlType.ListItem|Raku|1,867,200,13
+ControlType.ListItem|Registry|1,880,200,13
+ControlType.ListItem|Resource file|1,893,200,13
+ControlType.ListItem|Ruby|1,906,200,13
+ControlType.ListItem|Rust|1,919,200,13
+ControlType.ListItem|S-Record|1,932,200,13
+ControlType.ListItem|SAS|1,945,200,13
+ControlType.ListItem|SPICE|1,958,200,13
+ControlType.ListItem|SQL|1,971,200,13
+ControlType.ListItem|Scheme|1,984,200,13
+ControlType.ListItem|Smalltalk|1,997,200,13
+ControlType.ListItem|Structured Text|1,1010,200,13
+ControlType.ListItem|Swift|1,1023,200,13
+ControlType.ListItem|TCL|1,1036,200,13
+ControlType.ListItem|TOML|1,1049,200,13
+ControlType.ListItem|TeX|1,1062,200,13
+ControlType.ListItem|Tektronix extended HEX|1,1075,200,13
+ControlType.ListItem|TypeScript|1,1088,200,13
+ControlType.ListItem|VB / VBS|1,1101,200,13
+ControlType.ListItem|VHDL|1,1114,200,13
+ControlType.ListItem|Verilog|1,1127,200,13
+ControlType.ListItem|Visual Prolog|1,1140,200,13
+ControlType.ListItem|XML|1,1153,200,13
+ControlType.ListItem|YAML|1,1166,200,13
+ControlType.ListItem|diff file|1,1179,200,13
+ControlType.ListItem|eScript|1,1192,200,13
+ControlType.ListItem|nnCron|1,1205,200,13
+ControlType.ListItem|txt2tags|1,1218,200,13
+ControlType.ListItem|Search result|1,1231,200,13
+ControlType.Button|Drop Down Button|366,259,15,19
+ControlType.Text|Style:|167,285,206,13
+ControlType.List|Style:|163,303,219,192
+ControlType.ScrollBar|Vertical Scroll Bar|363,305,17,188
+ControlType.Button|Back by small amount|363,305,17,17
+ControlType.Thumb|Thumb|363,322,17,41
+ControlType.Button|Forward by large amount|363,363,17,113
+ControlType.Button|Forward by small amount|363,476,17,17
+ControlType.ListItem|Default Style|165,305,198,13
+ControlType.ListItem|Indent guideline style|165,318,198,13
+ControlType.ListItem|Brace highlight style|165,331,198,13
+ControlType.ListItem|Bad brace colour|165,344,198,13
+ControlType.ListItem|Current line background colour|165,357,198,13
+ControlType.ListItem|Selected text colour|165,370,198,13
+ControlType.ListItem|Multi-selected text color|165,383,198,13
+ControlType.ListItem|Caret colour|165,396,198,13
+ControlType.ListItem|Multi-edit carets color|165,409,198,13
+ControlType.ListItem|Edge colour|165,422,198,13
+ControlType.ListItem|Line number margin|165,435,198,13
+ControlType.ListItem|Bookmark margin|165,448,198,13
+ControlType.ListItem|Change History margin|165,461,198,13
+ControlType.ListItem|Change History modified|165,474,198,13
+ControlType.ListItem|Change History revert modified|165,487,198,13
+ControlType.ListItem|Change History revert origin|165,500,198,13
+ControlType.ListItem|Change History saved|165,513,198,13
+ControlType.ListItem|Fold|165,526,198,13
+ControlType.ListItem|Fold active|165,539,198,13
+ControlType.ListItem|Fold margin|165,552,198,13
+ControlType.ListItem|White space symbol|165,565,198,13
+ControlType.ListItem|Smart Highlighting|165,578,198,13
+ControlType.ListItem|Find Mark Style|165,591,198,13
+ControlType.ListItem|Find status: Not found|165,604,198,13
+ControlType.ListItem|Find status: Message|165,617,198,13
+ControlType.ListItem|Find status: Search end reached|165,630,198,13
+ControlType.ListItem|Mark Style 1|165,643,198,13
+ControlType.ListItem|Mark Style 2|165,656,198,13
+ControlType.ListItem|Mark Style 3|165,669,198,13
+ControlType.ListItem|Mark Style 4|165,682,198,13
+ControlType.ListItem|Mark Style 5|165,695,198,13
+ControlType.ListItem|Find matches highlight all|165,708,198,13
+ControlType.ListItem|Tags match highlighting|165,721,198,13
+ControlType.ListItem|Tags attribute|165,734,198,13
+ControlType.ListItem|Active tab focused indicator|165,747,198,13
+ControlType.ListItem|Active tab unfocused indicator|165,760,198,13
+ControlType.ListItem|Active tab text|165,773,198,13
+ControlType.ListItem|Inactive tabs|165,786,198,13
+ControlType.ListItem|Tab color 1|165,799,198,13
+ControlType.ListItem|Tab color 2|165,812,198,13
+ControlType.ListItem|Tab color 3|165,825,198,13
+ControlType.ListItem|Tab color 4|165,838,198,13
+ControlType.ListItem|Tab color 5|165,851,198,13
+ControlType.ListItem|Tab color dark mode 1|165,864,198,13
+ControlType.ListItem|Tab color dark mode 2|165,877,198,13
+ControlType.ListItem|Tab color dark mode 3|165,890,198,13
+ControlType.ListItem|Tab color dark mode 4|165,903,198,13
+ControlType.ListItem|Tab color dark mode 5|165,916,198,13
+ControlType.ListItem|URL hovered|165,929,198,13
+ControlType.ListItem|Document map|165,942,198,13
+ControlType.ListItem|EOL custom color|165,955,198,13
+ControlType.ListItem|Non-printing characters custom color|165,968,198,13
+ControlType.ListItem|Global override|165,981,198,13
+ControlType.Group|User ext.:|409,222,468,299
+ControlType.Text|Global Styles: Default Style|422,232,443,36
+ControlType.Group|Colour Style|424,268,167,125
+ControlType.Text|Foreground colour|442,300,89,13
+ControlType.Text|Background colour|442,344,89,13
+ControlType.Group|Font Style|605,268,257,125
+ControlType.Text|Font name:|610,295,78,13
+ControlType.ComboBox|Font name:|694,294,156,21
+ControlType.List|Font name:|0,21,156,392
+ControlType.ListItem||1,-927,137,13
+ControlType.ListItem|@Dotum|1,-914,137,13
+ControlType.ListItem|@DotumChe|1,-901,137,13
+ControlType.ListItem|@Gulim|1,-888,137,13
+ControlType.ListItem|@GulimChe|1,-875,137,13
+ControlType.ListItem|@Malgun Gothic|1,-862,137,13
+ControlType.ListItem|@Malgun Gothic Semilight|1,-849,137,13
+ControlType.ListItem|@Microsoft JhengHei|1,-836,137,13
+ControlType.ListItem|@Microsoft JhengHei Light|1,-823,137,13
+ControlType.ListItem|@Microsoft JhengHei UI|1,-810,137,13
+ControlType.ListItem|@Microsoft JhengHei UI Light|1,-797,137,13
+ControlType.ListItem|@Microsoft YaHei|1,-784,137,13
+ControlType.ListItem|@Microsoft YaHei Light|1,-771,137,13
+ControlType.ListItem|@Microsoft YaHei UI|1,-758,137,13
+ControlType.ListItem|@Microsoft YaHei UI Light|1,-745,137,13
+ControlType.ListItem|@MingLiU|1,-732,137,13
+ControlType.ListItem|@MingLiU_HKSCS|1,-719,137,13
+ControlType.ListItem|@MingLiU_HKSCS-ExtB|1,-706,137,13
+ControlType.ListItem|@MingLiU_MSCS|1,-693,137,13
+ControlType.ListItem|@MingLiU_MSCS-ExtB|1,-680,137,13
+ControlType.ListItem|@MingLiU-ExtB|1,-667,137,13
+ControlType.ListItem|@MS Gothic|1,-654,137,13
+ControlType.ListItem|@MS PGothic|1,-641,137,13
+ControlType.ListItem|@MS UI Gothic|1,-628,137,13
+ControlType.ListItem|@NSimSun|1,-615,137,13
+ControlType.ListItem|@PMingLiU|1,-602,137,13
+ControlType.ListItem|@PMingLiU-ExtB|1,-589,137,13
+ControlType.ListItem|@SimSun|1,-576,137,13
+ControlType.ListItem|@SimSun-ExtB|1,-563,137,13
+ControlType.ListItem|@SimSun-ExtG|1,-550,137,13
+ControlType.ListItem|@Yu Gothic|1,-537,137,13
+ControlType.ListItem|@Yu Gothic Light|1,-524,137,13
+ControlType.ListItem|@Yu Gothic Medium|1,-511,137,13
+ControlType.ListItem|@Yu Gothic UI|1,-498,137,13
+ControlType.ListItem|@Yu Gothic UI Light|1,-485,137,13
+ControlType.ListItem|@Yu Gothic UI Semibold|1,-472,137,13
+ControlType.ListItem|@Yu Gothic UI Semilight|1,-459,137,13
+ControlType.ListItem|Arial|1,-446,137,13
+ControlType.ListItem|Arial Black|1,-433,137,13
+ControlType.ListItem|Bahnschrift|1,-420,137,13
+ControlType.ListItem|Bahnschrift Condensed|1,-407,137,13
+ControlType.ListItem|Bahnschrift Light|1,-394,137,13
+ControlType.ListItem|Bahnschrift Light Condensed|1,-381,137,13
+ControlType.ListItem|Bahnschrift Light SemiCondensed|1,-368,137,13
+ControlType.ListItem|Bahnschrift SemiBold|1,-355,137,13
+ControlType.ListItem|Bahnschrift SemiBold Condensed|1,-342,137,13
+ControlType.ListItem|Bahnschrift SemiBold SemiConden|1,-329,137,13
+ControlType.ListItem|Bahnschrift SemiCondensed|1,-316,137,13
+ControlType.ListItem|Bahnschrift SemiLight|1,-303,137,13
+ControlType.ListItem|Bahnschrift SemiLight Condensed|1,-290,137,13
+ControlType.ListItem|Bahnschrift SemiLight SemiConde|1,-277,137,13
+ControlType.ListItem|Calibri|1,-264,137,13
+ControlType.ListItem|Calibri Light|1,-251,137,13
+ControlType.ListItem|Cambria|1,-238,137,13
+ControlType.ListItem|Cambria Math|1,-225,137,13
+ControlType.ListItem|Candara|1,-212,137,13
+ControlType.ListItem|Candara Light|1,-199,137,13
+ControlType.ListItem|Cascadia Code|1,-186,137,13
+ControlType.ListItem|Cascadia Code ExtraLight|1,-173,137,13
+ControlType.ListItem|Cascadia Code Light|1,-160,137,13
+ControlType.ListItem|Cascadia Code SemiBold|1,-147,137,13
+ControlType.ListItem|Cascadia Code SemiLight|1,-134,137,13
+ControlType.ListItem|Cascadia Mono|1,-121,137,13
+ControlType.ListItem|Cascadia Mono ExtraLight|1,-108,137,13
+ControlType.ListItem|Cascadia Mono Light|1,-95,137,13
+ControlType.ListItem|Cascadia Mono SemiBold|1,-82,137,13
+ControlType.ListItem|Cascadia Mono SemiLight|1,-69,137,13
+ControlType.ListItem|Comic Sans MS|1,-56,137,13
+ControlType.ListItem|Consolas|1,-43,137,13
+ControlType.ListItem|Constantia|1,-30,137,13
+ControlType.ListItem|Corbel|1,-17,137,13
+ControlType.ListItem|Corbel Light|1,-4,137,13
+ControlType.ListItem|Courier|1,9,137,13
+ControlType.ListItem|Courier New|1,22,137,13
+ControlType.ListItem|Dotum|1,35,137,13
+ControlType.ListItem|DotumChe|1,48,137,13
+ControlType.ListItem|Ebrima|1,61,137,13
+ControlType.ListItem|Fixedsys|1,74,137,13
+ControlType.ListItem|Franklin Gothic Medium|1,87,137,13
+ControlType.ListItem|Gabriola|1,100,137,13
+ControlType.ListItem|Gadugi|1,113,137,13
+ControlType.ListItem|Georgia|1,126,137,13
+ControlType.ListItem|Gulim|1,139,137,13
+ControlType.ListItem|GulimChe|1,152,137,13
+ControlType.ListItem|Impact|1,165,137,13
+ControlType.ListItem|Ink Free|1,178,137,13
+ControlType.ListItem|Javanese Text|1,191,137,13
+ControlType.ListItem|Leelawadee UI|1,204,137,13
+ControlType.ListItem|Leelawadee UI Semilight|1,217,137,13
+ControlType.ListItem|Lucida Console|1,230,137,13
+ControlType.ListItem|Lucida Sans Unicode|1,243,137,13
+ControlType.ListItem|Malgun Gothic|1,256,137,13
+ControlType.ListItem|Malgun Gothic Semilight|1,269,137,13
+ControlType.ListItem|Marlett|1,282,137,13
+ControlType.ListItem|Microsoft Himalaya|1,295,137,13
+ControlType.ListItem|Microsoft JhengHei|1,308,137,13
+ControlType.ListItem|Microsoft JhengHei Light|1,321,137,13
+ControlType.ListItem|Microsoft JhengHei UI|1,334,137,13
+ControlType.ListItem|Microsoft JhengHei UI Light|1,347,137,13
+ControlType.ListItem|Microsoft New Tai Lue|1,360,137,13
+ControlType.ListItem|Microsoft PhagsPa|1,373,137,13
+ControlType.ListItem|Microsoft Sans Serif|1,386,137,13
+ControlType.ListItem|Microsoft Tai Le|1,399,137,13
+ControlType.ListItem|Microsoft YaHei|1,412,137,13
+ControlType.ListItem|Microsoft YaHei Light|1,425,137,13
+ControlType.ListItem|Microsoft YaHei UI|1,438,137,13
+ControlType.ListItem|Microsoft YaHei UI Light|1,451,137,13
+ControlType.ListItem|Microsoft Yi Baiti|1,464,137,13
+ControlType.ListItem|MingLiU|1,477,137,13
+ControlType.ListItem|MingLiU_HKSCS|1,490,137,13
+ControlType.ListItem|MingLiU_HKSCS-ExtB|1,503,137,13
+ControlType.ListItem|MingLiU_MSCS|1,516,137,13
+ControlType.ListItem|MingLiU_MSCS-ExtB|1,529,137,13
+ControlType.ListItem|MingLiU-ExtB|1,542,137,13
+ControlType.ListItem|Modern|1,555,137,13
+ControlType.ListItem|Mongolian Baiti|1,568,137,13
+ControlType.ListItem|MS Gothic|1,581,137,13
+ControlType.ListItem|MS PGothic|1,594,137,13
+ControlType.ListItem|MS Sans Serif|1,607,137,13
+ControlType.ListItem|MS Serif|1,620,137,13
+ControlType.ListItem|MS Shell Dlg|1,633,137,13
+ControlType.ListItem|MS UI Gothic|1,646,137,13
+ControlType.ListItem|MV Boli|1,659,137,13
+ControlType.ListItem|Myanmar Text|1,672,137,13
+ControlType.ListItem|Nirmala Text|1,685,137,13
+ControlType.ListItem|Nirmala Text Semilight|1,698,137,13
+ControlType.ListItem|Nirmala UI|1,711,137,13
+ControlType.ListItem|Nirmala UI Semilight|1,724,137,13
+ControlType.ListItem|NSimSun|1,737,137,13
+ControlType.ListItem|Palatino Linotype|1,750,137,13
+ControlType.ListItem|PMingLiU|1,763,137,13
+ControlType.ListItem|PMingLiU-ExtB|1,776,137,13
+ControlType.ListItem|Roman|1,789,137,13
+ControlType.ListItem|Sans Serif Collection|1,802,137,13
+ControlType.ListItem|Script|1,815,137,13
+ControlType.ListItem|Segoe Fluent Icons|1,828,137,13
+ControlType.ListItem|Segoe MDL2 Assets|1,841,137,13
+ControlType.ListItem|Segoe Print|1,854,137,13
+ControlType.ListItem|Segoe Script|1,867,137,13
+ControlType.ListItem|Segoe UI|1,880,137,13
+ControlType.ListItem|Segoe UI Black|1,893,137,13
+ControlType.ListItem|Segoe UI Emoji|1,906,137,13
+ControlType.ListItem|Segoe UI Historic|1,919,137,13
+ControlType.ListItem|Segoe UI Light|1,932,137,13
+ControlType.ListItem|Segoe UI Semibold|1,945,137,13
+ControlType.ListItem|Segoe UI Semilight|1,958,137,13
+ControlType.ListItem|Segoe UI Symbol|1,971,137,13
+ControlType.ListItem|Segoe UI Variable Display|1,984,137,13
+ControlType.ListItem|Segoe UI Variable Display Light|1,997,137,13
+ControlType.ListItem|Segoe UI Variable Display Semib|1,1010,137,13
+ControlType.ListItem|Segoe UI Variable Display Semil|1,1023,137,13
+ControlType.ListItem|Segoe UI Variable Small|1,1036,137,13
+ControlType.ListItem|Segoe UI Variable Small Light|1,1049,137,13
+ControlType.ListItem|Segoe UI Variable Small Semibol|1,1062,137,13
+ControlType.ListItem|Segoe UI Variable Small Semilig|1,1075,137,13
+ControlType.ListItem|Segoe UI Variable Text|1,1088,137,13
+ControlType.ListItem|Segoe UI Variable Text Light|1,1101,137,13
+ControlType.ListItem|Segoe UI Variable Text Semibold|1,1114,137,13
+ControlType.ListItem|Segoe UI Variable Text Semiligh|1,1127,137,13
+ControlType.ListItem|SimSun|1,1140,137,13
+ControlType.ListItem|SimSun-ExtB|1,1153,137,13
+ControlType.ListItem|SimSun-ExtG|1,1166,137,13
+ControlType.ListItem|Sitka Banner|1,1179,137,13
+ControlType.ListItem|Sitka Banner Semibold|1,1192,137,13
+ControlType.ListItem|Sitka Display|1,1205,137,13
+ControlType.ListItem|Sitka Display Semibold|1,1218,137,13
+ControlType.ListItem|Sitka Heading|1,1231,137,13
+ControlType.ListItem|Sitka Heading Semibold|1,1244,137,13
+ControlType.ListItem|Sitka Small|1,1257,137,13
+ControlType.ListItem|Sitka Small Semibold|1,1270,137,13
+ControlType.ListItem|Sitka Subheading|1,1283,137,13
+ControlType.ListItem|Sitka Subheading Semibold|1,1296,137,13
+ControlType.ListItem|Sitka Text|1,1309,137,13
+ControlType.ListItem|Sitka Text Semibold|1,1322,137,13
+ControlType.ListItem|Small Fonts|1,1335,137,13
+ControlType.ListItem|Sylfaen|1,1348,137,13
+ControlType.ListItem|Symbol|1,1361,137,13
+ControlType.ListItem|System|1,1374,137,13
+ControlType.ListItem|Tahoma|1,1387,137,13
+ControlType.ListItem|Terminal|1,1400,137,13
+ControlType.ListItem|Times New Roman|1,1413,137,13
+ControlType.ListItem|Trebuchet MS|1,1426,137,13
+ControlType.ListItem|Verdana|1,1439,137,13
+ControlType.ListItem|Webdings|1,1452,137,13
+ControlType.ListItem|Wingdings|1,1465,137,13
+ControlType.ListItem|Yu Gothic|1,1478,137,13
+ControlType.ListItem|Yu Gothic Light|1,1491,137,13
+ControlType.ListItem|Yu Gothic Medium|1,1504,137,13
+ControlType.ListItem|Yu Gothic UI|1,1517,137,13
+ControlType.ListItem|Yu Gothic UI Light|1,1530,137,13
+ControlType.ListItem|Yu Gothic UI Semibold|1,1543,137,13
+ControlType.ListItem|Yu Gothic UI Semilight|1,1556,137,13
+ControlType.Button|Drop Down Button|834,295,15,19
+ControlType.Text|Font size:|719,339,77,13
+ControlType.ComboBox|Font size:|800,337,50,21
+ControlType.List|Font size:|0,21,50,223
+ControlType.ListItem||1,22,48,13
+ControlType.ListItem|5|1,35,48,13
+ControlType.ListItem|6|1,48,48,13
+ControlType.ListItem|7|1,61,48,13
+ControlType.ListItem|8|1,74,48,13
+ControlType.ListItem|9|1,87,48,13
+ControlType.ListItem|10|1,100,48,13
+ControlType.ListItem|11|1,113,48,13
+ControlType.ListItem|12|1,126,48,13
+ControlType.ListItem|14|1,139,48,13
+ControlType.ListItem|16|1,152,48,13
+ControlType.ListItem|18|1,165,48,13
+ControlType.ListItem|20|1,178,48,13
+ControlType.ListItem|22|1,191,48,13
+ControlType.ListItem|24|1,204,48,13
+ControlType.ListItem|26|1,217,48,13
+ControlType.ListItem|28|1,230,48,13
+ControlType.Button|Drop Down Button|834,338,15,19
+ControlType.CheckBox|Bold|628,326,38,15
+ControlType.CheckBox|Italic|628,347,41,15
+ControlType.CheckBox|Underline|628,368,63,15
+ControlType.Button|Save & Close|533,544,104,23
+ControlType.Button|Cancel|643,544,75,23
+ControlType.CheckBox|Transparency|784,542,84,15
+ControlType.Slider|What is Global override?|799,565,80,16
+ControlType.Button|Back by large amount|804,570,47,4
+ControlType.Thumb|Thumb|851,567,5,10
+ControlType.Button|Forward by large amount|856,570,18,4
+ControlType.Button|F|536,294,25,25
+ControlType.Button|F|536,338,25,25
+ControlType.TitleBar|Style Configurator|137,160,750,23
+ControlType.Button|Close|854,153,34,30
+ControlType.Pane|Shopping list
+Milk
+Bread
+Rice
+Tea
+
+Meeting notes: call Sam on Monday.
+|10,102,1004,565
+ControlType.ScrollBar|Vertical Scroll Bar|995,104,17,561
+ControlType.Button|Back by small amount|995,104,17,17
+ControlType.Thumb|Thumb|995,121,17,435
+ControlType.Button|Forward by large amount|995,556,17,92
+ControlType.Button|Forward by small amount|995,648,17,17
+ControlType.Tab|Tab|8,76,1008,593
+ControlType.TabItem|hello.py|10,78,106,22
+ControlType.TabItem|notes.txt|116,78,109,22
+ControlType.StatusBar|Normal text file|8,669,1008,23
+ControlType.Edit|Normal text file|8,671,233,21
+ControlType.Edit|length: 77    lines: 8|243,671,218,21
+ControlType.Edit|Ln: 1    Col: 9    Sel: 8 | 1|463,671,258,21
+ControlType.Edit|Windows (CR LF)|723,671,108,21
+ControlType.Edit|UTF-8|833,671,118,21
+ControlType.Edit|INS|953,671,43,21
+ControlType.Custom||1000,676,16,16
+ControlType.Pane||8,51,1008,25
+ControlType.ToolBar||10,51,1006,25
+ControlType.Button||10,51,23,22
+ControlType.Button||33,51,23,22
+ControlType.Button||56,51,23,22
+ControlType.Button||79,51,23,22
+ControlType.Button||102,51,23,22
+ControlType.Button||125,51,23,22
+ControlType.Button||148,51,23,22
+ControlType.Button||179,51,23,22
+ControlType.Button||202,51,23,22
+ControlType.Button||225,51,23,22
+ControlType.Button||256,51,23,22
+ControlType.Button||279,51,23,22
+ControlType.Button||310,51,23,22
+ControlType.Button||333,51,23,22
+ControlType.Button||364,51,23,22
+ControlType.Button||387,51,23,22
+ControlType.Button||418,51,23,22
+ControlType.Button||441,51,23,22
+ControlType.Button||472,51,23,22
+ControlType.SplitButton||495,51,38,22
+ControlType.Button||533,51,23,22
+ControlType.Button||564,51,23,22
+ControlType.Button||587,51,23,22
+ControlType.Button||610,51,23,22
+ControlType.Button||633,51,23,22
+ControlType.Button||656,51,23,22
+ControlType.Button||687,51,23,22
+ControlType.Button||718,51,23,22
+ControlType.Button||741,51,23,22
+ControlType.Button||764,51,23,22
+ControlType.Button||787,51,23,22
+ControlType.Button||810,51,23,22
+ControlType.TitleBar|C:\Users\runneradmin\Documents\notes.txt - Notepad++ [Administrator]|8,8,1008,23
+ControlType.MenuBar|System Menu Bar|8,8,22,22
+ControlType.MenuItem|System|8,8,22,22
+ControlType.Button|Minimize|877,1,47,30
+ControlType.Button|Maximize|924,1,46,30
+ControlType.Button|Close|970,1,47,30
+ControlType.MenuBar|Application|8,31,1008,19
+ControlType.MenuItem|File|8,31,32,19
+ControlType.MenuItem|Edit|40,31,34,19
+ControlType.MenuItem|Search|74,31,49,19
+ControlType.MenuItem|View|123,31,39,19
+ControlType.MenuItem|Encoding|162,31,64,19
+ControlType.MenuItem|Language|226,31,66,19
+ControlType.MenuItem|Settings|292,31,56,19
+ControlType.MenuItem|Tools|348,31,42,19
+ControlType.MenuItem|Macro|390,31,48,19
+ControlType.MenuItem|Run|438,31,35,19
+ControlType.MenuItem|Plugins|473,31,53,19
+ControlType.MenuItem|Window|526,31,58,19
+ControlType.MenuItem|?|584,31,19,19
+ControlType.MenuItem|+|942,31,26,19
+ControlType.MenuItem|?|968,31,24,19
+ControlType.MenuItem|?|992,31,24,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
+ControlType.Pane||392,53,688,40
+ControlType.Pane||52,53,1028,626
+ControlType.Tab||52,61,340,32
+ControlType.List||77,61,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
+ControlType.Button|Close Tab|286,65,32,24
+ControlType.SplitButton|New Tab|329,65,63,24
+ControlType.Custom||52,93,1028,586
+ControlType.Text|Default|52,93,1028,586
+ControlType.ScrollBar|Vertical|1064,93,16,586
+ControlType.Button|Vertical Small Decrease|1064,93,16,16
+ControlType.Button|Vertical Large Decrease|1064,109,16,445
+ControlType.Button|Vertical Small Increase|1064,663,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
+ControlType.MenuBar|System Menu Bar|52,60,22,22
+ControlType.MenuItem|System|52,60,22,22
+ControlType.Button|Minimize|941,53,47,30
+ControlType.Button|Maximize|988,53,46,30
+ControlType.Button|Close|1034,53,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

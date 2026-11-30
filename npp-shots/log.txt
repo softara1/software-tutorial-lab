@@ -1,0 +1,4 @@
+2026-11-30T12:14:14 size 7048536
+2026-11-30T12:15:35 install exit 0
+2026-11-30T12:15:35 exe exists True
+2026-11-30T12:17:06 proc notepad++ C:\Users\runneradmin\Documents\notes.txt - Notepad++ [Administrator]
