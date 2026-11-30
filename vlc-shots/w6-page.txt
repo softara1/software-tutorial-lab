@@ -17,57 +17,58 @@ ControlType.Image||830,736,16,16
 ControlType.Button|Network Network
 Internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 1:15 PM
+ControlType.Button|Clock 1:26 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
 ControlType.Window|VLC media player Setup |260,165,503,390
 ControlType.Button|< Back|512,518,75,23
-ControlType.Button|Finish|587,518,75,23
+ControlType.Button|Next >|587,518,75,23
 ControlType.Button|Cancel|673,518,75,23
+ControlType.Text||271,505,480,2
 ControlType.Text||263,248,508,2
-ControlType.Text||263,505,508,2
+ControlType.Text|VideoLAN VLC media player |271,497,483,13
+ControlType.Text|VideoLAN VLC media player|271,497,483,13
 ControlType.Text|VideoLAN VLC media player|263,191,498,57
-ControlType.Image||263,191,164,314
-ControlType.Text|Completing VLC media player Setup|443,207,293,46
-ControlType.Text|VLC media player has been installed on your computer.
-
-Click Finish to close Setup.|443,264,293,65
-ControlType.CheckBox|Run VLC media player|443,337,293,16
-ControlType.Button|Visit the VideoLAN VLC media player Website|443,475,293,16
+ControlType.Text|Installing|278,199,420,16
+ControlType.Text|Please wait while VLC media player is being installed.|286,217,413,26
+ControlType.Image|Please wait while VLC media player is being installed.|713,204,32,32
+ControlType.Button|Show details|288,306,90,23
+ControlType.ProgressBar||286,280,450,18
+ControlType.Text|Create folder: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\VideoLAN|286,264,450,16
 ControlType.TitleBar|VLC media player Setup |268,173,487,23
 ControlType.MenuBar|System Menu Bar|268,173,22,22
 ControlType.MenuItem|System|268,173,22,22
 ControlType.Button|Minimize|621,166,47,25
 ControlType.Button|Maximize|668,166,46,25
 ControlType.Button|Close|714,166,47,25
-ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
-ControlType.Pane||392,53,688,40
-ControlType.Pane||52,53,1028,626
-ControlType.Tab||52,61,340,32
-ControlType.List||77,61,252,32
-ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
-ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
-ControlType.Button|Close Tab|286,65,32,24
-ControlType.SplitButton|New Tab|329,65,63,24
-ControlType.Custom||52,93,1028,586
-ControlType.Text|Default|52,93,1028,586
-ControlType.ScrollBar|Vertical|1064,93,16,586
-ControlType.Button|Vertical Small Decrease|1064,93,16,16
-ControlType.Button|Vertical Large Decrease|1064,109,16,445
-ControlType.Button|Vertical Small Increase|1064,663,16,16
-ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
-ControlType.MenuBar|System Menu Bar|52,60,22,22
-ControlType.MenuItem|System|52,60,22,22
-ControlType.Button|Minimize|941,53,47,30
-ControlType.Button|Maximize|988,53,46,30
-ControlType.Button|Close|1034,53,47,30
 ControlType.Window|System Properties|311,319,420,192
 ControlType.Button|OK|633,470,75,23
 ControlType.Image||340,373,32,32
 ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
 ControlType.TitleBar|System Properties|319,327,404,23
 ControlType.Button|Close|690,320,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70
@@ -76,4 +77,3 @@ ControlType.ListItem|Google Chrome|0,201,78,85
 ControlType.ListItem|Microsoft Edge|0,299,78,85
 ControlType.ListItem|R 4.6.2|0,397,78,70
 ControlType.ListItem|Unity Hub|0,495,78,70
-ControlType.ListItem|VLC media player|0,593,78,85
