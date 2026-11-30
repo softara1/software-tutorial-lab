@@ -6,18 +6,15 @@ public class SXW{[DllImport("user32.dll")]public static extern bool GetWindowRec
 "@
 $out="$PWD\sharex-shots";New-Item -ItemType Directory -Force $out|Out-Null
 $wsh=New-Object -ComObject WScript.Shell
-function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$bmp.Save("$out\$n.png");$g.Dispose();$bmp.Dispose()}
+function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$bmp.Save("$out\$n.png");[Convert]::ToBase64String([IO.File]::ReadAllBytes("$out\$n.png"))|Set-Content "$out\$n.png.b64.txt" -NoNewline;Write-Output "SHOT $n";$g.Dispose();$bmp.Dispose()}
 function Dump($n){$root=[Windows.Automation.AutomationElement]::RootElement;$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);$lines=foreach($el in $all){try{$r=$el.Current.BoundingRectangle;if($r.Width -gt 0){"$($el.Current.ControlType.ProgrammaticName)|$($el.Current.Name)|$r"}}catch{}};$lines|Set-Content "$out\$n.txt"}
 function InvokeName($name){$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -eq $name){$p=$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern);$p.Invoke();return $true}}catch{}};return $false}
-Invoke-WebRequest 'https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe' -OutFile "$PWD\ShareX-setup.exe" -UseBasicParsing
-$p=Start-Process "$PWD\ShareX-setup.exe" -PassThru;Start-Sleep 7;Shot '01-setup';Dump '01-setup'
-$wsh.SendKeys('{ENTER}');Shot '02-license';Dump '02-license'
-$wsh.SendKeys('%a');$wsh.SendKeys('%n');Shot '03-location';Dump '03-location'
-$wsh.SendKeys('%n');Shot '04-options';Dump '04-options'
-Get-Process | Where-Object {$_.ProcessName -like '*ShareX*setup*' -or $_.Id -eq $p.Id}|Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Process "$PWD\ShareX-setup.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /MERGETASKS="!desktopicon,!autorun"' -Wait
-Get-Process ShareX -ErrorAction SilentlyContinue |Stop-Process -Force
-$exe='C:\Program Files\ShareX\ShareX.exe';if(!(Test-Path $exe)){$exe=(Get-ChildItem 'C:\Program Files' -Filter ShareX.exe -Recurse -ErrorAction SilentlyContinue|Select-Object -First 1).FullName}
+Write-Output 'DOWNLOAD PORTABLE'
+& curl.exe -L --fail --max-time 240 -o "$PWD\sharex.zip" 'https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-portable-x64.zip'
+Write-Output 'EXPAND PORTABLE'
+Expand-Archive "$PWD\sharex.zip" "$PWD\sharex-app" -Force
+$exe=(Get-ChildItem "$PWD\sharex-app" -Filter ShareX.exe -Recurse|Select-Object -First 1).FullName
+Write-Output "LAUNCH $exe"
 $p=Start-Process $exe -ArgumentList '-portable' -PassThru;Start-Sleep 12;Shot '05-main';Dump '05-main'
 # Capture a task menu, then dismiss. No capture task is executed here.
 InvokeName 'After capture tasks'|Out-Null;Shot '06-after-capture';Dump '06-after-capture';$wsh.SendKeys('{ESC}')
