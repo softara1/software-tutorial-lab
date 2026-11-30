@@ -1,64 +1,3 @@
-ControlType.Pane||0,720,1024,48
-ControlType.Pane||790,720,234,48
-ControlType.Pane||288,720,356,48
-ControlType.Pane||0,720,1024,48
-ControlType.Pane||0,720,1024,48
-ControlType.Button|Start|243,720,45,48
-ControlType.Button|Search|290,728,220,32
-ControlType.Text|Search|327,734,42,19
-ControlType.Button|Task View|512,720,44,48
-ControlType.Button|File Explorer pinned|556,720,44,48
-ControlType.Button|Microsoft Edge pinned|600,720,44,48
-ControlType.Button|Terminal - 1 running window|644,720,44,48
-ControlType.Button|Audacity 4.0 - 1 running window|688,720,44,48
-ControlType.Button|Show Hidden Icons|790,720,32,48
-ControlType.Button|Azure Arc|822,720,32,48
-ControlType.Image||830,736,16,16
-ControlType.Button|Network Network
-Internet access
-
-Ethernet 5
-No internet access|854,720,28,48
-ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 2:56 PM
-?11/?30/?2026|910,720,74,48
-ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
-ControlType.Button|Show Desktop|1012,720,12,48
-ControlType.Window|sample * - Audacity 4.0|0,0,1024,720
-ControlType.Window|Getting started|232,139,560,442
-ControlType.Text|List|0,32,129,36
-ControlType.Text|Main toolbar|0,32,129,36
-ControlType.RadioButton|Home|0,32,61,36
-ControlType.RadioButton|Project|61,32,68,36
-ControlType.Text|Undo and redo|964,35,60,28
-ControlType.Button|Undo ‘Import’|964,34,30,30
-ControlType.Text|Workspace selection|735,35,228,28
-ControlType.Button|Workspace: Modern|799,35,164,28
-ControlType.Text|Audio setup and sharing|343,35,339,28
-ControlType.Button|Audio setup|343,34,114,30
-ControlType.Button|Share audio|459,34,113,30
-ControlType.Button|Get effects|574,34,106,30
-ControlType.Button|Audio setup|343,34,114,30
-ControlType.Button|Share audio|459,34,113,30
-ControlType.Button|Get effects|574,34,106,30
-ControlType.TitleBar|sample * - Audacity 4.0|0,0,1024,23
-ControlType.MenuBar|System Menu Bar|0,0,22,22
-ControlType.MenuItem|System|0,0,22,22
-ControlType.Text|List|0,32,129,36
-ControlType.Text|Main toolbar|0,32,129,36
-ControlType.RadioButton|Home|0,32,61,36
-ControlType.RadioButton|Project|61,32,68,36
-ControlType.Text|Undo and redo|964,35,60,28
-ControlType.Button|Undo ‘Import’|964,34,30,30
-ControlType.Text|Workspace selection|735,35,228,28
-ControlType.Button|Workspace: Modern|799,35,164,28
-ControlType.Text|Audio setup and sharing|343,35,339,28
-ControlType.Button|Audio setup|343,34,114,30
-ControlType.Button|Share audio|459,34,113,30
-ControlType.Button|Get effects|574,34,106,30
-ControlType.Button|Audio setup|343,34,114,30
-ControlType.Button|Share audio|459,34,113,30
-ControlType.Button|Get effects|574,34,106,30
 ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
 ControlType.Pane||-31660,-31999,688,40
 ControlType.Pane||-32000,-31999,1028,626
@@ -80,6 +19,77 @@ ControlType.MenuItem|System|-31992,-31992,22,22
 ControlType.Button|Restore|-31987,-31999,47,27
 ControlType.Button|Maximize|-31940,-31999,46,27
 ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Window|Audacity 4.0|0,0,1044,788
+ControlType.Window|Getting started|232,139,560,442
+ControlType.Text|List|0,32,129,36
+ControlType.Text|Main toolbar|0,32,129,36
+ControlType.RadioButton|Home|0,32,61,36
+ControlType.RadioButton|Project|61,32,68,36
+ControlType.Text|Undo and redo|984,35,60,28
+ControlType.Text|Workspace selection|755,35,228,28
+ControlType.Button|Workspace: Modern|819,35,164,28
+ControlType.Text|Audio setup and sharing|353,35,339,28
+ControlType.Button|Audio setup|353,34,114,30
+ControlType.Button|Get effects|584,34,106,30
+ControlType.Button|Audio setup|353,34,114,30
+ControlType.Button|Get effects|584,34,106,30
+ControlType.Text|List|0,32,129,36
+ControlType.Text|Main toolbar|0,32,129,36
+ControlType.RadioButton|Home|0,32,61,36
+ControlType.RadioButton|Project|61,32,68,36
+ControlType.Text|Undo and redo|984,35,60,28
+ControlType.Text|Workspace selection|755,35,228,28
+ControlType.Button|Workspace: Modern|819,35,164,28
+ControlType.Text|Audio setup and sharing|353,35,339,28
+ControlType.Button|Audio setup|353,34,114,30
+ControlType.Button|Get effects|584,34,106,30
+ControlType.Button|Audio setup|353,34,114,30
+ControlType.Button|Get effects|584,34,106,30
+ControlType.Window|sample * - Audacity 4.0|0,0,1024,720
+ControlType.TitleBar|sample * - Audacity 4.0|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Text|List|0,32,129,36
+ControlType.Text|Main toolbar|0,32,129,36
+ControlType.RadioButton|Home|0,32,61,36
+ControlType.RadioButton|Project|61,32,68,36
+ControlType.Text|Undo and redo|964,35,60,28
+ControlType.Button|Undo ‘Import’|964,34,30,30
+ControlType.Text|Workspace selection|735,35,228,28
+ControlType.Button|Workspace: Modern|799,35,164,28
+ControlType.Text|Audio setup and sharing|343,35,339,28
+ControlType.Button|Audio setup|343,34,114,30
+ControlType.Button|Share audio|459,34,113,30
+ControlType.Button|Get effects|574,34,106,30
+ControlType.Button|Audio setup|343,34,114,30
+ControlType.Button|Share audio|459,34,113,30
+ControlType.Button|Get effects|574,34,106,30
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Audacity 4.0 - 2 running windows|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 3:07 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70

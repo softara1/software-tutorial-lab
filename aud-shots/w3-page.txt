@@ -20,27 +20,22 @@ Internet access
 Ethernet 5
 No internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 2:55 PM
+ControlType.Button|Clock 3:06 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
 ControlType.Window|Audacity 4.0 Setup|262,165,499,389
-ControlType.Image|WixUI_Bmp_Banner|265,191,493,58
-ControlType.CheckBox|I accept the terms in the License Agreement|291,467,440,24
-ControlType.Button|Print|414,515,74,22
-ControlType.Button|Back|505,515,74,22
 ControlType.Button|Next|579,515,74,22
+ControlType.Button|Back|505,515,74,22
 ControlType.Button|Cancel|670,515,74,22
-ControlType.Document|WixUI_Bmp_Banner|291,271,440,186
-ControlType.ScrollBar|Vertical Scroll Bar|712,273,17,182
-ControlType.Button|Back by small amount|712,273,17,17
-ControlType.Thumb|Thumb|712,290,17,8
-ControlType.Button|Forward by large amount|712,298,17,140
-ControlType.Button|Forward by small amount|712,438,17,17
-ControlType.Text|Please read the following license agreement carefully|298,221,453,20
-ControlType.Text|End-User License Agreement|285,199,266,20
-ControlType.Text|End-User License Agreement|265,249,491,2
+ControlType.Image|WixUI_Bmp_Banner|265,191,493,58
+ControlType.Edit|WixUI_Bmp_Banner|291,324,426,24
+ControlType.Button|Change...|291,351,74,22
+ControlType.Text|Click Next to install to the default folder or click Change to choose another.|298,221,373,20
+ControlType.Text|Destination Folder|285,199,266,20
+ControlType.Text|Destination Folder|265,249,491,2
 ControlType.Text||265,503,491,2
+ControlType.Text|Install Audacity 4.0 to:|291,271,386,40
 ControlType.TitleBar|Audacity 4.0 Setup|270,173,483,23
 ControlType.MenuBar|System Menu Bar|270,173,22,22
 ControlType.MenuItem|System|270,173,22,22
