@@ -1,49 +1,297 @@
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||790,720,234,48
-ControlType.Pane||332,720,312,48
+ControlType.Pane||288,720,356,48
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||0,720,1024,48
-ControlType.Button|Start|287,720,45,48
-ControlType.Button|Search|334,728,220,32
-ControlType.Text|Search|371,734,42,19
-ControlType.Button|Task View|556,720,44,48
-ControlType.Button|File Explorer pinned|600,720,44,48
-ControlType.Button|Microsoft Edge pinned|644,720,44,48
-ControlType.Button|Terminal - 1 running window|688,720,44,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|VLC media player - 1 running window|688,720,44,48
 ControlType.Button|Show Hidden Icons|790,720,32,48
 ControlType.Button|Azure Arc|822,720,32,48
 ControlType.Image||830,736,16,16
 ControlType.Button|Network Network
-Internet access
-
-Ethernet 5
-No internet access|854,720,28,48
+Internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 1:04 PM
+ControlType.Button|Clock 1:16 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
-ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
-ControlType.Pane||366,27,688,40
-ControlType.Pane||26,27,1028,626
-ControlType.Tab||26,35,340,32
-ControlType.List||51,35,252,32
-ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
-ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
-ControlType.Button|Close Tab|260,39,32,24
-ControlType.SplitButton|New Tab|303,39,63,24
-ControlType.Custom||26,67,1028,586
-ControlType.Text|Default|26,67,1028,586
-ControlType.ScrollBar|Vertical|1038,67,16,586
-ControlType.Button|Vertical Small Decrease|1038,67,16,16
-ControlType.Button|Vertical Large Decrease|1038,83,16,445
-ControlType.Button|Vertical Small Increase|1038,637,16,16
-ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
-ControlType.MenuBar|System Menu Bar|26,34,22,22
-ControlType.MenuItem|System|26,34,22,22
-ControlType.Button|Minimize|915,27,47,30
-ControlType.Button|Maximize|962,27,46,30
-ControlType.Button|Close|1008,27,47,30
+ControlType.Window|VLC media player|204,119,616,459
+ControlType.Window|Simple Preferences|104,-21,816,739
+ControlType.TitleBar|Simple Preferences|112,-13,800,23
+ControlType.MenuBar|System Menu Bar|112,-13,22,22
+ControlType.MenuItem|System|112,-13,22,22
+ControlType.Button|Minimize|773,-20,47,30
+ControlType.Button|Maximize|820,-20,46,30
+ControlType.Button|Close|866,-20,47,30
+ControlType.Pane||121,19,782,638
+ControlType.Custom||121,19,782,638
+ControlType.Custom||121,19,535,73
+ControlType.Custom||122,20,533,71
+ControlType.CheckBox|Interface|122,20,88,71
+ControlType.CheckBox|Audio|211,20,88,71
+ControlType.CheckBox|Video|300,20,88,71
+ControlType.CheckBox|Subtitles / OSD|389,20,88,71
+ControlType.CheckBox|Input / Codecs|478,20,88,71
+ControlType.CheckBox|Hotkeys|567,20,88,71
+ControlType.Pane||121,98,782,559
+ControlType.Custom||121,98,782,559
+ControlType.Text|Interface Settings|124,101,776,23
+ControlType.Custom||124,130,776,3
+ControlType.Custom||124,139,776,515
+ControlType.Custom||124,139,759,515
+ControlType.Custom||124,139,759,622
+ControlType.Custom|Language|133,148,741,53
+ControlType.Text|Menus language:|143,171,358,20
+ControlType.ComboBox|Menus language: Down|507,171,357,20
+ControlType.ListItem|Auto|0,0,623,13
+ControlType.ListItem|American English|0,13,623,13
+ControlType.ListItem|????|0,26,623,13
+ControlType.ListItem|Aragonés|0,39,623,13
+ControlType.ListItem|???????|0,52,623,13
+ControlType.ListItem|Asturianu|0,65,623,13
+ControlType.ListItem|?????????? ????|0,78,623,13
+ControlType.ListItem|??'/???|0,91,623,13
+ControlType.ListItem|?????|0,104,623,13
+ControlType.ListItem|Português Brasileiro|0,117,623,13
+ControlType.ListItem|British English|0,130,623,13
+ControlType.ListItem|????????|0,143,623,20
+ControlType.ListItem|??a ????????|0,163,623,13
+ControlType.ListItem|????????? ????|0,176,623,13
+ControlType.ListItem|Català|0,189,623,13
+ControlType.ListItem|????|0,202,623,13
+ControlType.ListItem|Corsu|0,215,623,13
+ControlType.ListItem|Ceština|0,228,623,13
+ControlType.ListItem|Cymraeg|0,241,623,13
+ControlType.ListItem|Dansk|0,254,623,13
+ControlType.ListItem|Nederlands|0,267,623,13
+ControlType.ListItem|Suomi|0,280,623,13
+ControlType.ListItem|Esperanto|0,293,623,13
+ControlType.ListItem|eesti keel|0,306,623,13
+ControlType.ListItem|Euskara|0,319,623,13
+ControlType.ListItem|Français|0,332,623,13
+ControlType.ListItem|Gaeilge|0,345,623,13
+ControlType.ListItem|Gàidhlig|0,358,623,13
+ControlType.ListItem|Galego|0,371,623,13
+ControlType.ListItem|???????|0,384,623,13
+ControlType.ListItem|Deutsch|0,397,623,13
+ControlType.ListItem|?????|0,410,623,13
+ControlType.ListItem|hrvatski|0,423,623,13
+ControlType.ListItem|?????|0,436,623,13
+ControlType.ListItem|Latviešu valoda|0,449,623,13
+ControlType.ListItem|Magyar|0,462,623,13
+ControlType.ListItem|?????|0,475,623,13
+ControlType.Custom|Look and feel|133,207,741,244
+ControlType.RadioButton|Use custom skin|591,231,98,17
+ControlType.RadioButton|Use native style|317,231,99,17
+ControlType.Custom|Look and feel|317,256,373,3
+ControlType.Pane|Look and feel|143,265,721,185
+ControlType.Custom||143,265,721,185
+ControlType.Image||143,321,122,73
+ControlType.Custom||271,274,593,167
+ControlType.CheckBox|Resize interface to video size|562,298,161,17
+ControlType.ComboBox|Show media change popup: Down|562,369,174,20
+ControlType.ListItem|Never|0,0,640,13
+ControlType.ListItem|When minimized|0,13,640,13
+ControlType.ListItem|Always|0,26,640,13
+ControlType.ComboBox|Force window style: Down|562,395,174,20
+ControlType.ListItem|System's default|0,0,640,13
+ControlType.ListItem||0,13,640,1
+ControlType.ListItem|Windows|0,14,640,13
+ControlType.ListItem|WindowsXP|0,27,640,13
+ControlType.ListItem|WindowsVista|0,40,640,13
+ControlType.ListItem|Fusion|0,53,640,13
+ControlType.CheckBox|Show controls in full screen mode|281,274,180,17
+ControlType.CheckBox|Pause playback when minimized|562,323,172,17
+ControlType.Text|Show media change popup:|281,369,155,20
+ControlType.CheckBox|Start in minimal view mode|281,323,147,17
+ControlType.Text|Force window style:|281,395,96,20
+ControlType.CheckBox|Integrate video in interface|281,298,153,17
+ControlType.CheckBox|Show systray icon|281,346,108,17
+ControlType.Text|Auto raising the interface:|281,421,155,20
+ControlType.ComboBox|Auto raising the interface: Down|562,421,174,20
+ControlType.ListItem|Never|0,0,640,13
+ControlType.ListItem|Video|0,13,640,13
+ControlType.ListItem|Audio|0,26,640,13
+ControlType.ListItem|Audio/Video|0,39,640,13
+ControlType.CheckBox|Use a dark palette|562,346,109,17
+ControlType.Custom|Playlist and Instances|133,457,741,122
+ControlType.CheckBox|Use only one instance when started from file manager|143,503,280,17
+ControlType.CheckBox|Display playlist tree|143,526,114,17
+ControlType.CheckBox|Pause on the last frame of a video|507,526,186,17
+ControlType.CheckBox|Enqueue items into playlist in one instance mode|507,480,252,17
+ControlType.ComboBox|Continue playback? Down|507,549,357,20
+ControlType.ListItem|Never|0,0,640,13
+ControlType.ListItem|Ask|0,13,640,13
+ControlType.ListItem|Always|0,26,640,13
+ControlType.Text|Continue playback?|143,549,358,20
+ControlType.CheckBox|Allow only one instance|143,480,133,17
+ControlType.Custom|Privacy / Network Interaction|133,585,741,105
+ControlType.CheckBox|Activate updates notifier|143,609,140,17
+ControlType.Spinner|Privacy / Network Interaction|507,608,357,20
+ControlType.CheckBox|Save recently played items|143,637,150,17
+ControlType.Text|Filter:|325,634,176,23
+ControlType.Edit|Filter:|507,635,357,20
+ControlType.CheckBox|Allow metadata network access|143,663,172,17
+ControlType.Custom|Operating System Integration|133,696,741,56
+ControlType.Text|File extensions association|143,719,127,23
+ControlType.Button|Set up associations...|509,719,220,23
+ControlType.Custom||883,139,17,515
+ControlType.ScrollBar||883,139,17,515
+ControlType.Custom|Show settings|121,663,98,38
+ControlType.RadioButton|Simple|125,680,52,17
+ControlType.RadioButton|All|181,680,33,17
+ControlType.Custom||231,678,672,23
+ControlType.Button|Save Enter|747,678,75,23
+ControlType.Button|Cancel Alt+C|828,678,75,23
+ControlType.Button|Reset Preferences Alt+R|231,678,97,23
+ControlType.Window|Adjustments and Effects|-206,119,440,455
+ControlType.TitleBar|Adjustments and Effects|-198,127,424,23
+ControlType.Button|Close|205,126,21,21
+ControlType.Custom||-198,152,424,387
+ControlType.Pane||-196,174,418,361
+ControlType.Custom||-196,174,418,361
+ControlType.Custom||-187,183,400,343
+ControlType.Pane||-185,205,394,317
+ControlType.Custom||-185,205,394,317
+ControlType.CheckBox|Enable|-176,216,53,17
+ControlType.CheckBox|2 Pass|-115,216,52,17
+ControlType.Text|Preset|24,214,31,22
+ControlType.ComboBox|Preset Down|61,214,139,22
+ControlType.ListItem||0,0,640,13
+ControlType.ListItem|Flat|0,13,640,16
+ControlType.ListItem|Classical|0,29,640,16
+ControlType.ListItem|Club|0,45,640,16
+ControlType.ListItem|Dance|0,61,640,16
+ControlType.ListItem|Full bass|0,77,640,16
+ControlType.ListItem|Full bass and treble|0,93,640,16
+ControlType.ListItem|Full treble|0,109,640,16
+ControlType.ListItem|Headphones|0,125,640,16
+ControlType.ListItem|Large Hall|0,141,640,16
+ControlType.ListItem|Live|0,157,640,16
+ControlType.ListItem|Party|0,173,640,16
+ControlType.ListItem|Pop|0,189,640,16
+ControlType.ListItem|Reggae|0,205,640,16
+ControlType.ListItem|Rock|0,221,640,16
+ControlType.ListItem|Ska|0,237,640,16
+ControlType.ListItem|Soft|0,253,640,16
+ControlType.ListItem|Soft rock|0,269,640,16
+ControlType.ListItem|Techno|0,285,640,16
+ControlType.Slider|Preamp|-176,242,22,237
+ControlType.Text|Preamp|-176,491,28,8
+ControlType.Custom||-142,242,342,271
+ControlType.Slider||-133,251,27,225
+ControlType.Text|0.0 dB|-130,496,20,8
+ControlType.Text|60 Hz|-129,482,18,8
+ControlType.Slider||-100,251,27,225
+ControlType.Text|0.0 dB|-97,496,20,8
+ControlType.Text|170 Hz|-98,482,22,8
+ControlType.Slider||-67,251,27,225
+ControlType.Text|0.0 dB|-64,496,20,8
+ControlType.Text|310 Hz|-65,482,22,8
+ControlType.Slider||-34,251,27,225
+ControlType.Text|0.0 dB|-31,496,20,8
+ControlType.Text|600 Hz|-32,482,22,8
+ControlType.Slider||-1,251,27,225
+ControlType.Text|0.0 dB|2,496,20,8
+ControlType.Text|1 KHz|3,482,18,8
+ControlType.Slider||32,251,27,225
+ControlType.Text|0.0 dB|35,496,20,8
+ControlType.Text|3 KHz|36,482,18,8
+ControlType.Slider||65,251,27,225
+ControlType.Text|0.0 dB|68,496,20,8
+ControlType.Text|6 KHz|69,482,18,8
+ControlType.Slider||98,251,27,225
+ControlType.Text|0.0 dB|101,496,20,8
+ControlType.Text|12 KHz|100,482,22,8
+ControlType.Slider||131,251,27,225
+ControlType.Text|0.0 dB|134,496,20,8
+ControlType.Text|14 KHz|133,482,22,8
+ControlType.Slider||164,251,27,225
+ControlType.Text|0.0 dB|167,496,20,8
+ControlType.Text|16 KHz|166,482,22,8
+ControlType.Text|12.0 dB|-176,505,28,8
+ControlType.Tab|Equalizer|-187,183,392,21
+ControlType.TabItem|Equalizer|-187,183,67,21
+ControlType.TabItem|Compressor|-120,183,81,21
+ControlType.TabItem|Spatializer|-39,183,73,21
+ControlType.TabItem|Stereo Widener|34,183,99,21
+ControlType.TabItem|Advanced|133,183,72,21
+ControlType.Tab|Audio Effects|-198,152,275,21
+ControlType.TabItem|Audio Effects|-198,152,88,21
+ControlType.TabItem|Video Effects|-110,152,87,21
+ControlType.TabItem|Synchronization|-23,152,100,21
+ControlType.Custom||-198,542,424,23
+ControlType.Button|Save Alt+S|151,542,75,23
+ControlType.Button|Close Enter|70,542,75,23
+ControlType.Pane|QWidgetClassWindow|212,171,600,399
+ControlType.Pane|ControlsWidgetClassWindow|212,536,600,34
+ControlType.Custom||698,537,101,32
+ControlType.Image||698,553,16,16
+ControlType.Slider||714,543,85,26
+ControlType.Custom||799,556,13,13
+ControlType.Button||215,537,32,32
+ControlType.Button||259,540,26,26
+ControlType.Button||285,540,26,26
+ControlType.Button||311,540,26,26
+ControlType.Button||349,540,26,26
+ControlType.Button||375,540,26,26
+ControlType.Button||413,540,26,26
+ControlType.CheckBox||439,540,26,26
+ControlType.CheckBox||465,540,26,26
+ControlType.Pane|InputControlsWidgetClassWindow|212,518,600,18
+ControlType.Text|--:--|212,518,34,18
+ControlType.Slider||246,518,532,18
+ControlType.Text|--:--|778,518,34,18
+ControlType.Pane|QStackedWidgetClassWindow|212,171,600,347
+ControlType.Pane|BackgroundWidgetClassWindow|212,171,600,347
+ControlType.MenuBar|QMenuBarClassWindow|212,150,600,21
+ControlType.MenuItem|Media Alt+M|212,150,49,20
+ControlType.MenuItem|Playback Alt+l|261,150,63,20
+ControlType.MenuItem|Audio Alt+A|324,150,48,20
+ControlType.MenuItem|Video Alt+V|372,150,46,20
+ControlType.MenuItem|Subtitle Alt+t|418,150,56,20
+ControlType.MenuItem|Tools Alt+s|474,150,44,20
+ControlType.MenuItem|View Alt+i|518,150,41,20
+ControlType.MenuItem|Help Alt+H|559,150,41,20
+ControlType.TitleBar|VLC media player|212,127,600,23
+ControlType.MenuBar|System Menu Bar|212,127,22,22
+ControlType.MenuItem|System|212,127,22,22
+ControlType.Button|Minimize|673,120,47,30
+ControlType.Button|Maximize|720,120,46,30
+ControlType.Button|Close|766,120,47,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
+ControlType.Pane||392,53,688,40
+ControlType.Pane||52,53,1028,626
+ControlType.Tab||52,61,340,32
+ControlType.List||77,61,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
+ControlType.Button|Close Tab|286,65,32,24
+ControlType.SplitButton|New Tab|329,65,63,24
+ControlType.Custom||52,93,1028,586
+ControlType.Text|Default|52,93,1028,586
+ControlType.ScrollBar|Vertical|1064,93,16,586
+ControlType.Button|Vertical Small Decrease|1064,93,16,16
+ControlType.Button|Vertical Large Decrease|1064,109,16,445
+ControlType.Button|Vertical Small Increase|1064,663,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
+ControlType.MenuBar|System Menu Bar|52,60,22,22
+ControlType.MenuItem|System|52,60,22,22
+ControlType.Button|Minimize|941,53,47,30
+ControlType.Button|Maximize|988,53,46,30
+ControlType.Button|Close|1034,53,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70
@@ -52,3 +300,4 @@ ControlType.ListItem|Google Chrome|0,201,78,85
 ControlType.ListItem|Microsoft Edge|0,299,78,85
 ControlType.ListItem|R 4.6.2|0,397,78,70
 ControlType.ListItem|Unity Hub|0,495,78,70
+ControlType.ListItem|VLC media player|0,593,78,85

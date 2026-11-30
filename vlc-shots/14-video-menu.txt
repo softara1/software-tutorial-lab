@@ -1,49 +1,105 @@
+ControlType.Menu|vlc|372,170,165,262
+ControlType.MenuItem|Video Track Alt+T|375,173,158,22
+ControlType.Separator||375,195,158,9
+ControlType.MenuItem|Fullscreen Alt+F|375,204,158,22
+ControlType.MenuItem|Always Fit Window Alt+W|375,226,158,22
+ControlType.MenuItem|Set as Wallpaper Alt+p|375,248,158,22
+ControlType.Separator||375,270,158,9
+ControlType.MenuItem|Zoom Alt+Z|375,279,158,22
+ControlType.MenuItem|Aspect Ratio Alt+A|375,301,158,22
+ControlType.MenuItem|Crop Alt+C|375,323,158,22
+ControlType.Separator||375,345,158,9
+ControlType.MenuItem|Deinterlace Alt+D|375,354,158,22
+ControlType.MenuItem|Deinterlace mode Alt+D|375,376,158,22
+ControlType.Separator||375,398,158,9
+ControlType.MenuItem|Take Snapshot Alt+S|375,407,158,22
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||790,720,234,48
-ControlType.Pane||332,720,312,48
+ControlType.Pane||288,720,356,48
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||0,720,1024,48
-ControlType.Button|Start|287,720,45,48
-ControlType.Button|Search|334,728,220,32
-ControlType.Text|Search|371,734,42,19
-ControlType.Button|Task View|556,720,44,48
-ControlType.Button|File Explorer pinned|600,720,44,48
-ControlType.Button|Microsoft Edge pinned|644,720,44,48
-ControlType.Button|Terminal - 1 running window|688,720,44,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|VLC media player - 1 running window|688,720,44,48
 ControlType.Button|Show Hidden Icons|790,720,32,48
 ControlType.Button|Azure Arc|822,720,32,48
 ControlType.Image||830,736,16,16
 ControlType.Button|Network Network
-Internet access
-
-Ethernet 5
-No internet access|854,720,28,48
+Internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 1:04 PM
+ControlType.Button|Clock 1:16 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
-ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
-ControlType.Pane||366,27,688,40
-ControlType.Pane||26,27,1028,626
-ControlType.Tab||26,35,340,32
-ControlType.List||51,35,252,32
-ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
-ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
-ControlType.Button|Close Tab|260,39,32,24
-ControlType.SplitButton|New Tab|303,39,63,24
-ControlType.Custom||26,67,1028,586
-ControlType.Text|Default|26,67,1028,586
-ControlType.ScrollBar|Vertical|1038,67,16,586
-ControlType.Button|Vertical Small Decrease|1038,67,16,16
-ControlType.Button|Vertical Large Decrease|1038,83,16,445
-ControlType.Button|Vertical Small Increase|1038,637,16,16
-ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
-ControlType.MenuBar|System Menu Bar|26,34,22,22
-ControlType.MenuItem|System|26,34,22,22
-ControlType.Button|Minimize|915,27,47,30
-ControlType.Button|Maximize|962,27,46,30
-ControlType.Button|Close|1008,27,47,30
+ControlType.Window|VLC media player|204,119,616,459
+ControlType.Pane|QWidgetClassWindow|212,171,600,399
+ControlType.Pane|ControlsWidgetClassWindow|212,536,600,34
+ControlType.Custom||698,537,101,32
+ControlType.Image||698,553,16,16
+ControlType.Slider||714,543,85,26
+ControlType.Custom||799,556,13,13
+ControlType.Button||215,537,32,32
+ControlType.Button||259,540,26,26
+ControlType.Button||285,540,26,26
+ControlType.Button||311,540,26,26
+ControlType.Button||349,540,26,26
+ControlType.Button||375,540,26,26
+ControlType.Button||413,540,26,26
+ControlType.CheckBox||439,540,26,26
+ControlType.CheckBox||465,540,26,26
+ControlType.Pane|InputControlsWidgetClassWindow|212,518,600,18
+ControlType.Text|--:--|212,518,34,18
+ControlType.Slider||246,518,532,18
+ControlType.Text|--:--|778,518,34,18
+ControlType.Pane|QStackedWidgetClassWindow|212,171,600,347
+ControlType.Pane|BackgroundWidgetClassWindow|212,171,600,347
+ControlType.MenuBar|QMenuBarClassWindow|212,150,600,21
+ControlType.MenuItem|Media Alt+M|212,150,49,20
+ControlType.MenuItem|Playback Alt+l|261,150,63,20
+ControlType.MenuItem|Audio Alt+A|324,150,48,20
+ControlType.MenuItem|Video Alt+V|372,150,46,20
+ControlType.MenuItem|Subtitle Alt+t|418,150,56,20
+ControlType.MenuItem|Tools Alt+s|474,150,44,20
+ControlType.MenuItem|View Alt+i|518,150,41,20
+ControlType.MenuItem|Help Alt+H|559,150,41,20
+ControlType.TitleBar|VLC media player|212,127,600,23
+ControlType.MenuBar|System Menu Bar|212,127,22,22
+ControlType.MenuItem|System|212,127,22,22
+ControlType.Button|Minimize|673,120,47,30
+ControlType.Button|Maximize|720,120,46,30
+ControlType.Button|Close|766,120,47,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
+ControlType.Pane||392,53,688,40
+ControlType.Pane||52,53,1028,626
+ControlType.Tab||52,61,340,32
+ControlType.List||77,61,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
+ControlType.Button|Close Tab|286,65,32,24
+ControlType.SplitButton|New Tab|329,65,63,24
+ControlType.Custom||52,93,1028,586
+ControlType.Text|Default|52,93,1028,586
+ControlType.ScrollBar|Vertical|1064,93,16,586
+ControlType.Button|Vertical Small Decrease|1064,93,16,16
+ControlType.Button|Vertical Large Decrease|1064,109,16,445
+ControlType.Button|Vertical Small Increase|1064,663,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
+ControlType.MenuBar|System Menu Bar|52,60,22,22
+ControlType.MenuItem|System|52,60,22,22
+ControlType.Button|Minimize|941,53,47,30
+ControlType.Button|Maximize|988,53,46,30
+ControlType.Button|Close|1034,53,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70
@@ -52,3 +108,4 @@ ControlType.ListItem|Google Chrome|0,201,78,85
 ControlType.ListItem|Microsoft Edge|0,299,78,85
 ControlType.ListItem|R 4.6.2|0,397,78,70
 ControlType.ListItem|Unity Hub|0,495,78,70
+ControlType.ListItem|VLC media player|0,593,78,85

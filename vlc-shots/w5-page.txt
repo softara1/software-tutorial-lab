@@ -1,49 +1,74 @@
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||790,720,234,48
-ControlType.Pane||332,720,312,48
+ControlType.Pane||288,720,356,48
 ControlType.Pane||0,720,1024,48
 ControlType.Pane||0,720,1024,48
-ControlType.Button|Start|287,720,45,48
-ControlType.Button|Search|334,728,220,32
-ControlType.Text|Search|371,734,42,19
-ControlType.Button|Task View|556,720,44,48
-ControlType.Button|File Explorer pinned|600,720,44,48
-ControlType.Button|Microsoft Edge pinned|644,720,44,48
-ControlType.Button|Terminal - 1 running window|688,720,44,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|vlc-setup - 1 running window|688,720,44,48
 ControlType.Button|Show Hidden Icons|790,720,32,48
 ControlType.Button|Azure Arc|822,720,32,48
 ControlType.Image||830,736,16,16
 ControlType.Button|Network Network
-Internet access
-
-Ethernet 5
-No internet access|854,720,28,48
+Internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 1:03 PM
+ControlType.Button|Clock 1:15 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
-ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
-ControlType.Pane||366,27,688,40
-ControlType.Pane||26,27,1028,626
-ControlType.Tab||26,35,340,32
-ControlType.List||51,35,252,32
-ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
-ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
-ControlType.Button|Close Tab|260,39,32,24
-ControlType.SplitButton|New Tab|303,39,63,24
-ControlType.Custom||26,67,1028,586
-ControlType.Text|Default|26,67,1028,586
-ControlType.ScrollBar|Vertical|1038,67,16,586
-ControlType.Button|Vertical Small Decrease|1038,67,16,16
-ControlType.Button|Vertical Large Decrease|1038,83,16,445
-ControlType.Button|Vertical Small Increase|1038,637,16,16
-ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
-ControlType.MenuBar|System Menu Bar|26,34,22,22
-ControlType.MenuItem|System|26,34,22,22
-ControlType.Button|Minimize|915,27,47,30
-ControlType.Button|Maximize|962,27,46,30
-ControlType.Button|Close|1008,27,47,30
+ControlType.Window|VLC media player Setup |260,165,503,390
+ControlType.Button|< Back|512,518,75,23
+ControlType.Button|Next >|587,518,75,23
+ControlType.Button|Cancel|673,518,75,23
+ControlType.Text||271,505,480,2
+ControlType.Text||263,248,508,2
+ControlType.Text|VideoLAN VLC media player |271,497,483,13
+ControlType.Text|VideoLAN VLC media player|271,497,483,13
+ControlType.Text|VideoLAN VLC media player|263,191,498,57
+ControlType.Text|Installing|278,199,420,16
+ControlType.Text|Please wait while VLC media player is being installed.|286,217,413,26
+ControlType.Image|Please wait while VLC media player is being installed.|713,204,32,32
+ControlType.Button|Show details|288,306,90,23
+ControlType.ProgressBar||286,280,450,18
+ControlType.Text|Extract: vlc.mo|286,264,450,16
+ControlType.TitleBar|VLC media player Setup |268,173,487,23
+ControlType.MenuBar|System Menu Bar|268,173,22,22
+ControlType.MenuItem|System|268,173,22,22
+ControlType.Button|Minimize|621,166,47,25
+ControlType.Button|Maximize|668,166,46,25
+ControlType.Button|Close|714,166,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
+ControlType.Pane||392,53,688,40
+ControlType.Pane||52,53,1028,626
+ControlType.Tab||52,61,340,32
+ControlType.List||77,61,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
+ControlType.Button|Close Tab|286,65,32,24
+ControlType.SplitButton|New Tab|329,65,63,24
+ControlType.Custom||52,93,1028,586
+ControlType.Text|Default|52,93,1028,586
+ControlType.ScrollBar|Vertical|1064,93,16,586
+ControlType.Button|Vertical Small Decrease|1064,93,16,16
+ControlType.Button|Vertical Large Decrease|1064,109,16,445
+ControlType.Button|Vertical Small Increase|1064,663,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
+ControlType.MenuBar|System Menu Bar|52,60,22,22
+ControlType.MenuItem|System|52,60,22,22
+ControlType.Button|Minimize|941,53,47,30
+ControlType.Button|Maximize|988,53,46,30
+ControlType.Button|Close|1034,53,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70
