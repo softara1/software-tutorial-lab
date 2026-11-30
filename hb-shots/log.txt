@@ -1,0 +1,5 @@
+2026-11-30T17:00:25 size 25331264
+2026-11-30T17:01:41 install exit 0
+2026-11-30T17:01:41 exe C:\Program Files\HandBrake\HandBrake.exe
+2026-11-30T17:01:47 video 5510872
+2026-11-30T17:03:21 proc HandBrake HandBrake
