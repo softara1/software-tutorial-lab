@@ -6,6 +6,7 @@ public class SXW{[DllImport("user32.dll")]public static extern bool GetWindowRec
 "@
 $out="$PWD\vlc-shots";New-Item -ItemType Directory -Force $out|Out-Null
 $wsh=New-Object -ComObject WScript.Shell
+$sh=New-Object -ComObject Shell.Application;$sh.MinimizeAll()
 function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$bmp.Save("$out\$n.png");$g.Dispose();$bmp.Dispose()}
 function Dump($n){$root=[Windows.Automation.AutomationElement]::RootElement;$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);$lines=foreach($el in $all){try{$r=$el.Current.BoundingRectangle;if($r.Width -gt 0){"$($el.Current.ControlType.ProgrammaticName)|$($el.Current.Name)|$r"}}catch{}};$lines|Set-Content "$out\$n.txt"}
 function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
@@ -14,7 +15,7 @@ function Pick($name,$pat){$all=[Windows.Automation.AutomationElement]::RootEleme
 $url='https://download.videolan.org/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe'
 try{Invoke-WebRequest $url -OutFile "$PWD\vlc-setup.exe" -UseBasicParsing}catch{Log ('dl fail '+$_)}
 Log ('size '+(Get-Item "$PWD\vlc-setup.exe").Length)
-$p=Start-Process "$PWD\vlc-setup.exe" -PassThru;Start-Sleep 20;Mouse;Shot 'w0-language';Dump 'w0-language'
+$sh.MinimizeAll();Start-Sleep 2;$p=Start-Process "$PWD\vlc-setup.exe" -PassThru;Start-Sleep 20;Mouse;Shot 'w0-language';Dump 'w0-language'
 $wsh.SendKeys('{ENTER}');Start-Sleep 4;Mouse;Shot 'w1-welcome';Dump 'w1-welcome'
 for($i=2;$i -le 6;$i++){ $ok=(Pick 'Next >' 'inv') -or (Pick 'I Agree' 'inv'); if(!$ok){$wsh.SendKeys('{ENTER}')}; Start-Sleep 3;Mouse;Shot "w$i-page";Dump "w$i-page" }
 Get-Process | Where-Object {$_.ProcessName -like 'vlc*'}|Stop-Process -Force -ErrorAction SilentlyContinue
@@ -27,7 +28,7 @@ $d="$env:USERPROFILE\Videos";New-Item -ItemType Directory -Force $d|Out-Null
 try{Invoke-WebRequest 'https://www.w3schools.com/html/mov_bbb.mp4' -OutFile "$d\sample.mp4" -UseBasicParsing}catch{Log ('mp4 fail '+$_)}
 Log ('mp4 '+(Get-Item "$d\sample.mp4").Length)
 Set-Content "$d\sample.srt" @('1','00:00:01,000 --> 00:00:04,000','Hello from the subtitle file','','2','00:00:05,000 --> 00:00:08,000','Second line')
-Start-Process $exe -ArgumentList "`"$d\sample.mp4`"" ;Start-Sleep 14;Mouse;Shot '10-playing';Dump '10-playing'
+$sh.MinimizeAll();Start-Sleep 2;Start-Process $exe -ArgumentList "`"$d\sample.mp4`"" ;Start-Sleep 12;[void](Pick 'Continue' 'inv');Start-Sleep 4;$wsh.AppActivate('VLC')|Out-Null;Start-Sleep 1;$wsh.SendKeys('% x');Start-Sleep 6;Mouse;Shot '10-playing';Dump '10-playing'
 function Key($k,$name,$wait){$wsh.AppActivate('VLC')|Out-Null;Start-Sleep 1;$wsh.SendKeys($k);Start-Sleep $wait;Mouse;Shot $name;Dump $name}
 Key '%m' '11-media-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
