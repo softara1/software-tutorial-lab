@@ -20,12 +20,12 @@ Internet access
 Ethernet 5
 No internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 2:46 PM
+ControlType.Button|Clock 2:57 PM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
 ControlType.Window|sample * - Audacity 4.0|0,0,1024,720
-ControlType.Window|Getting started|232,139,560,442
+ControlType.Window|Audacity4|203,30,219,153
 ControlType.Text|List|0,32,129,36
 ControlType.Text|Main toolbar|0,32,129,36
 ControlType.RadioButton|Home|0,32,61,36
