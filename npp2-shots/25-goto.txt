@@ -1,0 +1,260 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,312,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer - 1 running window pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Notepad++ - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 12:28 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|plugins - File Explorer|122,70,800,600
+ControlType.Pane||417,70,497,35
+ControlType.Pane|plugins|130,206,784,456
+ControlType.Pane||130,206,784,456
+ControlType.StatusBar|Status bar|130,638,784,24
+ControlType.Group|Property Field|137,638,52,24
+ControlType.Text|5 items|142,638,42,24
+ControlType.Group|View Modes|862,638,48,24
+ControlType.RadioButton|Details|862,638,24,24
+ControlType.RadioButton|Large Icons|886,638,24,24
+ControlType.Pane|Control Host|132,206,154,432
+ControlType.Tree|Namespace Tree Control|132,206,154,432
+ControlType.ScrollBar|Vertical Scroll Bar|269,206,17,432
+ControlType.Button|Back by small amount|269,206,17,17
+ControlType.Thumb|Thumb|269,223,17,367
+ControlType.Button|Forward by large amount|269,590,17,31
+ControlType.Button|Forward by small amount|269,621,17,17
+ControlType.TreeItem|Home|183,212,37,32
+ControlType.TreeItem|Gallery|183,244,40,32
+ControlType.TreeItem|Desktop|183,308,47,32
+ControlType.TreeItem|Downloads|183,340,63,32
+ControlType.TreeItem|Documents|183,372,65,32
+ControlType.TreeItem|Pictures|183,404,46,32
+ControlType.TreeItem|Music|183,436,36,32
+ControlType.TreeItem|Videos|183,468,39,32
+ControlType.TreeItem|This PC|183,532,44,32
+ControlType.TreeItem|Network|183,564,49,32
+ControlType.TreeItem|Linux|183,596,32,32
+ControlType.Pane|Shell Folder View|290,206,624,432
+ControlType.List|Items View|290,206,624,432
+ControlType.ScrollBar|Horizontal|290,621,624,17
+ControlType.Button|Column left|290,621,17,17
+ControlType.Custom|Position|307,621,588,17
+ControlType.Button|Page right|895,621,2,17
+ControlType.Button|Column right|897,621,17,17
+ControlType.Header|Header|290,206,626,25
+ControlType.SplitButton|Name|290,206,272,25
+ControlType.Button|Filter dropdown|546,206,15,25
+ControlType.SplitButton|Date modified|562,206,144,25
+ControlType.Button|Filter dropdown|690,206,15,25
+ControlType.SplitButton|Type|706,206,120,25
+ControlType.Button|Filter dropdown|810,206,15,25
+ControlType.SplitButton|Size|826,206,80,25
+ControlType.Button|Filter dropdown|890,206,15,25
+ControlType.ListItem|Config|304,237,598,24
+ControlType.Edit|Name|326,240,236,19
+ControlType.Edit|Date modified|562,240,144,19
+ControlType.Edit|Type|706,240,120,19
+ControlType.Edit|Size|826,240,80,19
+ControlType.ListItem|disabled|304,265,598,24
+ControlType.Edit|Name|326,268,236,19
+ControlType.Edit|Date modified|562,268,144,19
+ControlType.Edit|Type|706,268,120,19
+ControlType.Edit|Size|826,268,80,19
+ControlType.ListItem|mimeTools|304,293,598,24
+ControlType.Edit|Name|326,296,236,19
+ControlType.Edit|Date modified|562,296,144,19
+ControlType.Edit|Type|706,296,120,19
+ControlType.Edit|Size|826,296,80,19
+ControlType.ListItem|NppConverter|304,321,598,24
+ControlType.Edit|Name|326,324,236,19
+ControlType.Edit|Date modified|562,324,144,19
+ControlType.Edit|Type|706,324,120,19
+ControlType.Edit|Size|826,324,80,19
+ControlType.ListItem|NppExport|304,349,598,24
+ControlType.Edit|Name|326,352,236,19
+ControlType.Edit|Date modified|562,352,144,19
+ControlType.Edit|Type|706,352,120,19
+ControlType.Edit|Size|826,352,80,19
+ControlType.Pane||130,72,784,134
+ControlType.Pane||130,72,784,134
+ControlType.Tab||130,72,784,38
+ControlType.List||132,72,250,38
+ControlType.TabItem|plugins|134,78,248,32
+ControlType.Image||147,86,16,16
+ControlType.Text|plugins|173,86,40,15
+ControlType.Button|Close Tab|341,82,32,24
+ControlType.Button|Add New Tab|385,83,32,24
+||133,110,198,48
+ControlType.Button|Back|141,118,32,32
+ControlType.Button|Forward|189,118,32,32
+ControlType.Button|Up to "Notepad++" (Alt + Up Arrow)|237,118,32,32
+ControlType.Button|Refresh "plugins" (F5)|285,118,32,32
+ControlType.Group||331,118,406,32
+ControlType.Edit|Address Bar|331,118,406,32
+ControlType.SplitButton|This PC|344,122,51,24
+ControlType.Image||344,126,16,16
+ControlType.Group||395,122,314,24
+ControlType.SplitButton|More|395,122,31,24
+ControlType.SplitButton|Notepad++|426,122,115,24
+ControlType.Text|Notepad++|435,124,74,19
+ControlType.SplitButton|plugins|541,122,88,24
+ControlType.Text|plugins|550,124,46,19
+ControlType.Group||745,118,158,32
+ControlType.Edit| Search plugins|745,118,158,32
+ControlType.Text| Search plugins|756,124,94,19
+||130,159,624,46
+ControlType.Button|New|136,159,86,46
+ControlType.Image||148,175,16,16
+ControlType.Button|Cut|233,159,40,46
+ControlType.Image||245,175,16,16
+ControlType.Button|Copy|281,159,40,46
+ControlType.Image||293,175,16,16
+ControlType.Button|Paste|329,159,40,46
+ControlType.Image||341,175,16,16
+ControlType.Button|Rename|377,159,40,46
+ControlType.Image||389,175,16,16
+ControlType.Button|Share|425,159,40,46
+ControlType.Image||437,175,16,16
+ControlType.Button|Delete|473,159,40,46
+ControlType.Image||485,175,16,16
+ControlType.Button|Sort|524,159,84,46
+ControlType.Image||536,175,16,16
+ControlType.Button|View|612,159,87,46
+ControlType.Image||624,175,16,16
+ControlType.Button|More options|706,159,48,46
+||811,159,103,46
+ControlType.Button|Details|819,159,85,46
+ControlType.Image||831,175,16,16
+ControlType.TitleBar|plugins - File Explorer|130,78,784,23
+ControlType.MenuBar|System Menu Bar|130,78,22,22
+ControlType.MenuItem|System|130,78,22,22
+ControlType.Button|Minimize|775,71,47,30
+ControlType.Button|Maximize|822,71,46,30
+ControlType.Button|Close|868,71,47,30
+ControlType.Window|C:\Users\runneradmin\Documents\hello.py - Notepad++ [Administrator]|0,0,1024,700
+ControlType.Pane|def greet(name):
+    print("Hello, " + name)
+
+for n in ["Ali","Sara","Omar"]:
+    greet(n)
+|10,102,1004,565
+ControlType.ScrollBar|Vertical Scroll Bar|995,104,17,561
+ControlType.Button|Back by small amount|995,104,17,17
+ControlType.Thumb|Thumb|995,121,17,458
+ControlType.Button|Forward by large amount|995,579,17,69
+ControlType.Button|Forward by small amount|995,648,17,17
+ControlType.Tab|Tab|8,76,1008,593
+ControlType.TabItem|notes.txt|10,78,109,22
+ControlType.TabItem|hello.py|119,78,106,22
+ControlType.StatusBar|Python file|8,669,1008,23
+ControlType.Edit|Python file|8,671,233,21
+ControlType.Edit|length: 96    lines: 6|243,671,218,21
+ControlType.Edit|Ln: 1    Col: 4    Sel: 3 | 1|463,671,258,21
+ControlType.Edit|Windows (CR LF)|723,671,108,21
+ControlType.Edit|UTF-8|833,671,118,21
+ControlType.Edit|INS|953,671,43,21
+ControlType.Custom||1000,676,16,16
+ControlType.Pane||8,51,1008,25
+ControlType.ToolBar||10,51,1006,25
+ControlType.Button||10,51,23,22
+ControlType.Button||33,51,23,22
+ControlType.Button||56,51,23,22
+ControlType.Button||79,51,23,22
+ControlType.Button||102,51,23,22
+ControlType.Button||125,51,23,22
+ControlType.Button||148,51,23,22
+ControlType.Button||179,51,23,22
+ControlType.Button||202,51,23,22
+ControlType.Button||225,51,23,22
+ControlType.Button||256,51,23,22
+ControlType.Button||279,51,23,22
+ControlType.Button||310,51,23,22
+ControlType.Button||333,51,23,22
+ControlType.Button||364,51,23,22
+ControlType.Button||387,51,23,22
+ControlType.Button||418,51,23,22
+ControlType.Button||441,51,23,22
+ControlType.Button||472,51,23,22
+ControlType.SplitButton||495,51,38,22
+ControlType.Button||533,51,23,22
+ControlType.Button||564,51,23,22
+ControlType.Button||587,51,23,22
+ControlType.Button||610,51,23,22
+ControlType.Button||633,51,23,22
+ControlType.Button||656,51,23,22
+ControlType.Button||687,51,23,22
+ControlType.Button||718,51,23,22
+ControlType.Button||741,51,23,22
+ControlType.Button||764,51,23,22
+ControlType.Button||787,51,23,22
+ControlType.Button||810,51,23,22
+ControlType.TitleBar|C:\Users\runneradmin\Documents\hello.py - Notepad++ [Administrator]|8,8,1008,23
+ControlType.MenuBar|System Menu Bar|8,8,22,22
+ControlType.MenuItem|System|8,8,22,22
+ControlType.Button|Minimize|877,1,47,30
+ControlType.Button|Maximize|924,1,46,30
+ControlType.Button|Close|970,1,47,30
+ControlType.MenuBar|Application|8,31,1008,19
+ControlType.MenuItem|File|8,31,32,19
+ControlType.MenuItem|Edit|40,31,34,19
+ControlType.MenuItem|Search|74,31,49,19
+ControlType.MenuItem|View|123,31,39,19
+ControlType.MenuItem|Encoding|162,31,64,19
+ControlType.MenuItem|Language|226,31,66,19
+ControlType.MenuItem|Settings|292,31,56,19
+ControlType.MenuItem|Tools|348,31,42,19
+ControlType.MenuItem|Macro|390,31,48,19
+ControlType.MenuItem|Run|438,31,35,19
+ControlType.MenuItem|Plugins|473,31,53,19
+ControlType.MenuItem|Window|526,31,58,19
+ControlType.MenuItem|?|584,31,19,19
+ControlType.MenuItem|+|942,31,26,19
+ControlType.MenuItem|?|968,31,24,19
+ControlType.MenuItem|?|992,31,24,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
+ControlType.Pane||366,27,688,40
+ControlType.Pane||26,27,1028,626
+ControlType.Tab||26,35,340,32
+ControlType.List||51,35,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
+ControlType.Button|Close Tab|260,39,32,24
+ControlType.SplitButton|New Tab|303,39,63,24
+ControlType.Custom||26,67,1028,586
+ControlType.Text|Default|26,67,1028,586
+ControlType.ScrollBar|Vertical|1038,67,16,586
+ControlType.Button|Vertical Small Decrease|1038,67,16,16
+ControlType.Button|Vertical Large Decrease|1038,83,16,445
+ControlType.Button|Vertical Small Increase|1038,637,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
+ControlType.MenuBar|System Menu Bar|26,34,22,22
+ControlType.MenuItem|System|26,34,22,22
+ControlType.Button|Minimize|915,27,47,30
+ControlType.Button|Maximize|962,27,46,30
+ControlType.Button|Close|1008,27,47,30
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

@@ -1,0 +1,324 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Notepad++ - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 12:27 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|C:\Users\runneradmin\Documents\hello.py - Notepad++ [Administrator]|0,0,1024,700
+ControlType.Window|Save As|8,51,625,480
+ControlType.Pane||16,137,609,329
+ControlType.ToolBar|Command Module|16,137,609,31
+ControlType.Button|&Help|588,139,28,26
+ControlType.SplitButton|Details|525,139,55,26
+ControlType.Button|View Slider|552,139,18,26
+ControlType.Button|Organize|19,139,91,26
+ControlType.Button|New folder|110,139,88,26
+ControlType.Pane|Control Host|18,168,154,198
+ControlType.Tree|Namespace Tree Control|18,168,154,198
+ControlType.ScrollBar|Vertical Scroll Bar|155,168,17,198
+ControlType.Button|Back by small amount|155,168,17,17
+ControlType.Thumb|Thumb|155,185,17,68
+ControlType.Button|Forward by large amount|155,253,17,96
+ControlType.Button|Forward by small amount|155,349,17,17
+ControlType.TreeItem|Home|69,174,37,32
+ControlType.TreeItem|Gallery|69,206,40,32
+ControlType.TreeItem|Desktop|69,270,47,32
+ControlType.TreeItem|Downloads|69,302,63,32
+ControlType.TreeItem|Documents|69,334,65,32
+ControlType.TreeItem|Pictures|69,366,46,32
+ControlType.TreeItem|Music|69,398,36,32
+ControlType.TreeItem|Videos|69,430,39,32
+ControlType.TreeItem|This PC|69,494,44,32
+ControlType.TreeItem|Network|69,526,49,32
+ControlType.Pane|Shell Folder View|176,168,449,198
+ControlType.List|Items View|176,168,449,198
+ControlType.ScrollBar|Horizontal|176,349,449,17
+ControlType.Button|Column left|176,349,17,17
+ControlType.Custom|Position|193,349,298,17
+ControlType.Button|Page right|491,349,117,17
+ControlType.Button|Column right|608,349,17,17
+ControlType.Header|Header|176,168,626,25
+ControlType.SplitButton|Name|176,168,272,25
+ControlType.Button|Filter dropdown|432,168,15,25
+ControlType.SplitButton|Date modified|448,168,144,25
+ControlType.Button|Filter dropdown|576,168,15,25
+ControlType.SplitButton|Type|592,168,120,25
+ControlType.Button|Filter dropdown|696,168,15,25
+ControlType.SplitButton|Size|712,168,80,25
+ControlType.Button|Filter dropdown|776,168,15,25
+ControlType.ListItem|Visual Studio 18|190,199,598,24
+ControlType.Edit|Name|212,202,236,19
+ControlType.Edit|Date modified|448,202,144,19
+ControlType.Edit|Type|592,202,120,19
+ControlType.Edit|Size|712,202,80,19
+ControlType.ListItem|hello.py|190,227,598,24
+ControlType.Edit|Name|212,230,236,19
+ControlType.Edit|Date modified|448,230,144,19
+ControlType.Edit|Type|592,230,120,19
+ControlType.Edit|Size|712,230,80,19
+ControlType.Text|File name:|26,377,115,23
+ControlType.ComboBox|File name:|141,377,479,23
+ControlType.Edit|File name:|144,380,456,17
+ControlType.List|File name:|0,23,479,122
+ControlType.Button|Drop Down Button|604,378,15,21
+ControlType.Text|Save as type:|26,402,115,23
+ControlType.ComboBox|Save as type:|141,402,479,23
+ControlType.List|Save as type:|0,23,479,452
+ControlType.ListItem|All types|1,-966,460,15
+ControlType.ListItem|Normal text file|1,-951,460,15
+ControlType.ListItem|Flash ActionScript file|1,-936,460,15
+ControlType.ListItem|Ada file|1,-921,460,15
+ControlType.ListItem|Assembly language source file|1,-906,460,15
+ControlType.ListItem|Abstract Syntax Notation One file|1,-891,460,15
+ControlType.ListItem|Active Server Pages script file|1,-876,460,15
+ControlType.ListItem|AutoIt|1,-861,460,15
+ControlType.ListItem|AviSynth scripts files|1,-846,460,15
+ControlType.ListItem|BaanC File|1,-831,460,15
+ControlType.ListItem|Unix script file|1,-816,460,15
+ControlType.ListItem|Batch file|1,-801,460,15
+ControlType.ListItem|BlitzBasic file|1,-786,460,15
+ControlType.ListItem|C source file|1,-771,460,15
+ControlType.ListItem|Categorical Abstract Machine Language|1,-756,460,15
+ControlType.ListItem|CMake file|1,-741,460,15
+ControlType.ListItem|COmmon Business Oriented Language|1,-726,460,15
+ControlType.ListItem|Csound file|1,-711,460,15
+ControlType.ListItem|CoffeeScript file|1,-696,460,15
+ControlType.ListItem|C++ source file|1,-681,460,15
+ControlType.ListItem|C# source file|1,-666,460,15
+ControlType.ListItem|Cascade Style Sheets File|1,-651,460,15
+ControlType.ListItem|D programming language|1,-636,460,15
+ControlType.ListItem|Diff file|1,-621,460,15
+ControlType.ListItem|Erlang file|1,-606,460,15
+ControlType.ListItem|ErrorList file|1,-591,460,15
+ControlType.ListItem|Escape Sequence (ANSI) file|1,-576,460,15
+ControlType.ListItem|ESCRIPT file|1,-561,460,15
+ControlType.ListItem|Forth file|1,-546,460,15
+ControlType.ListItem|Fortran free form source file|1,-531,460,15
+ControlType.ListItem|Fortran fixed form source file|1,-516,460,15
+ControlType.ListItem|FreeBasic file|1,-501,460,15
+ControlType.ListItem|Go source file|1,-486,460,15
+ControlType.ListItem|Gui4Cli file|1,-471,460,15
+ControlType.ListItem|Haskell|1,-456,460,15
+ControlType.ListItem|Hollywood script|1,-441,460,15
+ControlType.ListItem|Hyper Text Markup Language file|1,-426,460,15
+ControlType.ListItem|MS ini file|1,-411,460,15
+ControlType.ListItem|Inno Setup script|1,-396,460,15
+ControlType.ListItem|Intel HEX binary data|1,-381,460,15
+ControlType.ListItem|Java source file|1,-366,460,15
+ControlType.ListItem|JavaScript file|1,-351,460,15
+ControlType.ListItem|JSON file|1,-336,460,15
+ControlType.ListItem|JSON5 file|1,-321,460,15
+ControlType.ListItem|JavaServer Pages script file|1,-306,460,15
+ControlType.ListItem|KiXtart file|1,-291,460,15
+ControlType.ListItem|List Processing language file|1,-276,460,15
+ControlType.ListItem|LaTeX file|1,-261,460,15
+ControlType.ListItem|Lua source File|1,-246,460,15
+ControlType.ListItem|Makefile|1,-231,460,15
+ControlType.ListItem|MATrix LABoratory|1,-216,460,15
+ControlType.ListItem|Microsoft Transact-SQL (SQL Server) file|1,-201,460,15
+ControlType.ListItem|MMIXAL file|1,-186,460,15
+ControlType.ListItem|Nim file|1,-171,460,15
+ControlType.ListItem|extended crontab file|1,-156,460,15
+ControlType.ListItem|MSDOS Style/ASCII Art|1,-141,460,15
+ControlType.ListItem|Nullsoft Scriptable Install System script file|1,-126,460,15
+ControlType.ListItem|OScript source file|1,-111,460,15
+ControlType.ListItem|Objective-C source file|1,-96,460,15
+ControlType.ListItem|Pascal source file|1,-81,460,15
+ControlType.ListItem|Perl source file|1,-66,460,15
+ControlType.ListItem|PHP Hypertext Preprocessor file|1,-51,460,15
+ControlType.ListItem|PostScript file|1,-36,460,15
+ControlType.ListItem|Windows PowerShell|1,-21,460,15
+ControlType.ListItem|Properties file|1,-6,460,15
+ControlType.ListItem|PureBasic file|1,9,460,15
+ControlType.ListItem|Python file|1,24,460,15
+ControlType.ListItem|GDScript file|1,39,460,15
+ControlType.ListItem|R programming language|1,54,460,15
+ControlType.ListItem|Raku source file|1,69,460,15
+ControlType.ListItem|REBOL file|1,84,460,15
+ControlType.ListItem|registry file|1,99,460,15
+ControlType.ListItem|Windows Resource file|1,114,460,15
+ControlType.ListItem|Ruby file|1,129,460,15
+ControlType.ListItem|Rust file|1,144,460,15
+ControlType.ListItem|SAS file|1,159,460,15
+ControlType.ListItem|Scheme file|1,174,460,15
+ControlType.ListItem|Smalltalk file|1,189,460,15
+ControlType.ListItem|IEC 61131-3 Structured Text file|1,204,460,15
+ControlType.ListItem|spice file|1,219,460,15
+ControlType.ListItem|Structured Query Language file|1,234,460,15
+ControlType.ListItem|Motorola S-Record binary data|1,249,460,15
+ControlType.ListItem|Swift file|1,264,460,15
+ControlType.ListItem|Tool Command Language file|1,279,460,15
+ControlType.ListItem|Tektronix extended HEX binary data|1,294,460,15
+ControlType.ListItem|TeX file|1,309,460,15
+ControlType.ListItem|Tom's Obvious Minimal Language file|1,324,460,15
+ControlType.ListItem|Visual Basic file|1,339,460,15
+ControlType.ListItem|txt2tags file|1,354,460,15
+ControlType.ListItem|TypeScript file|1,369,460,15
+ControlType.ListItem|Verilog file|1,384,460,15
+ControlType.ListItem|VHSIC Hardware Description Language file|1,399,460,15
+ControlType.ListItem|Visual Prolog file|1,414,460,15
+ControlType.ListItem|eXtensible Markup Language file|1,429,460,15
+ControlType.ListItem|YAML Ain't Markup Language|1,444,460,15
+ControlType.ListItem|Markdown (preinstalled)|1,459,460,15
+ControlType.ListItem|Markdown (preinstalled dark mode)|1,474,460,15
+ControlType.Button|Drop Down Button|604,403,15,21
+ControlType.Tree|Save Fields|26,431,589,30
+ControlType.ToolBar||26,485,106,21
+ControlType.Button|Hide Folders|26,485,90,22
+ControlType.CheckBox|Append extension|258,484,150,18
+ControlType.Button|Save|420,480,88,26
+ControlType.Button|Cancel|520,480,88,26
+ControlType.Pane||608,506,17,17
+ControlType.Pane||16,82,609,55
+ControlType.ToolBar|Navigation buttons|20,93,96,32
+ControlType.Button|Back (Alt + Left Arrow)|20,93,35,32
+ControlType.Button|Forward (Alt + Right Arrow)|55,93,35,32
+ControlType.Button|Recent locations|90,93,20,32
+ControlType.ToolBar|Up band|116,93,36,36
+ControlType.Button|Up to "Desktop" (Alt + Up Arrow)|116,93,33,33
+ControlType.ProgressBar|Loading|154,92,244,34
+ControlType.Pane||154,92,176,34
+ControlType.ToolBar|Address: Documents|160,92,170,34
+ControlType.SplitButton|All locations|160,92,35,33
+ControlType.SplitButton|Documents|195,92,84,33
+ControlType.ToolBar|Address band|330,92,68,34
+ControlType.Button|Previous Locations|330,92,34,34
+ControlType.Button|Refresh "Documents" (F5)|364,92,34,34
+ControlType.Pane||404,107,6,1
+ControlType.Pane||410,91,204,36
+ControlType.Pane||415,91,194,36
+ControlType.Edit|Search Box|417,101,158,15
+ControlType.Button|Search|579,91,28,36
+ControlType.Pane||618,107,7,1
+ControlType.TitleBar|Save As|16,59,609,23
+ControlType.MenuBar|System Menu Bar|16,59,22,22
+ControlType.MenuItem|System|16,59,22,22
+ControlType.Button|Close|592,52,34,30
+ControlType.Pane|def greet(name):
+    print("Hello, " + name)
+
+for n in ["Ali","Sara","Omar"]:
+    greet(n)
+|10,102,1004,565
+ControlType.ScrollBar|Vertical Scroll Bar|995,104,17,561
+ControlType.Button|Back by small amount|995,104,17,17
+ControlType.Thumb|Thumb|995,121,17,458
+ControlType.Button|Forward by large amount|995,579,17,69
+ControlType.Button|Forward by small amount|995,648,17,17
+ControlType.Tab|Tab|8,76,1008,593
+ControlType.TabItem|notes.txt|10,78,109,22
+ControlType.TabItem|hello.py|119,78,106,22
+ControlType.StatusBar|Python file|8,669,1008,23
+ControlType.Edit|Python file|8,671,233,21
+ControlType.Edit|length: 96    lines: 6|243,671,218,21
+ControlType.Edit|Ln: 1    Col: 4    Sel: 3 | 1|463,671,258,21
+ControlType.Edit|Windows (CR LF)|723,671,108,21
+ControlType.Edit|UTF-8|833,671,118,21
+ControlType.Edit|INS|953,671,43,21
+ControlType.Custom||1000,676,16,16
+ControlType.Pane||8,51,1008,25
+ControlType.ToolBar||10,51,1006,25
+ControlType.Button||10,51,23,22
+ControlType.Button||33,51,23,22
+ControlType.Button||56,51,23,22
+ControlType.Button||79,51,23,22
+ControlType.Button||102,51,23,22
+ControlType.Button||125,51,23,22
+ControlType.Button||148,51,23,22
+ControlType.Button||179,51,23,22
+ControlType.Button||202,51,23,22
+ControlType.Button||225,51,23,22
+ControlType.Button||256,51,23,22
+ControlType.Button||279,51,23,22
+ControlType.Button||310,51,23,22
+ControlType.Button||333,51,23,22
+ControlType.Button||364,51,23,22
+ControlType.Button||387,51,23,22
+ControlType.Button||418,51,23,22
+ControlType.Button||441,51,23,22
+ControlType.Button||472,51,23,22
+ControlType.SplitButton||495,51,38,22
+ControlType.Button||533,51,23,22
+ControlType.Button||564,51,23,22
+ControlType.Button||587,51,23,22
+ControlType.Button||610,51,23,22
+ControlType.Button||633,51,23,22
+ControlType.Button||656,51,23,22
+ControlType.Button||687,51,23,22
+ControlType.Button||718,51,23,22
+ControlType.Button||741,51,23,22
+ControlType.Button||764,51,23,22
+ControlType.Button||787,51,23,22
+ControlType.Button||810,51,23,22
+ControlType.TitleBar|C:\Users\runneradmin\Documents\hello.py - Notepad++ [Administrator]|8,8,1008,23
+ControlType.MenuBar|System Menu Bar|8,8,22,22
+ControlType.MenuItem|System|8,8,22,22
+ControlType.Button|Minimize|877,1,47,30
+ControlType.Button|Maximize|924,1,46,30
+ControlType.Button|Close|970,1,47,30
+ControlType.MenuBar|Application|8,31,1008,19
+ControlType.MenuItem|File|8,31,32,19
+ControlType.MenuItem|Edit|40,31,34,19
+ControlType.MenuItem|Search|74,31,49,19
+ControlType.MenuItem|View|123,31,39,19
+ControlType.MenuItem|Encoding|162,31,64,19
+ControlType.MenuItem|Language|226,31,66,19
+ControlType.MenuItem|Settings|292,31,56,19
+ControlType.MenuItem|Tools|348,31,42,19
+ControlType.MenuItem|Macro|390,31,48,19
+ControlType.MenuItem|Run|438,31,35,19
+ControlType.MenuItem|Plugins|473,31,53,19
+ControlType.MenuItem|Window|526,31,58,19
+ControlType.MenuItem|?|584,31,19,19
+ControlType.MenuItem|+|942,31,26,19
+ControlType.MenuItem|?|968,31,24,19
+ControlType.MenuItem|?|992,31,24,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
+ControlType.Pane||366,27,688,40
+ControlType.Pane||26,27,1028,626
+ControlType.Tab||26,35,340,32
+ControlType.List||51,35,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
+ControlType.Button|Close Tab|260,39,32,24
+ControlType.SplitButton|New Tab|303,39,63,24
+ControlType.Custom||26,67,1028,586
+ControlType.Text|Default|26,67,1028,586
+ControlType.ScrollBar|Vertical|1038,67,16,586
+ControlType.Button|Vertical Small Decrease|1038,67,16,16
+ControlType.Button|Vertical Large Decrease|1038,83,16,445
+ControlType.Button|Vertical Small Increase|1038,637,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
+ControlType.MenuBar|System Menu Bar|26,34,22,22
+ControlType.MenuItem|System|26,34,22,22
+ControlType.Button|Minimize|915,27,47,30
+ControlType.Button|Maximize|962,27,46,30
+ControlType.Button|Close|1008,27,47,30
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
