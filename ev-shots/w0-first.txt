@@ -1,0 +1,120 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Everything Setup - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 3:45 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Everything Setup|365,281,294,157
+ControlType.ComboBox|English (US)|436,370,210,21
+ControlType.List||0,21,210,392
+ControlType.ListItem|Afrikaans|1,22,191,13
+ControlType.ListItem|Bosanski|1,35,191,13
+ControlType.ListItem|Ceština|1,48,191,13
+ControlType.ListItem|Dansk|1,61,191,13
+ControlType.ListItem|Deutsch|1,74,191,13
+ControlType.ListItem|Eesti keel|1,87,191,13
+ControlType.ListItem|English (AU)|1,100,191,13
+ControlType.ListItem|English (UK)|1,113,191,13
+ControlType.ListItem|English (US)|1,126,191,13
+ControlType.ListItem|Español (Tradicional)|1,139,191,13
+ControlType.ListItem|Español (Venezuela)|1,152,191,13
+ControlType.ListItem|Français|1,165,191,13
+ControlType.ListItem|Hrvatski|1,178,191,13
+ControlType.ListItem|Italiano|1,191,191,13
+ControlType.ListItem|kurdî (Soranî)|1,204,191,13
+ControlType.ListItem|Kûrdî (?????)|1,217,191,13
+ControlType.ListItem|Magyar|1,230,191,13
+ControlType.ListItem|Nederlands|1,243,191,13
+ControlType.ListItem|Norsk bokmål|1,256,191,13
+ControlType.ListItem|O?zbekcha|1,269,191,13
+ControlType.ListItem|Polski|1,282,191,13
+ControlType.ListItem|Português (Brasil)|1,295,191,13
+ControlType.ListItem|Româna|1,308,191,13
+ControlType.ListItem|Shqip|1,321,191,13
+ControlType.ListItem|Slovencina|1,334,191,13
+ControlType.ListItem|Slovenšcina|1,347,191,13
+ControlType.ListItem|Srpski|1,360,191,13
+ControlType.ListItem|Suomi|1,373,191,13
+ControlType.ListItem|Svenska|1,386,191,13
+ControlType.ListItem|Ti?ng Vi?t|1,399,191,13
+ControlType.ListItem|Türkçe|1,412,191,13
+ControlType.ListItem|????????|1,425,191,13
+ControlType.ListItem|?????????|1,438,191,13
+ControlType.ListItem|??????????|1,451,191,13
+ControlType.ListItem|???????|1,464,191,13
+ControlType.ListItem|??????|1,477,191,13
+ControlType.ListItem|??????????|1,490,191,13
+ControlType.ListItem|?????|1,503,191,13
+ControlType.ListItem|????|1,516,191,13
+ControlType.ListItem|?????|1,529,191,13
+ControlType.ListItem|????????|1,542,191,13
+ControlType.ListItem|?????|1,555,191,13
+ControlType.ListItem|????? (India)|1,568,191,13
+ControlType.ListItem|???????|1,581,191,13
+ControlType.ListItem|???????|1,594,191,13
+ControlType.ListItem|???|1,607,191,13
+ControlType.ListItem|???|1,620,191,13
+ControlType.ListItem|????|1,633,191,13
+ControlType.ListItem|????|1,646,191,13
+ControlType.Button|Drop Down Button|630,371,15,19
+ControlType.Button|OK|481,403,75,23
+ControlType.Button|Cancel|571,403,75,23
+ControlType.Text|Please select the language of the installer|436,323,210,44
+ControlType.Image|Please select the language of the installer|383,323,32,32
+ControlType.TitleBar|Everything Setup|373,289,278,23
+ControlType.Button|Close|623,282,34,25
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

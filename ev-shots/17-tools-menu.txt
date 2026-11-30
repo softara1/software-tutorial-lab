@@ -1,0 +1,88 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|Everything - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 3:48 PM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|*.txt - Everything|-8,-8,1040,736
+ControlType.Pane||0,43,1024,27
+ControlType.Edit|*.txt|5,49,1014,13
+ControlType.DataGrid||0,70,1024,627
+ControlType.Header|Header|0,70,1024,24
+ControlType.HeaderItem|Name|0,70,248,24
+ControlType.HeaderItem|Path|264,70,240,24
+ControlType.HeaderItem|Size|520,70,80,24
+ControlType.HeaderItem|Date Modified|616,70,137,24
+ControlType.StatusBar|Connects to an ETP server, allowing you to search and access the host folders and files.|0,697,1024,23
+ControlType.Edit|Connects to an ETP server, allowing you to search and access the host folders and files.|0,699,1024,21
+ControlType.Custom||1008,704,16,16
+ControlType.TitleBar|*.txt - Everything|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.MenuBar|Application|0,23,1024,19
+ControlType.MenuItem|File|0,23,32,19
+ControlType.MenuItem|Edit|32,23,34,19
+ControlType.MenuItem|View|66,23,39,19
+ControlType.MenuItem|Search|105,23,49,19
+ControlType.MenuItem|Bookmarks|154,23,73,19
+ControlType.MenuItem|Tools|227,23,42,19
+ControlType.Menu|Tools|227,42,278,103
+ControlType.MenuItem|Connect to ETP Server...|230,45,272,22
+ControlType.MenuItem|Disconnect from ETP Server|230,67,272,22
+ControlType.MenuItem|File List Editor...|230,89,272,22
+ControlType.Separator|separator|230,111,272,9
+ControlType.MenuItem|Options...|230,120,272,22
+ControlType.MenuItem|Help|269,23,39,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Everything|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70
