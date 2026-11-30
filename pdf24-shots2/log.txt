@@ -1,0 +1,11 @@
+2026-11-30T10:42:54 msi exit 0
+2026-11-30T10:45:26 proc pdf24 
+2026-11-30T10:45:26 proc pdf24 
+2026-11-30T10:45:26 proc pdf24-Assistant PDF24 Assistant
+2026-11-30T10:45:26 proc pdf24-Compress PDF24 Compress (0 / 1)
+2026-11-30T10:45:26 proc pdf24-Creator PDF24 Creator
+2026-11-30T10:45:26 proc pdf24-Launcher PDF24 Launcher
+2026-11-30T10:45:26 proc pdf24-Ocr PDF24 OCR
+2026-11-30T10:45:26 proc pdf24-Reader Sample-1.pdf - PDF24 Reader
+2026-11-30T10:45:26 proc pdf24-Settings Settings - ADMIN
+2026-11-30T10:45:26 proc pdf24-Toolbox PDF24 Toolbox
