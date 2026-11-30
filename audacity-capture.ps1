@@ -16,7 +16,7 @@ $url='https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/auda
 try{Invoke-WebRequest $url -OutFile "$PWD\aud-setup.msi" -UseBasicParsing}catch{Log ('dl fail '+$_)}
 Log ('size '+(Get-Item "$PWD\aud-setup.msi").Length)
 $sh.MinimizeAll();Start-Sleep 2;$p=Start-Process msiexec -ArgumentList "/i `"$PWD\aud-setup.msi`"" -PassThru;Start-Sleep 20;Mouse;Shot 'w0-first';Dump 'w0-first'
-for($i=1;$i -le 7;$i++){ if($i -eq 1){[void](Pick 'I accept the terms in the License Agreement' 'tog');Start-Sleep 1;Mouse;Shot 'w1b-accepted';Dump 'w1b-accepted'}; $ok=(Pick 'Next' 'inv') -or (Pick 'Install' 'inv'); if(!$ok){$wsh.SendKeys('{ENTER}')}; Start-Sleep 4;Mouse;Shot "w$($i+1)-page";Dump "w$($i+1)-page" }
+for($i=1;$i -le 7;$i++){ if($i -eq 2){[void](Pick 'I accept the terms in the License Agreement' 'tog');Start-Sleep 1;Mouse;Shot 'w2b-accepted';Dump 'w2b-accepted'}; $ok=(Pick 'Next' 'inv') -or (Pick 'Install' 'inv'); if(!$ok){$wsh.SendKeys('{ENTER}')}; Start-Sleep 4;Mouse;Shot "w$($i+1)-page";Dump "w$($i+1)-page" }
 Get-Process | Where-Object {$_.ProcessName -like 'msiexec*'}|Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep 3
 $m=Start-Process msiexec -ArgumentList "/i `"$PWD\aud-setup.msi`" /qn" -PassThru
