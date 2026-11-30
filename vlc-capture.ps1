@@ -11,7 +11,7 @@ function Dump($n){$root=[Windows.Automation.AutomationElement]::RootElement;$all
 function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
 function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Point(1000,740)}
 function Pick($name,$pat){$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -eq $name){if($pat -eq 'sel'){$e.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()}else{$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke()};return $true}}catch{}};return $false}
-$url='https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe'
+$url='https://download.videolan.org/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe'
 try{Invoke-WebRequest $url -OutFile "$PWD\vlc-setup.exe" -UseBasicParsing}catch{Log ('dl fail '+$_)}
 Log ('size '+(Get-Item "$PWD\vlc-setup.exe").Length)
 $p=Start-Process "$PWD\vlc-setup.exe" -PassThru;Start-Sleep 20;Mouse;Shot 'w0-language';Dump 'w0-language'
