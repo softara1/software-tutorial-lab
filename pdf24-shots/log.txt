@@ -1,0 +1,6 @@
+2026-11-30T10:14:20 sizes 411386224 518242304
+2026-11-30T10:15:25 msi exit 0
+2026-11-30T10:15:25 launcher C:\Program Files\PDF24\pdf24-Launcher.exe
+2026-11-30T10:15:47 proc pdf24 
+2026-11-30T10:15:47 proc pdf24 
+2026-11-30T10:15:47 proc pdf24-Launcher PDF24 Launcher

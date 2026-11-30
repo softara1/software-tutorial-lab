@@ -1,0 +1,16 @@
+C:\Program Files\PDF24\pdf24-Assistant.exe
+C:\Program Files\PDF24\pdf24-Compress.exe
+C:\Program Files\PDF24\pdf24-Creator.exe
+C:\Program Files\PDF24\pdf24-DocTool.exe
+C:\Program Files\PDF24\pdf24-ExplorerMenu.exe
+C:\Program Files\PDF24\pdf24-Fax.exe
+C:\Program Files\PDF24\pdf24-Launcher.exe
+C:\Program Files\PDF24\pdf24-Ocr.exe
+C:\Program Files\PDF24\pdf24-PrinterInstall.exe
+C:\Program Files\PDF24\pdf24-Reader.exe
+C:\Program Files\PDF24\pdf24-Settings.exe
+C:\Program Files\PDF24\pdf24-Toolbox.exe
+C:\Program Files\PDF24\pdf24-Updater.exe
+C:\Program Files\PDF24\pdf24-wpp.exe
+C:\Program Files\PDF24\pdf24.exe
+C:\Program Files\PDF24\Webview2Setup.exe
