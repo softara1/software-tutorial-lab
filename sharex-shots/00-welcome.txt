@@ -1,0 +1,111 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||790,720,234,48
+ControlType.Pane||288,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|243,720,45,48
+ControlType.Button|Search|290,728,220,32
+ControlType.Text|Search|327,734,42,19
+ControlType.Button|Task View|512,720,44,48
+ControlType.Button|File Explorer pinned|556,720,44,48
+ControlType.Button|Microsoft Edge pinned|600,720,44,48
+ControlType.Button|Terminal - 1 running window|644,720,44,48
+ControlType.Button|ShareX - 1 running window|688,720,44,48
+ControlType.Button|Show Hidden Icons|790,720,32,48
+ControlType.Button|Azure Arc|822,720,32,48
+ControlType.Image||830,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|854,720,28,48
+ControlType.Button|Volume No audio device is installed|882,720,28,48
+ControlType.Button|Clock 9:06 AM
+?11/?30/?2026|910,720,74,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Welcome to ShareX|162,31,700,681
+ControlType.TitleBar|Welcome to ShareX|162,8,700,23
+ControlType.MenuBar|System Menu Bar|162,8,22,22
+ControlType.MenuItem|System|162,8,22,22
+ControlType.Button|Minimize|723,1,47,30
+ControlType.Button|Maximize|770,1,46,30
+ControlType.Button|Close|816,1,47,30
+ControlType.Text|You can change these options anytime in Application settings.|194,660,498,16
+ControlType.Button|Get started|708,648,122,40
+ControlType.Pane||162,31,700,597
+ControlType.Image||476,63,72,72
+ControlType.Text|Thank you for downloading ShareX|312,151,399,32
+ControlType.Text|Theme|196,211,634,19
+ControlType.List||194,240,636,130
+ControlType.ListItem|ShareX.StartScreenThemeOption|194,240,204,130
+ControlType.Text|Use system setting|241,341,111,18
+ControlType.ListItem|ShareX.StartScreenThemeOption|410,240,204,130
+ControlType.Text|Light|497,341,30,18
+ControlType.ListItem|ShareX.StartScreenThemeOption|626,240,204,130
+ControlType.Text|Dark|714,341,28,18
+ControlType.Text|Accent color|196,392,634,19
+ControlType.List||194,421,286,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|194,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|230,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|266,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|302,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|338,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|374,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|410,421,34,40
+ControlType.ListItem|ShareX.StartScreenAccentOption|446,421,34,40
+ControlType.Custom||488,421,64,40
+ControlType.Button|A|488,421,62,40
+ControlType.CheckBox|Follow system accent color|643,425,187,32
+ControlType.Text|Follow system accent color|671,432,159,18
+ControlType.Text|Icon pack|196,483,634,19
+ControlType.List||194,512,636,46
+ControlType.ListItem|ShareX.StartScreenIconPackOption|194,512,312,46
+ControlType.Text|Modern|444,526,47,18
+ControlType.ListItem|ShareX.StartScreenIconPackOption|518,512,312,46
+ControlType.Text|Legacy|774,526,41,18
+ControlType.Text|Spacing|196,580,634,19
+ControlType.List||194,609,636,50
+ControlType.ListItem|ShareX.StartScreenSpacingOption|194,609,312,50
+ControlType.Text|Spacious|438,625,53,18
+ControlType.ListItem|ShareX.StartScreenSpacingOption|518,609,312,50
+ControlType.Text|Compact|762,625,53,18
+ControlType.Text|Language|245,702,356,19
+ControlType.ComboBox||613,695,200,34
+ControlType.Text|Automatic|645,703,62,18
+ControlType.Text|Run ShareX when Windows starts|245,759,504,19
+ControlType.Button||761,753,52,32
+ControlType.ScrollBar||846,31,16,597
+ControlType.Button|Line up|846,31,16,16
+ControlType.Button|Page down|846,487,16,126
+ControlType.Thumb|Position|858,47,2,440
+ControlType.Button|Line down|846,612,16,16
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
+ControlType.Pane||366,27,688,40
+ControlType.Pane||26,27,1028,626
+ControlType.Tab||26,35,340,32
+ControlType.List||51,35,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
+ControlType.Button|Close Tab|260,39,32,24
+ControlType.SplitButton|New Tab|303,39,63,24
+ControlType.Custom||26,67,1028,586
+ControlType.Text|Default|26,67,1028,586
+ControlType.ScrollBar|Vertical|1038,67,16,586
+ControlType.Button|Vertical Small Decrease|1038,67,16,16
+ControlType.Button|Vertical Large Decrease|1038,83,16,445
+ControlType.Button|Vertical Small Increase|1038,637,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
+ControlType.MenuBar|System Menu Bar|26,34,22,22
+ControlType.MenuItem|System|26,34,22,22
+ControlType.Button|Minimize|915,27,47,30
+ControlType.Button|Maximize|962,27,46,30
+ControlType.Button|Close|1008,27,47,30
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

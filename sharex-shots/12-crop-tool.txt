@@ -10,7 +10,7 @@ ControlType.Button|Task View|512,720,44,48
 ControlType.Button|File Explorer pinned|556,720,44,48
 ControlType.Button|Microsoft Edge pinned|600,720,44,48
 ControlType.Button|Terminal - 1 running window|644,720,44,48
-ControlType.Button|ShareX - 1 running window|688,720,44,48
+ControlType.Button|ShareX - 2 running windows|688,720,44,48
 ControlType.Button|Show Hidden Icons|790,720,32,48
 ControlType.Button|Azure Arc|822,720,32,48
 ControlType.Image||830,736,16,16
@@ -20,93 +20,153 @@ Internet access
 Ethernet 5
 No internet access|854,720,28,48
 ControlType.Button|Volume No audio device is installed|882,720,28,48
-ControlType.Button|Clock 8:55 AM
+ControlType.Button|Clock 9:07 AM
 ?11/?30/?2026|910,720,74,48
 ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
 ControlType.Button|Show Desktop|1012,720,12,48
-ControlType.Window|Welcome to ShareX|162,31,700,681
-ControlType.TitleBar|Welcome to ShareX|162,8,700,23
-ControlType.MenuBar|System Menu Bar|162,8,22,22
-ControlType.MenuItem|System|162,8,22,22
-ControlType.Button|Minimize|723,1,47,30
-ControlType.Button|Maximize|770,1,46,30
-ControlType.Button|Close|816,1,47,30
-ControlType.Text|You can change these options anytime in Application settings.|194,660,498,16
-ControlType.Button|Get started|708,648,122,40
-ControlType.Pane||162,31,700,597
-ControlType.Image||476,63,72,72
-ControlType.Text|Thank you for downloading ShareX|312,151,399,32
-ControlType.Text|Theme|196,211,634,19
-ControlType.List||194,240,636,130
-ControlType.ListItem|ShareX.StartScreenThemeOption|194,240,204,130
-ControlType.Text|Use system setting|241,341,111,18
-ControlType.ListItem|ShareX.StartScreenThemeOption|410,240,204,130
-ControlType.Text|Light|497,341,30,18
-ControlType.ListItem|ShareX.StartScreenThemeOption|626,240,204,130
-ControlType.Text|Dark|714,341,28,18
-ControlType.Text|Accent color|196,392,634,19
-ControlType.List||194,421,286,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|194,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|230,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|266,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|302,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|338,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|374,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|410,421,34,40
-ControlType.ListItem|ShareX.StartScreenAccentOption|446,421,34,40
-ControlType.Custom||488,421,64,40
-ControlType.Button|A|488,421,62,40
-ControlType.CheckBox|Follow system accent color|643,425,187,32
-ControlType.Text|Follow system accent color|671,432,159,18
-ControlType.Text|Icon pack|196,483,634,19
-ControlType.List||194,512,636,46
-ControlType.ListItem|ShareX.StartScreenIconPackOption|194,512,312,46
-ControlType.Text|Modern|444,526,47,18
-ControlType.ListItem|ShareX.StartScreenIconPackOption|518,512,312,46
-ControlType.Text|Legacy|774,526,41,18
-ControlType.Text|Spacing|196,580,634,19
-ControlType.List||194,609,636,50
-ControlType.ListItem|ShareX.StartScreenSpacingOption|194,609,312,50
-ControlType.Text|Spacious|438,625,53,18
-ControlType.ListItem|ShareX.StartScreenSpacingOption|518,609,312,50
-ControlType.Text|Compact|762,625,53,18
-ControlType.Text|Language|245,702,356,19
-ControlType.ComboBox||613,695,200,34
-ControlType.Text|Automatic|645,703,62,18
-ControlType.Text|Run ShareX when Windows starts|245,759,504,19
-ControlType.Button||761,753,52,32
-ControlType.ScrollBar||846,31,16,597
-ControlType.Button|Line up|846,31,16,16
-ControlType.Button|Page down|846,487,16,126
-ControlType.Thumb|Position|858,47,2,440
-ControlType.Button|Line down|846,612,16,16
-ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|44,52,1044,635
-ControlType.Pane||392,53,688,40
-ControlType.Pane||52,53,1028,626
-ControlType.Tab||52,61,340,32
-ControlType.List||77,61,252,32
-ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|79,61,248,32
-ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|118,69,164,16
-ControlType.Button|Close Tab|286,65,32,24
-ControlType.SplitButton|New Tab|329,65,63,24
-ControlType.Custom||52,93,1028,586
-ControlType.Text|Default|52,93,1028,586
-ControlType.ScrollBar|Vertical|1064,93,16,586
-ControlType.Button|Vertical Small Decrease|1064,93,16,16
-ControlType.Button|Vertical Large Decrease|1064,109,16,445
-ControlType.Button|Vertical Small Increase|1064,663,16,16
-ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|52,60,1028,23
-ControlType.MenuBar|System Menu Bar|52,60,22,22
-ControlType.MenuItem|System|52,60,22,22
-ControlType.Button|Minimize|941,53,47,30
-ControlType.Button|Maximize|988,53,46,30
-ControlType.Button|Close|1034,53,47,30
-ControlType.Window|System Properties|311,319,420,192
-ControlType.Button|OK|633,470,75,23
-ControlType.Image||340,373,32,32
-ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
-ControlType.TitleBar|System Properties|319,327,404,23
-ControlType.Button|Close|690,320,34,30
+ControlType.Window|ShareX - Image Editor - 960x600 - sample.png|0,23,1024,697
+ControlType.TitleBar|ShareX - Image Editor - 960x600 - sample.png|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.Custom||0,23,1024,697
+ControlType.Pane||8,31,1008,681
+ControlType.Custom||0,23,1024,697
+ControlType.Custom||0,23,1024,50
+ControlType.Pane||5,28,1014,40
+ControlType.List||23,28,1120,40
+ControlType.Button|File|23,28,54,40
+ControlType.Button|Select (V)|86,28,40,40
+ControlType.Button|Rectangle (R, NumPad1)|130,28,40,40
+ControlType.Button|Ellipse (E, NumPad2)|174,28,40,40
+ControlType.Button|Line (L, NumPad4)|218,28,40,40
+ControlType.Button|Arrow (A, NumPad5)|262,28,40,40
+ControlType.Button|Freehand (F, NumPad3)|306,28,40,40
+ControlType.Button|Text (T, NumPad6)|350,28,40,40
+ControlType.Button|Speech Balloon (O)|394,28,40,40
+ControlType.Button|Step (N, NumPad7)|438,28,40,40
+ControlType.Button|Image (I)|482,28,40,40
+ControlType.Button|Clone (D)|526,28,40,40
+ControlType.Button|Emoji (J)|570,28,40,40
+ControlType.Button|Cursor (K)|614,28,40,40
+ControlType.Button|Highlight (H)|658,28,40,40
+ControlType.Button|Smart Eraser (W)|702,28,40,40
+ControlType.Button|Blur (B, NumPad8)|746,28,40,40
+ControlType.Button|Pixelate (P, NumPad9)|790,28,40,40
+ControlType.Button|Magnify (M)|834,28,40,40
+ControlType.Button|Spotlight (S)|878,28,40,40
+ControlType.Button|Crop (C)|927,28,40,40
+ControlType.Button|Cut Out (U)|971,28,40,40
+ControlType.Button|Canvas size (X)|1015,28,40,40
+ControlType.Button|Background|1059,28,40,40
+ControlType.Button|Image Effects
+Favorite image effects (Right click)|1103,28,40,40
+ControlType.ScrollBar||5,52,1014,16
+ControlType.Button|Column left|5,52,16,16
+ControlType.Button|Page right|896,52,108,16
+ControlType.Thumb|Position|21,64,875,2
+ControlType.Button|Column right|1003,52,16,16
+ControlType.Custom|Zoom (Ctrl + Wheel)|270,675,99,40
+ControlType.Button|100%|270,675,99,40
+ControlType.Text|100%|307,687,29,16
+ControlType.Button|Cancel (Esc)|425,675,55,40
+ControlType.Button|Run after capture tasks (Enter)|390,667,56,56
+ControlType.Button|Copy image to clipboard (Ctrl+C)|494,675,40,40
+ControlType.Button|Save image (Ctrl+S)|538,675,40,40
+ControlType.Button|Save image as... (Ctrl+Shift+S)|582,675,40,40
+ControlType.Button|Pin image to screen (Ctrl+P)|626,675,40,40
+ControlType.Button|Print image... (Ctrl+Shift+P)|670,675,40,40
+ControlType.Button|Upload image (Ctrl+U)|714,675,40,40
+ControlType.Window|ShareX 22.5 Portable|62,5,900,703
+ControlType.Image||77,14,20,20
+ControlType.Text|ShareX 22.5 Portable|106,15,123,18
+ControlType.Button|Light|731,6,46,38
+ControlType.Button|Always on top|777,6,46,38
+ControlType.Button|Minimize|823,6,46,38
+ControlType.Button|Maximize or restore|869,6,46,38
+ControlType.Button|Close|915,6,46,38
+ControlType.Pane||63,44,211,663
+ControlType.Button|Capture|69,50,199,30
+ControlType.Text|Capture|104,56,137,18
+ControlType.Button|Upload|69,80,199,30
+ControlType.Text|Upload|104,86,137,18
+ControlType.Button|Workflows|69,110,199,30
+ControlType.Text|Workflows|104,116,137,18
+ControlType.Button|Tools|69,140,199,30
+ControlType.Text|Tools|104,146,137,18
+ControlType.Button|After capture tasks|69,175,199,30
+ControlType.Text|After capture tasks|104,181,137,18
+ControlType.Button|After upload tasks|69,205,199,30
+ControlType.Text|After upload tasks|104,211,137,18
+ControlType.Button|Destinations|69,235,199,30
+ControlType.Text|Destinations|104,241,137,18
+ControlType.Button|Application settings...|69,270,199,30
+ControlType.Text|Application settings...|104,276,156,18
+ControlType.Button|Task settings...|69,300,199,30
+ControlType.Text|Task settings...|104,306,156,18
+ControlType.Button|Hotkey settings...|69,330,199,30
+ControlType.Text|Hotkey settings...|104,336,156,18
+ControlType.Button|Destination settings...|69,360,199,30
+ControlType.Text|Destination settings...|104,366,156,18
+ControlType.Button|Custom uploader settings...|69,390,199,30
+ControlType.Text|Custom uploader settings...|104,396,156,18
+ControlType.Button|Screenshots folder...|69,425,199,30
+ControlType.Text|Screenshots folder...|104,431,156,18
+ControlType.Button|History...|69,455,199,30
+ControlType.Text|History...|104,461,156,18
+ControlType.Button|Image history...|69,485,199,30
+ControlType.Text|Image history...|104,491,156,18
+ControlType.Button|Stats...|69,515,199,30
+ControlType.Text|Stats...|104,521,156,18
+ControlType.Button|Debug|69,550,199,30
+ControlType.Text|Debug|104,556,137,18
+ControlType.Button|Donate...|69,580,199,30
+ControlType.Text|Donate...|104,586,156,18
+ControlType.Button|Follow ShareX...|69,610,199,30
+ControlType.Text|Follow ShareX...|104,616,156,18
+ControlType.Button|Discord...|69,640,199,30
+ControlType.Text|Discord...|104,646,156,18
+ControlType.Button|About...|69,670,199,30
+ControlType.Text|About...|104,676,156,18
+ControlType.Pane||275,44,686,663
+ControlType.List||281,50,674,651
+ControlType.Text|ShareX hotkeys|567,254,133,26
+ControlType.Text|Use a hotkey to capture or upload. Your results will appear here as thumbnails.|380,288,476,18
+ControlType.Pane||372,322,492,175
+ControlType.List||372,322,492,175
+ControlType.Text|Ctrl + Print Screen|412,332,206,16
+ControlType.Text|Capture region|628,331,230,18
+ControlType.Text|Print Screen|412,367,206,16
+ControlType.Text|Capture entire screen|628,366,230,18
+ControlType.Text|Alt + Print Screen|412,402,206,16
+ControlType.Text|Capture active window|628,401,230,18
+ControlType.Text|Shift + Print Screen|412,437,206,16
+ControlType.Text|Start/Stop screen recording|628,436,230,18
+ControlType.Text|Ctrl + Shift + Print Screen|412,472,206,16
+ControlType.Text|Start/Stop screen recording (GIF)|628,471,230,18
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|18,26,1044,635
+ControlType.Pane||366,27,688,40
+ControlType.Pane||26,27,1028,626
+ControlType.Tab||26,35,340,32
+ControlType.List||51,35,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|53,35,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|92,43,164,16
+ControlType.Button|Close Tab|260,39,32,24
+ControlType.SplitButton|New Tab|303,39,63,24
+ControlType.Custom||26,67,1028,586
+ControlType.Text|Default|26,67,1028,586
+ControlType.ScrollBar|Vertical|1038,67,16,586
+ControlType.Button|Vertical Small Decrease|1038,67,16,16
+ControlType.Button|Vertical Large Decrease|1038,83,16,445
+ControlType.Button|Vertical Small Increase|1038,637,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|26,34,1028,23
+ControlType.MenuBar|System Menu Bar|26,34,22,22
+ControlType.MenuItem|System|26,34,22,22
+ControlType.Button|Minimize|915,27,47,30
+ControlType.Button|Maximize|962,27,46,30
+ControlType.Button|Close|1008,27,47,30
 ControlType.Pane|Program Manager|0,0,1024,768
 ControlType.List|Desktop|0,0,1024,768
 ControlType.ListItem|Recycle Bin|0,5,78,70
