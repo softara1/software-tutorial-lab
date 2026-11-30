@@ -15,35 +15,31 @@ function Pick($name,$pat){$all=[Windows.Automation.AutomationElement]::RootEleme
 $url='https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe'
 try{Invoke-WebRequest $url -OutFile "$PWD\ev-setup.exe" -UseBasicParsing}catch{Log ('dl fail '+$_)}
 Log ('size '+(Get-Item "$PWD\ev-setup.exe").Length)
-$sh.MinimizeAll();Start-Sleep 2;$p=Start-Process "$PWD\ev-setup.exe" -PassThru;Start-Sleep 12;Mouse;Shot 'w0-first';Dump 'w0-first'
-for($i=1;$i -le 7;$i++){ $ok=(Pick 'OK' 'inv') -or (Pick 'I Agree' 'inv') -or (Pick 'Next >' 'inv') -or (Pick 'Install' 'inv'); if(!$ok){$wsh.SendKeys('{ENTER}')}; Start-Sleep 4;Mouse;Shot "w$($i+1)-page";Dump "w$($i+1)-page" }
-Get-Process | Where-Object {$_.ProcessName -like 'ev-setup*' -or $_.ProcessName -like 'Everything*'}|Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep 3
 $m=Start-Process "$PWD\ev-setup.exe" -ArgumentList '/S' -PassThru
 if(!$m.WaitForExit(300000)){Log 'install timeout'}else{Log "install exit $($m.ExitCode)"}
 $exe='C:\Program Files\Everything\Everything.exe'
 Log ('exe '+(Test-Path $exe))
 $d="$env:USERPROFILE\Documents";New-Item -ItemType Directory -Force "$d\Projects" | Out-Null
 'a'|Set-Content "$d\Projects\report-2026.txt";'b'|Set-Content "$d\Projects\invoice-march.txt";'c'|Set-Content "$d\Projects\photo-list.txt";'d'|Set-Content "$d\notes.txt"
-$sh.MinimizeAll();Start-Sleep 2;Start-Process $exe;Start-Sleep 25;Mouse;Shot '09-getting-started';Dump '09-getting-started'
-$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys('% x');Start-Sleep 4;Mouse;Shot '10-max';Dump '10-max'
+$sh.MinimizeAll();Start-Sleep 2;Start-Process $exe;Start-Sleep 150;Mouse;Shot 'a09-start';Dump 'a09-start'
+$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys('% x');Start-Sleep 4;Mouse;Shot 'a10-max';Dump 'a10-max'
 function Key($k,$name,$wait){$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys($k);Start-Sleep $wait;Mouse;Shot $name;Dump $name}
-Key 'report' '11-search' 4
-Key '^a' '11b-clear' 1
-Key '*.txt' '12-txt' 4
-Key '%f' '13-file-menu' 2
+Key 'report' 'a11-search' 4
+Key '^a' 'a11b-clear' 1
+Key '*.txt' 'a12-txt' 4
+Key '%f' 'a13-file-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%e' '14-edit-menu' 2
+Key '%e' 'a14-edit-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%v' '15-view-menu' 2
+Key '%v' 'a15-view-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%s' '16-search-menu' 2
+Key '%s' 'a16-search-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%t' '17-tools-menu' 2
+Key '%t' 'a17-tools-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '^p' '18-options' 3
+Key '^p' 'a18-options' 3
 $wsh.SendKeys('{ESC}');Start-Sleep 2
-Key '^+n' '19-advanced' 3
+Key '^+n' 'a19-advanced' 3
 $wsh.SendKeys('{ESC}');Start-Sleep 2
 Get-Process | Where-Object {$_.ProcessName -like 'Everything*'}|ForEach-Object{Log ("proc "+$_.ProcessName+" "+$_.MainWindowTitle)}
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
