@@ -16,9 +16,10 @@ $url='https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe'
 try{Invoke-WebRequest $url -OutFile "$PWD\ev-setup.exe" -UseBasicParsing}catch{Log ('dl fail '+$_)}
 Log ('size '+(Get-Item "$PWD\ev-setup.exe").Length)
 $m=Start-Process "$PWD\ev-setup.exe" -ArgumentList '/S' -PassThru
-if(!$m.WaitForExit(300000)){Log 'install timeout'}else{Log "install exit $($m.ExitCode)"}
+if(!$m.WaitForExit(90000)){Log 'install timeout';Get-Process|Where-Object{$_.ProcessName -like 'ev-setup*'}|Stop-Process -Force -ErrorAction SilentlyContinue}else{Log "install exit $($m.ExitCode)"}
 $exe='C:\Program Files\Everything\Everything.exe'
-Log ('exe '+(Test-Path $exe))
+Log ('exe '+(Test-Path $exe)+' run3')
+if(!(Test-Path $exe)){Log 'no exe'}
 $d="$env:USERPROFILE\Documents";New-Item -ItemType Directory -Force "$d\Projects" | Out-Null
 'a'|Set-Content "$d\Projects\report-2026.txt";'b'|Set-Content "$d\Projects\invoice-march.txt";'c'|Set-Content "$d\Projects\photo-list.txt";'d'|Set-Content "$d\notes.txt"
 $sh.MinimizeAll();Start-Sleep 2;Start-Process $exe;Start-Sleep 150;Mouse;Shot 'a09-start';Dump 'a09-start'
