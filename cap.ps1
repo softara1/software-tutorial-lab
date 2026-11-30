@@ -51,7 +51,8 @@ $wsh.AppActivate('demo')|Out-Null; Start-Sleep 1
 [W]::SetCursorPos(335,250); [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep 1
 $wsh.SendKeys('^a'); Start-Sleep 1; Full '10-explorer'
 [W]::mouse_event(8,0,0,0,0); [W]::mouse_event(16,0,0,0,0); Start-Sleep 2; Full '11-rightclick'
-$wsh.SendKeys('w'); Start-Sleep 2; Full '12-classic-menu'
+[W]::SetCursorPos(437,497); [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep 2; Full '12-classic-menu'
 $wsh.SendKeys('7'); Start-Sleep 1; $wsh.SendKeys('{RIGHT}'); Start-Sleep 2; Full '13-submenu'
+$wsh.SendKeys('{DOWN}'); Start-Sleep 1; Full '14-submenu-b'
 $wsh.SendKeys('{ESC}{ESC}{ESC}')
 Get-ChildItem $out -Filter *.png | ForEach-Object { [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)) | Set-Content ($_.FullName+'.b64.txt') -NoNewline }
