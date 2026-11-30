@@ -39,7 +39,7 @@ $a=Start-Process $g -ArgumentList 'a','-ad','C:\demo\test.7z','C:\demo\notes.txt
 Snap '07-add-dialog' '*Add to Archive*'
 Stop-Process -Id $a.Id -Force -ErrorAction SilentlyContinue
 & $z a C:\demo\test.zip C:\demo\notes.txt C:\demo\report.txt | Out-Null
-$e=Start-Process $g -ArgumentList 'x','-ad','C:\demo\test.zip' -PassThru; Start-Sleep 4
+$e=Start-Process $g -ArgumentList 'x','-ad','C:\demo\test.zip' -WorkingDirectory 'C:\demo' -PassThru; Start-Sleep 4
 Snap '09-extract-dialog' '*Extract*'
 Stop-Process -Id $e.Id -Force -ErrorAction SilentlyContinue
 $q=Start-Process $fm -ArgumentList 'C:\demo\test.zip' -PassThru; Start-Sleep 4
@@ -51,8 +51,7 @@ $wsh.AppActivate('demo')|Out-Null; Start-Sleep 1
 [W]::SetCursorPos(335,250); [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep 1
 $wsh.SendKeys('^a'); Start-Sleep 1; Full '10-explorer'
 [W]::mouse_event(8,0,0,0,0); [W]::mouse_event(16,0,0,0,0); Start-Sleep 2; Full '11-rightclick'
-$wsh.SendKeys('{ESC}'); Start-Sleep 1
-$wsh.SendKeys('+{F10}'); Start-Sleep 2; Full '12-classic-menu'
+$wsh.SendKeys('w'); Start-Sleep 2; Full '12-classic-menu'
 $wsh.SendKeys('7'); Start-Sleep 1; $wsh.SendKeys('{RIGHT}'); Start-Sleep 2; Full '13-submenu'
 $wsh.SendKeys('{ESC}{ESC}{ESC}')
 Get-ChildItem $out -Filter *.png | ForEach-Object { [Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName)) | Set-Content ($_.FullName+'.b64.txt') -NoNewline }
