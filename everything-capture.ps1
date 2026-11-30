@@ -22,25 +22,27 @@ Log ('exe4 '+(Test-Path $exe)+' run3')
 if(!(Test-Path $exe)){Log 'no exe'}
 $d="$env:USERPROFILE\Documents";New-Item -ItemType Directory -Force "$d\Projects" | Out-Null
 'a'|Set-Content "$d\Projects\report-2026.txt";'b'|Set-Content "$d\Projects\invoice-march.txt";'c'|Set-Content "$d\Projects\photo-list.txt";'d'|Set-Content "$d\notes.txt"
-$sh.MinimizeAll();Start-Sleep 2;Start-Process $exe;Start-Sleep 150;Mouse;Shot 'a09-start'
-$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys('% x');Start-Sleep 4;Mouse;Shot 'a10-max'
+$sh.MinimizeAll();Start-Sleep 2;Start-Process $exe;Start-Sleep 150
+$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys('% x');Start-Sleep 4
 function Key($k,$name,$wait){$wsh.AppActivate('Everything')|Out-Null;Start-Sleep 1;$wsh.SendKeys($k);Start-Sleep $wait;Mouse;Shot $name}
-Key 'report' 'a11-search' 4
-Key '^a' 'a11b-clear' 1
-Key '*.txt' 'a12-txt' 4
-Key '%f' 'a13-file-menu' 2
+Key 'invoice-march' 'b11-search' 4
+Key '^a' 'b11b-sel' 1
+Key 'report-2026 ext:txt' 'b12-ext' 4
+Key '^a' 'b12b-sel' 1
+Key 'invoice-march' 'b12c-back' 3
+Key '%f' 'b13-file-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%e' 'a14-edit-menu' 2
+Key '%e' 'b14-edit-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%v' 'a15-view-menu' 2
+Key '%v' 'b15-view-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%s' 'a16-search-menu' 2
+Key '%s' 'b16-search-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '%t' 'a17-tools-menu' 2
+Key '%t' 'b17-tools-menu' 2
 $wsh.SendKeys('{ESC}');Start-Sleep 1
-Key '^p' 'a18-options' 3
+Key '^p' 'b18-options' 3
 $wsh.SendKeys('{ESC}');Start-Sleep 2
-Key '^+n' 'a19-advanced' 3
+Key '^+n' 'b19-advanced' 3
 $wsh.SendKeys('{ESC}');Start-Sleep 2
-Get-Process | Where-Object {$_.ProcessName -like 'Everything*'}|ForEach-Object{Log ("proc "+$_.ProcessName+" "+$_.MainWindowTitle)}
-Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
+Get-Process | Where-Object {$_.ProcessName -like 'Everything*'}|ForEach-Object{Log ("proc5 "+$_.ProcessName+" "+$_.MainWindowTitle)}
+Get-ChildItem $out -Filter b*.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
