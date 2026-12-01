@@ -1,0 +1,36 @@
+2026-12-01T16:34:45 == SumatraPDF
+2026-12-01T16:34:56 choco Chocolatey installed 2/2 packages. 
+2026-12-01T16:34:56 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:37:12 exe C:\Program Files\SumatraPDF\SumatraPDF.exe
+2026-12-01T16:38:24 tops:  | System Properties | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:38:24 SumatraPDF nowin
+2026-12-01T16:38:24 == HWiNFO
+2026-12-01T16:38:35 choco Chocolatey installed 2/2 packages. 
+2026-12-01T16:38:35 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:38:36 exe C:\Program Files\HWiNFO64\HWiNFO64.EXE
+2026-12-01T16:39:59 tops:  | Performance Options | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:40:00 HWiNFO nowin
+2026-12-01T16:40:00 == KeePassXC
+2026-12-01T16:40:16 choco Chocolatey installed 1/1 packages. 
+2026-12-01T16:40:16 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:40:18 exe C:\Program Files\KeePassXC\KeePassXC.exe
+2026-12-01T16:40:41 tops:  | KeePassXC | Performance Options | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:40:50 KeePassXC window 802x632 pw=True
+2026-12-01T16:40:50 == ImageGlass
+2026-12-01T16:43:04 choco  - imageglass v10.0.6.906
+2026-12-01T16:43:04 choco  - webview2-runtime v158.0.4370.45
+2026-12-01T16:45:16 exe C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\ImageGlass.exe
+2026-12-01T16:46:27 tops:  | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:46:27 ImageGlass nowin
+2026-12-01T16:46:27 == Bitwarden
+2026-12-01T16:46:54 choco Chocolatey installed 1/1 packages. 
+2026-12-01T16:46:54 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:47:26 exe C:\Users\runneradmin\AppData\Local\Programs\Bitwarden\Bitwarden.exe
+2026-12-01T16:47:48 tops:  | Bitwarden | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:47:57 Bitwarden window 936x751 pw=True
+2026-12-01T16:47:57 == Blender
+2026-12-01T16:48:53 choco Chocolatey installed 2/2 packages. 
+2026-12-01T16:48:53 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:48:55 exe C:\Program Files\Blender Foundation\Blender 5.3\blender.exe
+2026-12-01T16:50:06 tops:  | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Program Manager
+2026-12-01T16:50:06 Blender nowin
