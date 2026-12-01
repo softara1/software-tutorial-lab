@@ -1,0 +1,183 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|PeaZip - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 10:40 AM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Project |-8,-8,1040,736
+ControlType.Pane||0,43,1024,677
+ControlType.Pane||0,43,1024,677
+ControlType.Pane||0,87,1024,40
+ControlType.Pane||1016,103,8,8
+ControlType.Pane||952,92,30,30
+ControlType.Pane||100,92,30,30
+ControlType.Pane||982,92,30,30
+ControlType.Pane||130,92,852,30
+ControlType.Pane||152,92,30,30
+ControlType.Pane||368,92,30,30
+ControlType.Pane||263,92,30,30
+ControlType.Pane||199,92,30,30
+ControlType.Pane||465,92,30,30
+ControlType.Edit|C:\Users\runneradmin\Documents\Project\|130,100,852,15
+ControlType.Edit|C:\Users\runneradmin\Documents\Project\|130,100,852,15
+ControlType.Pane||100,92,912,30
+ControlType.Pane||0,131,1024,589
+ControlType.Pane||0,684,1024,36
+ControlType.Pane||180,131,1,553
+ControlType.Pane||0,684,1024,1
+ControlType.Pane||0,131,180,553
+ControlType.Pane||0,131,180,553
+ControlType.DataGrid||189,131,835,553
+ControlType.Header|Header|189,131,835,24
+ControlType.HeaderItem|Name <|189,131,232,24
+ControlType.HeaderItem|Type|437,131,64,24
+ControlType.HeaderItem|Size|517,131,64,24
+ControlType.HeaderItem|Info|597,131,64,24
+ControlType.HeaderItem|Modified|677,131,144,24
+ControlType.HeaderItem|Attributes|837,131,44,24
+ControlType.HeaderItem|CRC32|897,131,84,24
+ControlType.DataItem|Notes-1.txt|189,155,800,23
+ControlType.Text|Notes-1.txt|193,155,88,23
+ControlType.Text|.txt|429,155,80,23
+ControlType.Text|3.9 KB|509,155,80,23
+ControlType.Text||589,155,80,23
+ControlType.Text|2026-12-01 10:38:28|669,155,160,23
+ControlType.Text||829,155,22,23
+ControlType.Text||829,155,22,23
+ControlType.Text||829,155,22,23
+ControlType.Text||829,155,22,23
+ControlType.Text|A|829,155,60,23
+ControlType.Text||889,155,100,23
+ControlType.Text|C:\Users\runneradmin\Documents\Project\Notes-1.txt|989,155,22,23
+ControlType.DataItem|Notes-2.txt|189,178,800,23
+ControlType.Text|Notes-2.txt|193,178,88,23
+ControlType.Text|.txt|429,178,80,23
+ControlType.Text|3.9 KB|509,178,80,23
+ControlType.Text||589,178,80,23
+ControlType.Text|2026-12-01 10:38:28|669,178,160,23
+ControlType.Text||829,178,22,23
+ControlType.Text||829,178,22,23
+ControlType.Text||829,178,22,23
+ControlType.Text||829,178,22,23
+ControlType.Text|A|829,178,60,23
+ControlType.Text||889,178,100,23
+ControlType.Text|C:\Users\runneradmin\Documents\Project\Notes-2.txt|989,178,22,23
+ControlType.DataItem|Notes-3.txt|189,201,800,23
+ControlType.Text|Notes-3.txt|193,201,88,23
+ControlType.Text|.txt|429,201,80,23
+ControlType.Text|3.9 KB|509,201,80,23
+ControlType.Text||589,201,80,23
+ControlType.Text|2026-12-01 10:38:28|669,201,160,23
+ControlType.Text||829,201,22,23
+ControlType.Text||829,201,22,23
+ControlType.Text||829,201,22,23
+ControlType.Text||829,201,22,23
+ControlType.Text|A|829,201,60,23
+ControlType.Text||889,201,100,23
+ControlType.Text|C:\Users\runneradmin\Documents\Project\Notes-3.txt|989,201,22,23
+ControlType.DataItem|Notes-4.txt|189,224,800,23
+ControlType.Text|Notes-4.txt|193,224,88,23
+ControlType.Text|.txt|429,224,80,23
+ControlType.Text|3.9 KB|509,224,80,23
+ControlType.Text||589,224,80,23
+ControlType.Text|2026-12-01 10:38:28|669,224,160,23
+ControlType.Text||829,224,22,23
+ControlType.Text||829,224,22,23
+ControlType.Text||829,224,22,23
+ControlType.Text||829,224,22,23
+ControlType.Text|A|829,224,60,23
+ControlType.Text||889,224,100,23
+ControlType.Text|C:\Users\runneradmin\Documents\Project\Notes-4.txt|989,224,22,23
+ControlType.Pane||0,684,1024,40
+ControlType.Pane||0,43,1024,44
+ControlType.Pane||0,43,618,44
+ControlType.Button|PeaZip|0,695,62,25
+ControlType.TitleBar|Project |0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.MenuBar|Application|0,23,1024,19
+ControlType.MenuItem|File|0,23,32,19
+ControlType.MenuItem|Edit|32,23,34,19
+ControlType.MenuItem|Browser|66,23,56,19
+ControlType.MenuItem|Organize|122,23,61,19
+ControlType.MenuItem|Layout|183,23,50,19
+ControlType.MenuItem|Tools|233,23,42,19
+ControlType.MenuItem|Options|275,23,56,19
+ControlType.MenuItem|Help|331,23,39,19
+ControlType.Menu|Help|331,42,251,332
+ControlType.MenuItem|Check for updates|334,45,245,22
+ControlType.MenuItem|Check for Plugins|334,67,245,22
+ControlType.MenuItem|Check for Themes|334,89,245,22
+ControlType.MenuItem|Check for Translations|334,111,245,22
+ControlType.Separator|-|334,133,245,9
+ControlType.MenuItem|PeaZip Website|334,142,245,22
+ControlType.MenuItem|Online support|334,164,245,22
+ControlType.MenuItem|FAQ|334,186,245,22
+ControlType.MenuItem|Issue Tracker|334,208,245,22
+ControlType.MenuItem|Change log|334,230,245,22
+ControlType.MenuItem|TOS, Privacy|334,252,245,22
+ControlType.MenuItem|Donations|334,274,245,22
+ControlType.Separator|-|334,296,245,9
+ControlType.MenuItem|PeaZip help (EN, .pdf)|334,305,245,22
+ControlType.MenuItem|PeaZip help|334,327,245,22
+ControlType.MenuItem|About...|334,349,245,22
+ControlType.MenuItem|<ADMIN>|370,23,69,19
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
+ControlType.ListItem|PeaZip|0,593,78,70
