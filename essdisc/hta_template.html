@@ -1,0 +1,81 @@
+<html><head><meta http-equiv="x-ua-compatible" content="ie=edge"><meta charset="utf-8">
+<title>برامج سوفتارا الأساسية</title>
+<HTA:APPLICATION ID="s" APPLICATIONNAME="Softara Essentials" BORDER="thick" BORDERSTYLE="normal" CAPTION="yes" MINIMIZEBUTTON="yes" MAXIMIZEBUTTON="yes" SYSMENU="yes" SCROLL="no" SINGLEINSTANCE="yes" WINDOWSTATE="normal"/>
+<style>
+@font-face{font-family:Cairo;src:url(fonts/Cairo.ttf)}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#eef3fb;font-family:Cairo,Tahoma,Arial;direction:rtl;color:#10264d}
+.hd{height:92px;background:linear-gradient(120deg,#164a86,#1f5fa8,#3b82d4,#1f5fa8,#164a86);background-size:300% 100%;animation:flow 14s linear infinite;color:#fff;padding:0 22px;position:relative;border-bottom:3px solid #c9d3e0}
+@keyframes flow{0%{background-position:0 0}100%{background-position:-300% 0}}
+.hd h1{margin:0;padding-top:10px;font-size:22px;animation:fin .7s ease both}
+.hd p{margin:2px 0 0;font-size:12.5px;color:#dbe7f7;animation:fin .9s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#all{position:absolute;left:20px;top:22px;border:0;background:#fff;color:#1f5fa8;font:bold 14px Cairo,Tahoma;padding:9px 20px;border-radius:22px;cursor:pointer;transition:all .2s}
+#all:hover{background:#ffd54a;color:#10264d;transform:scale(1.05)}
+.list{position:absolute;top:95px;bottom:34px;left:0;right:0;overflow-y:auto;padding:12px 16px}
+.card{float:right;width:48.6%;margin:0 .7% 10px;box-sizing:border-box;height:92px;background:#fff;border:1px solid #c9d3e0;border-right:5px solid #1f5fa8;border-radius:8px;padding:8px 12px;position:relative;opacity:0;animation:up .5s ease forwards;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 4px 14px rgba(31,95,168,.25);transform:translateY(-2px)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nm{font-size:16px;font-weight:bold;color:#1f5fa8}
+.ds{font-size:12.5px;margin-top:1px}
+.mt{font-size:11px;color:#5a6b86;margin-top:2px}
+.go{position:absolute;left:12px;top:12px;border:0;background:#1f5fa8;color:#fff;font:13px Cairo,Tahoma;padding:6px 16px;border-radius:5px;cursor:pointer;transition:all .2s;min-width:92px}
+.go:hover{background:#2a73c8;transform:scale(1.06)}
+.man{position:absolute;left:12px;bottom:8px;font-size:11px;color:#1f5fa8;cursor:pointer;text-decoration:underline;min-width:92px;text-align:center;margin:0}
+.bar{position:absolute;left:12px;right:12px;bottom:0;height:4px;overflow:hidden;display:none;border-radius:0 0 6px 6px}
+.work .bar{display:block;background:repeating-linear-gradient(45deg,#1f5fa8 0,#1f5fa8 10px,#8fb7e6 10px,#8fb7e6 20px);background-size:56px 100%;animation:str .8s linear infinite}
+@keyframes str{from{background-position:0 0}to{background-position:56px 0}}
+.work .go{background:#8fb7e6}
+.ok .go{background:#2e9d5b;animation:pop .5s ease}
+.bad .go{background:#c0392b}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.ft{position:absolute;bottom:0;left:0;right:0;height:33px;line-height:33px;text-align:center;background:#fff;border-top:1px solid #c9d3e0;color:#5a6b86;font-size:12px}
+.ft span{color:#1f5fa8;cursor:pointer}
+</style>
+<script>
+var P=__DATA__;
+var sh=new ActiveXObject('WScript.Shell'),fso=new ActiveXObject('Scripting.FileSystemObject'),TMP=sh.ExpandEnvironmentStrings('%TEMP%');
+try{window.resizeTo(900,640);window.moveTo(Math.round((screen.availWidth-900)/2),Math.round((screen.availHeight-640)/2));}catch(e){}
+function base(){return unescape(location.pathname).replace(/\\/g,'/').replace(/^\//,'').replace(/\/[^\/]*$/,'').replace(/\//g,'\\');}
+var state={},timer=null;
+function dn(i){return TMP+'\\sf_'+i+'.done';}
+function cls(i,c){document.getElementById('c'+i).className='card '+c;}
+function txt(i,t){document.getElementById('b'+i).innerHTML=t;}
+function run(list){
+  var b=base(),lines=['@echo off'];
+  for(var k=0;k<list.length;k++){var i=list[k],p=P[i],f=b+'\\Programs\\'+p.f;
+    try{if(fso.FileExists(dn(i)))fso.DeleteFile(dn(i));}catch(e){}
+    var c=/\.msi$/i.test(p.f)?'msiexec /i "'+f+'" '+p.a:'"'+f+'" '+p.a;
+    lines.push('start /wait "" '+c);lines.push('echo %errorlevel%> "'+dn(i)+'"');
+    state[i]=1;cls(i,'work');txt(i,'جارٍ التثبيت…');}
+  var bat=TMP+'\\softara_install.bat',o=fso.CreateTextFile(bat,true);o.Write(lines.join('\r\n'));o.Close();
+  try{new ActiveXObject('Shell.Application').ShellExecute('cmd.exe','/c "'+bat+'"','','runas',0);}
+  catch(e){for(var k=0;k<list.length;k++){state[list[k]]=0;cls(list[k],'');txt(list[k],'تثبيت');}return;}
+  if(!timer)timer=setInterval(poll,900);
+}
+function poll(){var any=false;
+  for(var i in state){if(state[i]!=1)continue;
+    if(fso.FileExists(dn(i))){var t='';try{t=fso.OpenTextFile(dn(i),1).ReadAll();}catch(e){continue;}
+      var n=parseInt(t,10);state[i]=2;
+      if(n==0||n==3010||n==1641){cls(i,'ok');txt(i,'✓ تم التثبيت');}else{cls(i,'bad');txt(i,'تعذّر – جرّب يدوي');}
+    }else any=true;}
+  if(!any){clearInterval(timer);timer=null;}}
+function one(i){if(state[i]==1)return;run([i]);}
+function allp(){var l=[];for(var i=0;i<P.length;i++)if(state[i]!=1&&state[i]!=2)l.push(i);if(l.length)run(l);}
+function manual(i){var p=P[i],f=base()+'\\Programs\\'+p.f;
+  if(/\.msi$/i.test(p.f))sh.Run('msiexec /i "'+f+'"');else sh.Run('"'+f+'"');}
+function web(){sh.Run('https://softara.yoo7.com/');}
+</script></head>
+<body>
+<div class="hd"><h1>برامج سوفتارا الأساسية بعد الفورمات</h1><p>برامج مجانية ومفتوحة الرخصة من مواقعها الرسمية · النسخة الأولى</p>
+<button id="all" onclick="allp()">⬇ تثبيت الكل</button></div>
+<div class="list" id="list"></div>
+<div class="ft">إعداد <span onclick="web()">فريق سوفتارا</span> · softara.yoo7.com · لا كراك ولا ملفات تفعيل</div>
+<script>
+var h='';for(var i=0;i<P.length;i++){var p=P[i];
+h+='<div class="card" id="c'+i+'" style="animation-delay:'+(i*70)+'ms"><div class="nm"><bdi dir="ltr">'+p.n+'</bdi></div><div class="ds">'+p.d+'</div>'+
+'<div class="mt">الإصدار <bdi dir="ltr">'+p.v+'</bdi> · الرخصة <bdi dir="ltr">'+p.l+'</bdi> · <bdi dir="ltr">'+p.z+' MB</bdi></div>'+
+'<button class="go" id="b'+i+'" onclick="one('+i+')">تثبيت</button><div class="man" onclick="manual('+i+')">تثبيت يدوي</div><div class="bar"></div></div>';}
+document.getElementById('list').innerHTML=h;
+</script>
+</body></html>

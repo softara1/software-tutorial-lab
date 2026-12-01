@@ -1,0 +1,53 @@
+name: essentials-exe
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build single exe
+        shell: pwsh
+        working-directory: essdisc
+        run: python build_exe.py
+      - name: Hash
+        shell: pwsh
+        working-directory: essdisc
+        run: (Get-FileHash Softara-Essentials.exe -Algorithm SHA256).Hash.ToLower() | Tee-Object exe.sha256
+      - name: Run exe, screenshot, click install-all
+        shell: pwsh
+        working-directory: essdisc
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          Add-Type 'using System;using System.Runtime.InteropServices;public class W{[StructLayout(LayoutKind.Sequential)]public struct R{public int L,T,Rt,B;}[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,out R r);[DllImport("user32.dll")]public static extern bool SetCursorPos(int x,int y);[DllImport("user32.dll")]public static extern void mouse_event(int f,int x,int y,int d,int e);[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);}'
+          function Shot($name,$rect){ $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; if($rect){$x=$rect.L;$y=$rect.T;$w=$rect.Rt-$rect.L;$h=$rect.B-$rect.T}else{$x=$b.X;$y=$b.Y;$w=$b.Width;$h=$b.Height}; $bmp=New-Object System.Drawing.Bitmap $w,$h; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($x,$y,0,0,$bmp.Size); $bmp.Save($name) }
+          $exe=(Resolve-Path Softara-Essentials.exe).Path
+          Start-Process $exe
+          $m=$null; for($i=0;$i -lt 90;$i++){ Start-Sleep 2; $m=Get-Process mshta -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowHandle -ne 0} | Select-Object -First 1; if($m){break} }
+          if(-not $m){ Shot 'full-fail.png' $null; throw 'no mshta window' }
+          Start-Sleep 5
+          $r=New-Object W+R; [W]::GetWindowRect($m.MainWindowHandle,[ref]$r) | Out-Null
+          "window: L=$($r.L) T=$($r.T) W=$($r.Rt-$r.L) H=$($r.B-$r.T); screen=$([System.Windows.Forms.SystemInformation]::VirtualScreen.Width)x$([System.Windows.Forms.SystemInformation]::VirtualScreen.Height)" | Tee-Object window.txt
+          Shot 'full.png' $null; Shot 'window.png' $r
+          [W]::SetForegroundWindow($m.MainWindowHandle) | Out-Null; Start-Sleep 1
+          $cx=$r.L+8+20+60; $cy=$r.T+31+22+18
+          [W]::SetCursorPos($cx,$cy); Start-Sleep 1
+          [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0)
+          Start-Sleep 25; Shot 'window-mid.png' $r
+          $ok=$false
+          for($i=0;$i -lt 70;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 11){$ok=$true;break} }
+          Start-Sleep 3; Shot 'window-end.png' $r
+          Get-ChildItem $env:TEMP -Filter 'sf_*.done' | ForEach-Object { "$($_.Name): $((Get-Content $_.FullName) -join '')" } | Tee-Object done.txt
+          $keys='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '7-Zip|Notepad|VLC|KeePassXC|WinDirStat|Sumatra|PeaZip|ShareX|Audacity|Bulk Crap|PuTTY' } | Select-Object DisplayName,DisplayVersion | Sort-Object DisplayName | Format-Table -AutoSize | Out-String -Width 200 | Tee-Object installed.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: essentials-exe
+          path: |
+            essdisc/Softara-Essentials.exe
+            essdisc/exe.sha256
+            essdisc/*.png
+            essdisc/*.txt
+          retention-days: 5

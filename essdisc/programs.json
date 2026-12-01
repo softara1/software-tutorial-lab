@@ -7,7 +7,8 @@
   "site": "https://www.7-zip.org/",
   "version": "26.06",
   "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
-  "file": "7z2606-x64.exe"
+  "file": "7z2606-x64.exe",
+  "silent": "/S"
  },
  {
   "id": "notepad",
@@ -17,7 +18,8 @@
   "site": "https://notepad-plus-plus.org/",
   "version": "8.9.9.1",
   "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
-  "file": "npp.8.9.9.1.Installer.x64.exe"
+  "file": "npp.8.9.9.1.Installer.x64.exe",
+  "silent": "/S"
  },
  {
   "id": "vlc-media-player",
@@ -27,17 +29,8 @@
   "site": "https://www.videolan.org/vlc/",
   "version": "3.0.24",
   "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
-  "file": "vlc-3.0.24-win64.exe"
- },
- {
-  "id": "qbittorrent",
-  "name": "qBittorrent",
-  "desc": "عميل تورنت نظيف بلا إعلانات",
-  "license": "GPL",
-  "site": "https://www.qbittorrent.org/",
-  "version": "5.3.1",
-  "url": "https://downloads.sourceforge.net/project/qbittorrent/qbittorrent-win32/qbittorrent-5.3.1/qbittorrent_5.3.1_x64_setup.exe",
-  "file": "qbittorrent_5.3.1_x64_setup.exe"
+  "file": "vlc-3.0.24-win64.exe",
+  "silent": "/S"
  },
  {
   "id": "keepassxc",
@@ -47,7 +40,8 @@
   "site": "https://keepassxc.org/",
   "version": "2.8.0",
   "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
-  "file": "KeePassXC-2.8.0-x64.msi"
+  "file": "KeePassXC-2.8.0-x64.msi",
+  "silent": "/qb /norestart"
  },
  {
   "id": "windirstat",
@@ -57,7 +51,8 @@
   "site": "https://windirstat.net/",
   "version": "2.9.3",
   "url": "https://github.com/windirstat/windirstat/releases/download/release/v2.9.3/WinDirStat-x64.msi",
-  "file": "WinDirStat-x64.msi"
+  "file": "WinDirStat-x64.msi",
+  "silent": "/qb /norestart"
  },
  {
   "id": "sumatrapdf",
@@ -67,7 +62,8 @@
   "site": "https://www.sumatrapdfreader.org/",
   "version": "3.6.1",
   "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
-  "file": "SumatraPDF-3.6.1-64-install.exe"
+  "file": "SumatraPDF-3.6.1-64-install.exe",
+  "silent": "-s -install"
  },
  {
   "id": "peazip",
@@ -77,7 +73,8 @@
   "site": "https://peazip.github.io/",
   "version": "11.4.0",
   "url": "https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.WIN64.exe",
-  "file": "peazip-11.4.0.WIN64.exe"
+  "file": "peazip-11.4.0.WIN64.exe",
+  "silent": "/VERYSILENT /NORESTART"
  },
  {
   "id": "sharex",
@@ -87,7 +84,8 @@
   "site": "https://getsharex.com/",
   "version": "22.5.0",
   "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
-  "file": "ShareX-22.5.0-setup-x64.exe"
+  "file": "ShareX-22.5.0-setup-x64.exe",
+  "silent": "/VERYSILENT /NORESTART"
  },
  {
   "id": "audacity",
@@ -97,7 +95,8 @@
   "site": "https://www.audacityteam.org/",
   "version": "4.0.2.263060742",
   "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi",
-  "file": "audacity-win-4.0.2-x86_64.msi"
+  "file": "audacity-win-4.0.2-x86_64.msi",
+  "silent": "/qb /norestart"
  },
  {
   "id": "bulk-crap-uninstaller",
@@ -107,17 +106,8 @@
   "site": "https://www.bcuninstaller.com/",
   "version": "6.3",
   "url": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/releases/download/v6.3/BCUninstaller_6.3.0_setup.exe",
-  "file": "BCUninstaller_6.3.0_setup.exe"
- },
- {
-  "id": "crystaldiskinfo",
-  "name": "CrystalDiskInfo",
-  "desc": "فحص صحة الهارد والـ SSD",
-  "license": "MIT",
-  "site": "https://crystalmark.info/",
-  "version": "9.9.5",
-  "url": "https://downloads.sourceforge.net/project/crystaldiskinfo/9.9.5/CrystalDiskInfo9_9_5.exe",
-  "file": "CrystalDiskInfo9_9_5.exe"
+  "file": "BCUninstaller_6.3.0_setup.exe",
+  "silent": "/VERYSILENT /NORESTART"
  },
  {
   "id": "putty",
@@ -127,6 +117,7 @@
   "site": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
   "version": "0.85.0.0",
   "url": "https://the.earth.li/~sgtatham/putty/0.85/w64/putty-64bit-0.85-installer.msi",
-  "file": "putty-64bit-0.85-installer.msi"
+  "file": "putty-64bit-0.85-installer.msi",
+  "silent": "/qb /norestart"
  }
 ]
