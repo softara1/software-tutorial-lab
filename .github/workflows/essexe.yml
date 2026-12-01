@@ -7,6 +7,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Get rcedit
+        shell: pwsh
+        working-directory: essdisc
+        run: Invoke-WebRequest https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe -OutFile rcedit-x64.exe
       - name: Build single exe
         shell: pwsh
         working-directory: essdisc
@@ -24,16 +28,20 @@ jobs:
           function Shot($name,$rect){ $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; if($rect){$x=$rect.L;$y=$rect.T;$w=$rect.Rt-$rect.L;$h=$rect.B-$rect.T}else{$x=$b.X;$y=$b.Y;$w=$b.Width;$h=$b.Height}; $bmp=New-Object System.Drawing.Bitmap $w,$h; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($x,$y,0,0,$bmp.Size); $bmp.Save($name) }
           $exe=(Resolve-Path Softara-Essentials.exe).Path
           Start-Process $exe
+          Start-Sleep 2; Shot 'extract1.png' $null; Start-Sleep 2; Shot 'extract2.png' $null
+          Add-Type -AssemblyName System.Drawing; $ic=[System.Drawing.Icon]::ExtractAssociatedIcon($exe); $ic.ToBitmap().Save('exe-icon.png')
           $h=[IntPtr]::Zero; for($i=0;$i -lt 90;$i++){ Start-Sleep 2; if(Get-Process mshta -ErrorAction SilentlyContinue){break} }; $m=@{MainWindowHandle=$h}
           Start-Sleep 5
           $r=New-Object W+R; $r.L=69;$r.T=40;$r.Rt=954;$r.B=673
           "window: L=$($r.L) T=$($r.T) W=$($r.Rt-$r.L) H=$($r.B-$r.T); screen=$([System.Windows.Forms.SystemInformation]::VirtualScreen.Width)x$([System.Windows.Forms.SystemInformation]::VirtualScreen.Height)" | Tee-Object window.txt
           Shot 'full.png' $null; Shot 'window.png' $r
+          Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object ProcessName,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200 | Out-File procs-open.txt
           Start-Sleep 1
           $cx=145; $cy=115
           [W]::SetCursorPos($cx,$cy); Start-Sleep 1
           [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0)
           Start-Sleep 25; Shot 'window-mid.png' $r
+          Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object ProcessName,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200 | Out-File procs-mid.txt
           $ok=$false
           for($i=0;$i -lt 70;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 11){$ok=$true;break} }
           Start-Sleep 3; Shot 'window-end.png' $r
