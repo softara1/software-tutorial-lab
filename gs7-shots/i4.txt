@@ -1,0 +1,142 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|Setup - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 1:08 PM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Setup - Greenshot 1.3.328|255,160,513,399
+ControlType.Pane||263,191,497,313
+ControlType.Pane||263,191,497,313
+ControlType.Pane||263,191,497,58
+ControlType.Pane|Select Components|287,201,405,14
+ControlType.Pane|Which components should be installed?|303,217,389,29
+ControlType.Pane||303,263,417,237
+ControlType.Pane||303,263,417,237
+ControlType.Pane|Select the components you want to install; clear the components you do not want to install. Click Next when you are ready to continue.|303,263,417,27
+ControlType.ComboBox|Select the components you want to install; clear the components you do not want to install. Click Next when you are ready to continue.|303,300,417,21
+ControlType.List|Select the components you want to install; clear the components you do not want to install. Click Next when you are ready to continue.|0,21,417,54
+ControlType.ListItem|Default installation|1,22,415,13
+ControlType.ListItem|Full installation|1,35,415,13
+ControlType.ListItem|Compact installation|1,48,415,13
+ControlType.ListItem|Custom installation|1,61,415,13
+ControlType.Button|Drop Down Button|704,301,15,19
+ControlType.List|Select the components you want to install; clear the components you do not want to install. Click Next when you are ready to continue.|303,324,417,144
+ControlType.ScrollBar|Vertical Scroll Bar|701,326,17,140
+ControlType.Button|Back by small amount|701,326,17,17
+ControlType.Thumb|Thumb|701,343,17,17
+ControlType.Button|Forward by large amount|701,360,17,89
+ControlType.Button|Forward by small amount|701,449,17,17
+ControlType.ListItem|Disable Win11 default PrtScr snipping tool|305,326,396,16
+ControlType.ListItem|Greenshot|305,342,396,16
+ControlType.ListItem|Box plug-in|305,358,396,16
+ControlType.ListItem|Confluence plug-in|305,374,396,16
+ControlType.ListItem|Dropbox plug-in|305,390,396,16
+ControlType.ListItem|Open with external command plug-in|305,406,396,16
+ControlType.ListItem|Flickr plug-in|305,422,396,16
+ControlType.ListItem|Imgur plug-in (See: https://imgur.com)|305,438,396,16
+ControlType.ListItem|Jira plug-in|305,454,396,16
+ControlType.ListItem|Microsoft Office plug-in|305,470,396,16
+ControlType.ListItem|Photobucket plug-in|305,486,396,16
+ControlType.ListItem|Windows 10 plug-in|305,502,396,16
+ControlType.ListItem|Additional languages|305,518,396,16
+ControlType.ListItem|???????|305,534,396,16
+ControlType.ListItem|Català|305,550,396,16
+ControlType.ListItem|Ceština|305,566,396,16
+ControlType.ListItem|Dansk|305,582,396,16
+ControlType.ListItem|Frängisch (Deutsch)|305,598,396,16
+ControlType.ListItem|e???????|305,614,396,16
+ControlType.ListItem|Español|305,630,396,16
+ControlType.ListItem|Eesti|305,646,396,16
+ControlType.ListItem|?????|305,662,396,16
+ControlType.ListItem|Suomi|305,678,396,16
+ControlType.ListItem|Français|305,694,396,16
+ControlType.ListItem|Français - Québec|305,710,396,16
+ControlType.ListItem|????????|305,726,396,16
+ControlType.ListItem|Magyar|305,742,396,16
+ControlType.ListItem|Bahasa Indonesia|305,758,396,16
+ControlType.ListItem|Italiano|305,774,396,16
+ControlType.ListItem|???|305,790,396,16
+ControlType.ListItem|Taqbaylit|305,806,396,16
+ControlType.ListItem|???|305,822,396,16
+ControlType.ListItem|Lietuviu|305,838,396,16
+ControlType.ListItem|Latviski|305,854,396,16
+ControlType.ListItem|Nynorsk|305,870,396,16
+ControlType.ListItem|Polski|305,886,396,16
+ControlType.ListItem|Português do Brasil|305,902,396,16
+ControlType.ListItem|Português de Portugal|305,918,396,16
+ControlType.ListItem|Româna|305,934,396,16
+ControlType.ListItem|P??????|305,950,396,16
+ControlType.ListItem|Slovencina|305,966,396,16
+ControlType.ListItem|Slovenšcina|305,982,396,16
+ControlType.ListItem|??????|305,998,396,16
+ControlType.ListItem|Svenska|305,1014,396,16
+ControlType.ListItem|Türk|305,1030,396,16
+ControlType.ListItem|??????????|305,1046,396,16
+ControlType.ListItem|Vi?t|305,1062,396,16
+ControlType.ListItem|????|305,1078,396,16
+ControlType.ListItem|????|305,1094,396,16
+ControlType.Pane|Current selection requires at least 9.4 MB of disk space.|303,479,417,14
+ControlType.Button|Back|515,518,75,23
+ControlType.Button|Next|590,518,75,23
+ControlType.Button|Cancel|675,518,75,23
+ControlType.TitleBar|Setup - Greenshot 1.3.328|263,168,497,23
+ControlType.MenuBar|System Menu Bar|263,168,22,22
+ControlType.MenuItem|System|263,168,22,22
+ControlType.Button|Minimize|621,161,47,30
+ControlType.Button|Maximize|668,161,46,30
+ControlType.Button|Close|714,161,47,30
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
