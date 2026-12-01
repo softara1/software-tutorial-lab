@@ -15,7 +15,7 @@ for p in progs:
     p['sha256']=hashlib.sha256(b).hexdigest(); p['size']=len(b); p['ok']=True
     print('OK',p['id'],p['size'],p['sha256'][:12])
 good=[p for p in progs if p.get('ok')]
-json.dump(good,open(D+'/Programs/programs-info.json','w'),ensure_ascii=False,indent=1)
+json.dump(good,open(D+'/Programs/programs-info.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 def mb(n): return f"{n/1048576:.0f}"
 cards=''
 for i,p in enumerate(good):

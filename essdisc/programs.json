@@ -36,7 +36,7 @@
   "license": "GPL",
   "site": "https://www.qbittorrent.org/",
   "version": "5.3.1",
-  "url": "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/qbittorrent-5.3.1/qbittorrent_5.3.1_x64_setup.exe/download",
+  "url": "https://downloads.sourceforge.net/project/qbittorrent/qbittorrent-win32/qbittorrent-5.3.1/qbittorrent_5.3.1_x64_setup.exe",
   "file": "qbittorrent_5.3.1_x64_setup.exe"
  },
  {
@@ -116,7 +116,7 @@
   "license": "MIT",
   "site": "https://crystalmark.info/",
   "version": "9.9.5",
-  "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.5/CrystalDiskInfo9_9_5.exe/download",
+  "url": "https://downloads.sourceforge.net/project/crystaldiskinfo/9.9.5/CrystalDiskInfo9_9_5.exe",
   "file": "CrystalDiskInfo9_9_5.exe"
  },
  {
