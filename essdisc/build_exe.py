@@ -20,9 +20,10 @@ shutil.copy('launch.vbs',D+'/launch.vbs'); shutil.copy('softara.ico',D+'/Softara
 sz=r'C:\Program Files\7-Zip'
 if os.path.exists('arc.7z'): os.remove('arc.7z')
 subprocess.check_call([sz+r'\7z.exe','a','-t7z','-m0=lzma','-mx=3','-md=16m','-mmt=on','..\\arc.7z','*'],cwd=D)
-cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nExtractTitle="أستغفر الله العظيم وأتوب إليه"\nExtractDialogText="أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه\\nجارٍ تجهيز برامج سوفتارا، لحظات من فضلك…"\nExtractCancelText="إلغاء"\nExecuteFile="wscript.exe"\nExecuteParameters="//B //Nologo launch.vbs"\n;!@InstallEnd@!\n'
-open('sfx.cfg','w',encoding='utf8',newline='').write(cfg)
-subprocess.check_call(['rcedit-x64.exe','7zSD.sfx','--set-icon','softara.ico','--set-version-string','FileDescription','Softara Essentials','--set-version-string','CompanyName','Softara Team']) if os.path.exists('rcedit-x64.exe') else None
+import struct,glob
+csc=glob.glob(r'C:\Windows\Microsoft.NET\Framework64\v4*\csc.exe')[0]
+subprocess.check_call([csc,'/nologo','/target:winexe','/platform:anycpu','/win32icon:softara.ico','/out:stub.exe','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','Stub.cs'])
+z7=open('7zr.exe','rb').read(); arc=open('arc.7z','rb').read()
 with open('Softara-Essentials.exe','wb') as o:
-    for f in ('7zSD.sfx','sfx.cfg','arc.7z'): o.write(open(f,'rb').read())
+    o.write(open('stub.exe','rb').read()); o.write(z7); o.write(arc); o.write(struct.pack('<qq',len(z7),len(arc))+b'SOFT')
 print('exe',os.path.getsize('Softara-Essentials.exe'))
