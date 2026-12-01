@@ -20,7 +20,7 @@ open(D+'/launch.bat','w',newline='').write('@echo off\r\nif exist "%windir%\\sys
 sz=r'C:\Program Files\7-Zip'
 if os.path.exists('arc.7z'): os.remove('arc.7z')
 subprocess.check_call([sz+r'\7z.exe','a','-t7z','-m0=lzma','-mx=3','-md=16m','-mmt=on','..\\arc.7z','*'],cwd=D)
-cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nRunProgram="cmd.exe /c \\"%%T\\launch.bat\\""\n;!@InstallEnd@!\n'
+cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nExecuteFile="cmd.exe"\nExecuteParameters="/c launch.bat"\n;!@InstallEnd@!\n'
 open('sfx.cfg','w',encoding='utf8',newline='').write(cfg)
 with open('Softara-Essentials.exe','wb') as o:
     for f in ('7zSD.sfx','sfx.cfg','arc.7z'): o.write(open(f,'rb').read())
