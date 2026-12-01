@@ -15,14 +15,13 @@ jobs:
           New-Item -ItemType Directory pk -Force | Out-Null
           (Get-Content hta_template.html -Raw -Encoding UTF8).Replace('__DATA__','[]') | Set-Content pk\Start.hta -Encoding UTF8
           Copy-Item Cairo.ttf pk\
+          Copy-Item pkg\launch.bat pk\ -ErrorAction SilentlyContinue
+          Set-Content pk\launch.bat -Encoding ASCII -Value '@echo off','if exist "%windir%\sysnative\mshta.exe" ("%windir%\sysnative\mshta.exe" "%~dp0Start.hta") else (mshta.exe "%~dp0Start.hta")'
           $z='C:\Program Files\7-Zip\7z.exe'
           Push-Location pk; & $z a -t7z -m0=lzma -mx=1 ..\a.7z * | Out-Null; Pop-Location
           $v=@{
-            A='RunProgram="mshta.exe Start.hta"'
-            B='RunProgram="Start.hta"'
-            C='ExecuteFile="%SystemRoot%\System32\mshta.exe"' + "`n" + 'ExecuteParameters="Start.hta"'
-            D='ExecuteFile="cmd.exe"' + "`n" + 'ExecuteParameters="/c start /wait mshta.exe Start.hta"'
-            E='RunProgram="cmd.exe /c mshta.exe Start.hta"'
+            G='ExecuteFile="cmd.exe"' + "`n" + 'ExecuteParameters="/c launch.bat"'
+            H='ExecuteFile="cmd.exe"' + "`n" + 'ExecuteParameters="/c \"%%T\launch.bat\""'
           }
           foreach($k in $v.Keys){
             $cfg=";!@Install@!UTF-8!`nTitle=`"t`"`n"+$v[$k]+"`n;!@InstallEnd@!`n"
