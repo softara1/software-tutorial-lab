@@ -1,0 +1,145 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|Greenshot - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 1:25 PM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications 2 new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|a0-desktop.png - Greenshot image editor|100,100,924,620
+ControlType.Menu|FileDropDown|114,152,374,208
+ControlType.Pane|toolStripContainer1|108,131,908,581
+ControlType.Pane||132,206,884,482
+ControlType.Pane||132,206,884,482
+ControlType.Pane||135,209,878,476
+ControlType.Pane||137,211,1024,768
+ControlType.ScrollBar|Horizontal Scroll Bar|137,666,857,17
+ControlType.Button|Back by small amount|137,666,17,17
+ControlType.Thumb|Thumb|154,666,689,17
+ControlType.Button|Forward by large amount|843,666,134,17
+ControlType.Button|Forward by small amount|977,666,17,17
+ControlType.ScrollBar|Vertical Scroll Bar|994,211,17,455
+ControlType.Button|Back by small amount|994,211,17,17
+ControlType.Thumb|Thumb|994,228,17,249
+ControlType.Button|Forward by large amount|994,477,17,172
+ControlType.Button|Forward by small amount|994,649,17,17
+ControlType.Pane||108,206,24,482
+ControlType.ToolBar||108,206,24,482
+ControlType.CheckBox|Selection Tool (ESC)|108,207,22,20
+ControlType.Separator||108,229,22,6
+ControlType.CheckBox|Draw rectangle (R)|108,236,22,20
+ControlType.CheckBox|Draw ellipse (E)|108,259,22,20
+ControlType.CheckBox|Draw line (L)|108,282,22,20
+ControlType.CheckBox|Draw arrow (A)|108,305,22,20
+ControlType.Button|Draw freehand (F)|108,328,22,20
+ControlType.CheckBox|Add textbox (T)|108,351,22,20
+ControlType.CheckBox|Add speechbubble (S)|108,374,22,20
+ControlType.CheckBox|Add counter (I)|108,397,22,20
+ControlType.Separator||108,419,22,6
+ControlType.Button|Highlight (H)|108,426,22,20
+ControlType.Button|Obfuscate (O)|108,449,22,20
+ControlType.MenuItem|Effects|108,472,22,20
+ControlType.Separator||108,494,22,6
+ControlType.Button|Crop (C)|108,501,22,20
+ControlType.Button|Rotate clockwise (Control + .)|108,524,22,20
+ControlType.Button|Rotate counter clockwise (Control + ,)|108,547,22,20
+ControlType.Button|Resize (Z)|108,570,22,20
+ControlType.Pane||108,131,908,75
+ControlType.MenuBar||108,131,908,24
+ControlType.MenuItem|File|114,133,37,20
+ControlType.MenuItem|Save as (displaying dialog)|114,154,373,22
+ControlType.MenuItem|Save directly (using preferred file output settings)|114,176,373,22
+ControlType.MenuItem|Copy to clipboard|114,198,373,22
+ControlType.MenuItem|Send to printer|114,220,373,22
+ControlType.MenuItem|MS Paint|114,242,373,22
+ControlType.MenuItem|Upload to Imgur|114,264,373,22
+ControlType.MenuItem|Windows 10 OCR|114,286,373,22
+ControlType.MenuItem|Windows 10 share|114,308,373,22
+ControlType.Separator||116,330,370,6
+ControlType.MenuItem|Close|114,336,373,22
+ControlType.MenuItem|Edit|151,133,39,20
+ControlType.MenuItem|Object|190,133,54,20
+ControlType.MenuItem|Zoom|244,133,51,20
+ControlType.MenuItem|Help|295,133,44,20
+ControlType.ToolBar||108,155,908,25
+ControlType.Button|Save|108,156,23,22
+ControlType.Button|Copy image to clipboard|131,156,23,22
+ControlType.Button|Print|154,156,23,22
+ControlType.Separator||177,155,6,25
+ControlType.Button|Delete|183,156,23,22
+ControlType.Separator||206,155,6,25
+ControlType.Button|Cut|212,156,23,22
+ControlType.Button|Copy|235,156,23,22
+ControlType.Button|Paste|258,156,23,22
+ControlType.Button|Undo |281,156,23,22
+ControlType.Button|Redo |304,156,23,22
+ControlType.Separator||327,155,6,25
+ControlType.Button|Preferences...|333,156,23,22
+ControlType.Separator||356,155,6,25
+ControlType.Button|MS Paint|362,156,23,22
+ControlType.Button|Upload to Imgur|385,156,23,22
+ControlType.Button|Windows 10 OCR|408,156,23,22
+ControlType.Button|Windows 10 share|431,156,23,22
+ControlType.Separator||454,155,6,25
+ControlType.Button|Help|460,156,23,22
+ControlType.ToolBar||108,180,908,26
+ControlType.Pane||108,688,908,24
+ControlType.StatusBar|statusStrip1|108,688,908,24
+ControlType.Edit|1024x768|109,691,58,19
+ControlType.Edit|13:24:46 - Exported to: Open in image editor|167,691,242,19
+ControlType.Edit||409,691,529,19
+ControlType.Edit|100%|938,690,64,22
+ControlType.Custom||1000,696,16,16
+ControlType.TitleBar|a0-desktop.png - Greenshot image editor|108,108,908,23
+ControlType.MenuBar|System Menu Bar|108,108,22,22
+ControlType.MenuItem|System|108,108,22,22
+ControlType.Button|Minimize|877,101,47,30
+ControlType.Button|Maximize|924,101,46,30
+ControlType.Button|Close|970,101,47,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
