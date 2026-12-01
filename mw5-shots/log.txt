@@ -1,0 +1,31 @@
+2026-12-01T16:10:51 == KeePassXC
+2026-12-01T16:11:17 choco Chocolatey installed 1/1 packages. 
+2026-12-01T16:11:17 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:12:41 exe C:\Program Files\KeePassXC\KeePassXC.exe
+2026-12-01T16:13:08 KeePassXC window 802x632 pw=True
+2026-12-01T16:13:08 title KeePassXC
+2026-12-01T16:13:09 == ShareX
+2026-12-01T16:13:46 choco Chocolatey installed 3/3 packages. 
+2026-12-01T16:13:46 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:15:01 exe C:\Program Files\ShareX\ShareX.exe
+2026-12-01T16:15:21 sharex closed welcome
+2026-12-01T16:15:29 ShareX window 902x705 pw=True
+2026-12-01T16:15:29 title ShareX 22.5
+2026-12-01T16:15:30 == SumatraPDF
+2026-12-01T16:15:36 choco Chocolatey installed 2/2 packages. 
+2026-12-01T16:15:36 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:15:40 exe C:\Program Files\SumatraPDF\SumatraPDF.exe
+2026-12-01T16:16:03 title 
+2026-12-01T16:16:04 == Blender
+2026-12-01T16:17:23 choco Chocolatey installed 2/2 packages. 
+2026-12-01T16:17:23 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:17:33 exe C:\Program Files\Blender Foundation\Blender 5.3\blender.exe
+2026-12-01T16:19:23 nowin
+2026-12-01T16:19:24 == ImageGlass
+2026-12-01T16:22:12 choco  - imageglass v10.0.6.906
+2026-12-01T16:22:12 choco  - webview2-runtime v158.0.4370.45
+2026-12-01T16:24:11 exe 
+2026-12-01T16:24:13 == Bitwarden
+2026-12-01T16:25:00 choco Chocolatey installed 1/1 packages. 
+2026-12-01T16:25:00 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T16:25:31 exe 
