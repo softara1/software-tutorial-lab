@@ -1,0 +1,46 @@
+name: essentials-disc
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'essdisc/**'
+      - '.github/workflows/essdisc.yml'
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build disc folder
+        shell: pwsh
+        working-directory: essdisc
+        run: python build_disc.py
+      - name: Signatures
+        shell: pwsh
+        working-directory: essdisc
+        run: |
+          Get-ChildItem disc\Programs -File | Where-Object { $_.Extension -in '.exe','.msi' } | ForEach-Object { $s=Get-AuthenticodeSignature $_.FullName; "{0} | {1} | {2}" -f $_.Name,$s.Status,$s.SignerCertificate.Subject } | Tee-Object sigs.txt
+      - name: Make ISO
+        shell: pwsh
+        working-directory: essdisc
+        run: |
+          pip install pycdlib 2>&1 | Select-Object -Last 1
+          python make_iso.py
+      - name: Open launcher and screenshot
+        shell: pwsh
+        working-directory: essdisc
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $p=Start-Process mshta.exe -ArgumentList "`"$PWD\disc\Start.hta`"" -PassThru
+          Start-Sleep 12
+          $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $bmp.Save("launcher.png")
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: essentials-disc
+          path: |
+            essdisc/Softara-Essentials-Ed1.iso
+            essdisc/launcher.png
+            essdisc/sigs.txt
+            essdisc/disc/Programs/programs-info.json
+          retention-days: 5

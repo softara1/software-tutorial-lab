@@ -1,0 +1,132 @@
+[
+ {
+  "id": "7-zip",
+  "name": "7-Zip",
+  "desc": "ضغط وفك ضغط الملفات بأنواعها",
+  "license": "LGPL",
+  "site": "https://www.7-zip.org/",
+  "version": "26.06",
+  "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+  "file": "7z2606-x64.exe"
+ },
+ {
+  "id": "notepad",
+  "name": "Notepad++",
+  "desc": "محرر نصوص وأكواد خفيف وسريع",
+  "license": "GPL",
+  "site": "https://notepad-plus-plus.org/",
+  "version": "8.9.9.1",
+  "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+  "file": "npp.8.9.9.1.Installer.x64.exe"
+ },
+ {
+  "id": "vlc-media-player",
+  "name": "VLC",
+  "desc": "مشغل فيديو وصوت يفتح كل الصيغ",
+  "license": "GPL",
+  "site": "https://www.videolan.org/vlc/",
+  "version": "3.0.24",
+  "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
+  "file": "vlc-3.0.24-win64.exe"
+ },
+ {
+  "id": "qbittorrent",
+  "name": "qBittorrent",
+  "desc": "عميل تورنت نظيف بلا إعلانات",
+  "license": "GPL",
+  "site": "https://www.qbittorrent.org/",
+  "version": "5.3.1",
+  "url": "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/qbittorrent-5.3.1/qbittorrent_5.3.1_x64_setup.exe/download",
+  "file": "qbittorrent_5.3.1_x64_setup.exe"
+ },
+ {
+  "id": "keepassxc",
+  "name": "KeePassXC",
+  "desc": "مدير كلمات مرور آمن وبدون إنترنت",
+  "license": "GPL",
+  "site": "https://keepassxc.org/",
+  "version": "2.8.0",
+  "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
+  "file": "KeePassXC-2.8.0-x64.msi"
+ },
+ {
+  "id": "windirstat",
+  "name": "WinDirStat",
+  "desc": "يوريك أين تذهب مساحة القرص",
+  "license": "GPL",
+  "site": "https://windirstat.net/",
+  "version": "2.9.3",
+  "url": "https://github.com/windirstat/windirstat/releases/download/release/v2.9.3/WinDirStat-x64.msi",
+  "file": "WinDirStat-x64.msi"
+ },
+ {
+  "id": "sumatrapdf",
+  "name": "SumatraPDF",
+  "desc": "قارئ PDF وكتب إلكترونية سريع جداً",
+  "license": "GPL",
+  "site": "https://www.sumatrapdfreader.org/",
+  "version": "3.6.1",
+  "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+  "file": "SumatraPDF-3.6.1-64-install.exe"
+ },
+ {
+  "id": "peazip",
+  "name": "PeaZip",
+  "desc": "أداة ضغط وتشفير مفتوحة المصدر",
+  "license": "LGPL",
+  "site": "https://peazip.github.io/",
+  "version": "11.4.0",
+  "url": "https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.WIN64.exe",
+  "file": "peazip-11.4.0.WIN64.exe"
+ },
+ {
+  "id": "sharex",
+  "name": "ShareX",
+  "desc": "تصوير الشاشة وتسجيلها ورفع اللقطات",
+  "license": "GPL",
+  "site": "https://getsharex.com/",
+  "version": "22.5.0",
+  "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+  "file": "ShareX-22.5.0-setup-x64.exe"
+ },
+ {
+  "id": "audacity",
+  "name": "Audacity",
+  "desc": "تسجيل وتحرير الصوت",
+  "license": "GPL",
+  "site": "https://www.audacityteam.org/",
+  "version": "4.0.2.263060742",
+  "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi",
+  "file": "audacity-win-4.0.2-x86_64.msi"
+ },
+ {
+  "id": "bulk-crap-uninstaller",
+  "name": "Bulk Crap Uninstaller",
+  "desc": "إزالة البرامج وبقاياها بالجملة",
+  "license": "Apache 2.0",
+  "site": "https://www.bcuninstaller.com/",
+  "version": "6.3",
+  "url": "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller/releases/download/v6.3/BCUninstaller_6.3.0_setup.exe",
+  "file": "BCUninstaller_6.3.0_setup.exe"
+ },
+ {
+  "id": "crystaldiskinfo",
+  "name": "CrystalDiskInfo",
+  "desc": "فحص صحة الهارد والـ SSD",
+  "license": "MIT",
+  "site": "https://crystalmark.info/",
+  "version": "9.9.5",
+  "url": "https://sourceforge.net/projects/crystaldiskinfo/files/9.9.5/CrystalDiskInfo9_9_5.exe/download",
+  "file": "CrystalDiskInfo9_9_5.exe"
+ },
+ {
+  "id": "putty",
+  "name": "PuTTY",
+  "desc": "اتصال SSH وTelnet للمتقدمين",
+  "license": "MIT",
+  "site": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+  "version": "0.85.0.0",
+  "url": "https://the.earth.li/~sgtatham/putty/0.85/w64/putty-64bit-0.85-installer.msi",
+  "file": "putty-64bit-0.85-installer.msi"
+ }
+]
