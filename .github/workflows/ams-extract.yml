@@ -1,0 +1,50 @@
+name: ams-disc-extract
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ams-extract.yml'
+jobs:
+  extract:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Download both course discs from the owner's archive.org links
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force d1,d2,out | Out-Null
+          $u1='https://archive.org/download/20201108_20201108_1019/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20%D9%84%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.zip'
+          $u2='https://archive.org/download/20201108_20201108_0913/%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B7%D9%88%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9%20%D9%84%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.zip'
+          curl.exe -sL -o d1.zip $u1
+          curl.exe -sL -o d2.zip $u2
+          Get-Item d1.zip,d2.zip | Select Name,Length
+          7z x -pawad -od1 d1.zip -y | Select-Object -Last 3
+          7z x -pawad -od2 d2.zip -y | Select-Object -Last 3
+          Get-ChildItem d1,d2 | Select FullName,Length
+      - name: Run each disc, leave it open, copy the temp extraction (course's own documented method)
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          function Shot($n){ $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $bmp.Save("out/$n.png"); $g.Dispose(); $bmp.Dispose() }
+          $tmp=$env:TEMP
+          foreach($k in 'd1','d2'){
+            $exe=(Get-ChildItem $k -Filter *.exe | Select-Object -First 1).FullName
+            "== $k $exe"
+            $before=(Get-ChildItem $tmp -Force | % Name)
+            $p=Start-Process $exe -PassThru
+            Start-Sleep 40
+            Shot "$k-opened"
+            $new=Get-ChildItem $tmp -Force | ? { $before -notcontains $_.Name }
+            $new | Select Name,Mode,LastWriteTime | Format-Table | Out-String | Write-Output
+            New-Item -ItemType Directory -Force "out/$k" | Out-Null
+            foreach($n in $new){ if($n.PSIsContainer -and $n.Name -like 'ir_ext*'){ Copy-Item $n.FullName "out/$k/$($n.Name)" -Recurse -Force } }
+            Get-ChildItem "out/$k" -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum | Format-List | Out-String | Write-Output
+            Get-Process | ? { $_.Path -like "*\$k\*" -or $_.Id -eq $p.Id } | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep 3
+          }
+          Get-ChildItem out -Recurse -File | Select -First 400 FullName,Length | Out-String -Width 250 | Set-Content out/listing.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ams-extract
+          path: out
+          retention-days: 5
