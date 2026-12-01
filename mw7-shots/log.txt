@@ -1,0 +1,29 @@
+2026-12-01T17:02:54 == WizTree
+2026-12-01T17:03:09 choco Chocolatey installed 1/1 packages. 
+2026-12-01T17:03:09 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T17:06:42 exe C:\Program Files\WizTree\WizTree64.exe
+2026-12-01T17:06:55 h 262608
+2026-12-01T17:06:58 els: Button:Start | Button:Search | Text:Search | Button:Task View | Button:File Explorer pinned | Button:Microsoft Edge pinned | Button:Terminal - 1 running window | Button:WizTree - 1 running window | Button:Show Hidden Icons | Button:Azure Arc | Button:Network Network
+Internet access
+
+Ethernet 5
+No internet access | Button:Volume No audio device is installed | Button:Clock 5:06 PM
+?12/?1/?2026 | Button:Notifications No new notifications (Do not disturb on) | Button:Show Desktop | Window:[C:]  - WizTree | Pane:panInfo | TabItem:Tree View | TabItem:File View | TabItem:About | Button:Help us make WizTree better! | Button:Scan | ComboBox:[C:] Windows  | ListItem:[C:] Windows  | ListItem:[D:] Temporary Storage  | ListItem:<Select Folder...> | ListItem:<Select Multiple...> | ListItem:<MFT file> | ListItem:<CSV file> | Button:Drop Down Button | TitleBar:[C:]  - WizTree | MenuBar:System Menu Bar | MenuItem:System | Button:Minimize | Button:Maximize | Button:Close | Window:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | TabItem:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Text:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Button:Close Tab | SplitButton:New Tab | Text:Default | ScrollBar:Vertical | Button:Vertical Small Decrease | Button:Vertical Large Decrease | Button:Vertical Small Increase | TitleBar:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Button:Restore | Pane:Program Manager | List:Desktop | ListItem:Recycle Bin | ListItem:Firefox | ListItem:Google Chrome | ListItem:Microsoft Edge | ListItem:R 4.6.2 | ListItem:Unity Hub | ListItem:WizTree
+2026-12-01T17:06:59 wz1-start window 1000x700 pw=True
+2026-12-01T17:06:59 scan True
+2026-12-01T17:07:04 wz2-scanning window 1000x700 pw=True
+2026-12-01T17:08:05 wz3-tree window 1000x700 pw=True
+2026-12-01T17:08:05 els: Button:Start | Button:Search | Text:Search | Button:Task View | Button:File Explorer pinned | Button:Microsoft Edge pinned | Button:Terminal - 1 running window | Button:WizTree - 1 running window | Button:Show Hidden Icons | Button:Azure Arc | Button:Network Network
+Internet access
+
+Ethernet 5
+No internet access | Button:Volume No audio device is installed | Button:Clock 5:08 PM
+?12/?1/?2026 | Button:Notifications No new notifications (Do not disturb on) | Button:Show Desktop | Window:[C:]  - WizTree | TabItem:Tree View | TabItem:File View | TabItem:About | Button:Help us make WizTree better! | Button:Scan | ComboBox:[C:] Windows  | ListItem:[C:] Windows  | ListItem:[D:] Temporary Storage  | ListItem:<Select Folder...> | ListItem:<Select Multiple...> | ListItem:<MFT file> | ListItem:<CSV file> | Button:Drop Down Button | TitleBar:[C:]  - WizTree | MenuBar:System Menu Bar | MenuItem:System | Button:Minimize | Button:Maximize | Button:Close | Window:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | TabItem:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Text:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Button:Close Tab | SplitButton:New Tab | Text:Default | ScrollBar:Vertical | Button:Vertical Small Decrease | Button:Vertical Large Decrease | Button:Vertical Small Increase | TitleBar:C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent | Button:Restore | Pane:Program Manager | List:Desktop | ListItem:Recycle Bin | ListItem:Firefox | ListItem:Google Chrome | ListItem:Microsoft Edge | ListItem:R 4.6.2 | ListItem:Unity Hub | ListItem:WizTree
+2026-12-01T17:08:05 tab Largest Files False
+2026-12-01T17:08:08 wz4-LargestFiles window 1000x700 pw=True
+2026-12-01T17:08:08 tab File Types False
+2026-12-01T17:08:11 wz4-FileTypes window 1000x700 pw=True
+2026-12-01T17:08:12 tab Tree View True
+2026-12-01T17:08:15 wz4-TreeView window 1000x700 pw=True
+2026-12-01T17:08:15 tab Files False
+2026-12-01T17:08:18 wz4-Files window 1000x700 pw=True
