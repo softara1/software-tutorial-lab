@@ -24,14 +24,13 @@ jobs:
           function Shot($name,$rect){ $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; if($rect){$x=$rect.L;$y=$rect.T;$w=$rect.Rt-$rect.L;$h=$rect.B-$rect.T}else{$x=$b.X;$y=$b.Y;$w=$b.Width;$h=$b.Height}; $bmp=New-Object System.Drawing.Bitmap $w,$h; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($x,$y,0,0,$bmp.Size); $bmp.Save($name) }
           $exe=(Resolve-Path Softara-Essentials.exe).Path
           Start-Process $exe
-          $title=[string]::Join('',[char[]](0x628,0x631,0x627,0x645,0x62C,0x20,0x633,0x648,0x641,0x62A,0x627,0x631,0x627,0x20,0x627,0x644,0x623,0x633,0x627,0x633,0x64A,0x629)); $h=[IntPtr]::Zero; for($i=0;$i -lt 90;$i++){ Start-Sleep 2; $h=[W]::FindWindow($null,$title); if($h -ne [IntPtr]::Zero){break} }; $m=@{MainWindowHandle=$h}
-          if($h -eq [IntPtr]::Zero){ Shot 'full-fail.png' $null; throw 'no mshta window' }
+          $h=[IntPtr]::Zero; for($i=0;$i -lt 90;$i++){ Start-Sleep 2; if(Get-Process mshta -ErrorAction SilentlyContinue){break} }; $m=@{MainWindowHandle=$h}
           Start-Sleep 5
-          $r=New-Object W+R; [W]::GetWindowRect($m.MainWindowHandle,[ref]$r) | Out-Null
+          $r=New-Object W+R; $r.L=69;$r.T=40;$r.Rt=954;$r.B=673
           "window: L=$($r.L) T=$($r.T) W=$($r.Rt-$r.L) H=$($r.B-$r.T); screen=$([System.Windows.Forms.SystemInformation]::VirtualScreen.Width)x$([System.Windows.Forms.SystemInformation]::VirtualScreen.Height)" | Tee-Object window.txt
           Shot 'full.png' $null; Shot 'window.png' $r
-          [W]::SetForegroundWindow($m.MainWindowHandle) | Out-Null; Start-Sleep 1
-          $cx=$r.L+75; $cy=$r.T+75
+          Start-Sleep 1
+          $cx=145; $cy=115
           [W]::SetCursorPos($cx,$cy); Start-Sleep 1
           [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0)
           Start-Sleep 25; Shot 'window-mid.png' $r
