@@ -37,8 +37,9 @@ jobs:
           $ok=$false
           for($i=0;$i -lt 70;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 11){$ok=$true;break} }
           Start-Sleep 3; Shot 'window-end.png' $r
-          Get-ChildItem $env:TEMP -Filter 'sf_*.done' | ForEach-Object { "$($_.Name): $((Get-Content $_.FullName) -join '')" } | Tee-Object done.txt
+          Get-ChildItem $env:TEMP -Filter 'sf_*.done' | ForEach-Object { "$($_.Name): $((Get-Content $_.FullName) -join '')" } | Tee-Object done.txt; 'dirs:' | Out-File -Append done.txt; Get-ChildItem "$env:LOCALAPPDATA\SumatraPDF","$env:LOCALAPPDATA\Programs","$env:ProgramFiles\SumatraPDF","$env:ProgramFiles\BCUninstaller","${env:ProgramFiles(x86)}\BCUninstaller" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName | Out-File -Append done.txt
           $keys='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          $keys += 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
           Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '7-Zip|Notepad|VLC|KeePassXC|WinDirStat|Sumatra|PeaZip|ShareX|Audacity|Bulk Crap|PuTTY' } | Select-Object DisplayName,DisplayVersion | Sort-Object DisplayName | Format-Table -AutoSize | Out-String -Width 200 | Tee-Object installed.txt
       - uses: actions/upload-artifact@v4
         if: always()

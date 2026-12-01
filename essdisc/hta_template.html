@@ -46,7 +46,7 @@ function run(list){
   for(var k=0;k<list.length;k++){var i=list[k],p=P[i],f=b+'\\Programs\\'+p.f;
     try{if(fso.FileExists(dn(i)))fso.DeleteFile(dn(i));}catch(e){}
     var c=/\.msi$/i.test(p.f)?'msiexec /i "'+f+'" '+p.a:'"'+f+'" '+p.a;
-    lines.push('start /wait "" '+c);lines.push('echo %errorlevel%> "'+dn(i)+'"');
+    lines.push('start /wait "" '+c);lines.push('if errorlevel 1 (echo fail> "'+dn(i)+'") else (echo ok> "'+dn(i)+'")');
     state[i]=1;cls(i,'work');txt(i,'جارٍ التثبيت…');}
   var bat=TMP+'\\softara_install.bat',o=fso.CreateTextFile(bat,true);o.Write(lines.join('\r\n'));o.Close();
   try{new ActiveXObject('Shell.Application').ShellExecute('cmd.exe','/c "'+bat+'"','','runas',0);}
@@ -56,8 +56,8 @@ function run(list){
 function poll(){var any=false;
   for(var i in state){if(state[i]!=1)continue;
     if(fso.FileExists(dn(i))){var t='';try{t=fso.OpenTextFile(dn(i),1).ReadAll();}catch(e){continue;}
-      var n=parseInt(t,10);state[i]=2;
-      if(n==0||n==3010||n==1641){cls(i,'ok');txt(i,'✓ تم التثبيت');}else{cls(i,'bad');txt(i,'تعذّر – جرّب يدوي');}
+      state[i]=2;
+      if(/ok/.test(t)){cls(i,'ok');txt(i,'✓ تم التثبيت');}else{cls(i,'bad');txt(i,'تعذّر – جرّب يدوي');}
     }else any=true;}
   if(!any){clearInterval(timer);timer=null;}}
 function one(i){if(state[i]==1)return;run([i]);}
