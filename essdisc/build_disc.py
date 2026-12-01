@@ -38,7 +38,7 @@ body{{margin:0;background:#eef3fb;font-family:Cairo,Tahoma,Arial;direction:rtl;c
 .ft{{clear:both;text-align:center;padding:16px;color:#5a6b86;font-size:13px;border-top:1px solid #c9d3e0}}
 .ft a{{color:#1f5fa8;padding:0;margin:0}}</style>
 <script>try{{window.moveTo(0,0);window.resizeTo(screen.availWidth,screen.availHeight);}}catch(e){{}}var L={js};
-function base(){{return unescape(location.pathname).replace(/^\\//,'').replace(/\\/[^\\/]*$/,'').replace(/\\//g,'\\\\');}}
+function base(){{return unescape(location.pathname).replace(/\\\\/g,'/').replace(/^\\//,'').replace(/\\/[^\\/]*$/,'').replace(/\\//g,'\\\\');}}
 function inst(i){{var f=base()+'\\\\Programs\\\\'+L[i][0];var sh=new ActiveXObject('WScript.Shell');
  if(/\\.msi$/i.test(f))sh.Run('msiexec /i "'+f+'"');else sh.Run('"'+f+'"');}}
 function web(i){{new ActiveXObject('WScript.Shell').Run(L[i][1]);}}
