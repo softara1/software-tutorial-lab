@@ -1,0 +1,67 @@
+2026-12-01T14:53:13 == WizTree
+2026-12-01T14:53:22 choco   Deployed to 'C:\Program Files\WizTree\'
+2026-12-01T14:53:22 choco 
+2026-12-01T14:53:22 choco Chocolatey installed 1/1 packages. 
+2026-12-01T14:53:22 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:55:00 exe C:\Program Files\WizTree\WizTree64.exe
+2026-12-01T14:55:02 handle 196760 title [C:]  - WizTree
+2026-12-01T14:55:13 WizTree window 1044x788
+2026-12-01T14:55:13 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:55:13 win WizTree64 | [C:]  - WizTree
+2026-12-01T14:55:13 == HWiNFO
+2026-12-01T14:55:20 choco   default install location of installer.
+2026-12-01T14:55:20 choco 
+2026-12-01T14:55:20 choco Chocolatey installed 2/2 packages. 
+2026-12-01T14:55:20 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:55:23 exe C:\Program Files\HWiNFO64\HWiNFO64.EXE
+2026-12-01T14:55:25 handle 459304 title HWiNFO® 64
+2026-12-01T14:55:35 HWiNFO window 340x250
+2026-12-01T14:55:35 win HWiNFO64 | HWiNFO® 64
+2026-12-01T14:55:35 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:55:35 == GPU-Z
+2026-12-01T14:55:52 choco   default install location of installer.
+2026-12-01T14:55:52 choco 
+2026-12-01T14:55:52 choco Chocolatey installed 1/1 packages. 
+2026-12-01T14:55:52 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:57:15 exe C:\ProgramData\chocolatey\lib\gpu-z\tools\GPU-Z.2.72.0.exe
+2026-12-01T14:57:18 handle 197228 title TechPowerUp GPU-Z
+2026-12-01T14:57:28 GPU-Z window 428x346
+2026-12-01T14:57:28 win GPU-Z.2.72.0 | TechPowerUp GPU-Z
+2026-12-01T14:57:28 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:57:28 == CPU-Z
+2026-12-01T14:57:39 choco   Deployed to 'C:\ProgramData\chocolatey\lib\cpu-z'
+2026-12-01T14:57:39 choco 
+2026-12-01T14:57:39 choco Chocolatey installed 2/2 packages. 
+2026-12-01T14:57:39 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:57:40 exe C:\Program Files\CPUID\CPU-Z\cpuz.exe
+2026-12-01T14:57:42 handle 328298 title 
+2026-12-01T14:57:52 CPU-Z window 242x140
+2026-12-01T14:57:52 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:57:52 == Shotcut
+2026-12-01T14:58:19 choco   Deployed to 'C:\ProgramData\chocolatey\lib\Shotcut'
+2026-12-01T14:58:19 choco 
+2026-12-01T14:58:19 choco Chocolatey installed 2/2 packages. 
+2026-12-01T14:58:19 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:58:24 exe C:\Program Files\Shotcut\shotcut.exe
+2026-12-01T14:59:05 handle 0 title 
+2026-12-01T14:59:13 win shotcut | Untitled - Automatic - Shotcut
+2026-12-01T14:59:13 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:59:13 == PeaZip
+2026-12-01T14:59:20 choco   Deployed to 'C:\ProgramData\chocolatey\lib\peazip'
+2026-12-01T14:59:20 choco 
+2026-12-01T14:59:20 choco Chocolatey installed 2/2 packages. 
+2026-12-01T14:59:20 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T14:59:24 exe C:\Program Files\PeaZip\peazip.exe
+2026-12-01T14:59:26 handle 328530 title Computer's root
+2026-12-01T14:59:36 PeaZip window 1026x652
+2026-12-01T14:59:36 win peazip | Computer's root
+2026-12-01T14:59:36 win shotcut | Untitled - Automatic - Shotcut
+2026-12-01T14:59:36 win WindowsTerminal | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-01T14:59:36 == ImageGlass
+2026-12-01T15:01:49 choco  - dotnet-runtime v11.0.0
+2026-12-01T15:01:49 choco  - exiftool v13.59.0
+2026-12-01T15:01:49 choco  - imageglass v10.0.6.906
+2026-12-01T15:01:49 choco  - webview2-runtime v158.0.4370.45
+2026-12-01T15:02:26 exe C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps\ImageGlass.exe
+2026-12-01T15:02:29 handle  title 
+2026-12-01T15:02:37 ERR ImageGlass Cannot convert argument "h", with value: "", for "ShowWindow" to type "System.IntPtr": "Cannot convert null to type "System.IntPtr"."
