@@ -1,0 +1,272 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||251,720,400,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|206,720,45,48
+ControlType.Button|Search|253,728,220,32
+ControlType.Text|Search|290,734,42,19
+ControlType.Button|Task View|475,720,44,48
+ControlType.Button|File Explorer pinned|519,720,44,48
+ControlType.Button|Microsoft Edge pinned|563,720,44,48
+ControlType.Button|Terminal - 1 running window|607,720,44,48
+ControlType.Button|Change Computer Performance Settings - 1 running window|651,720,44,48
+ControlType.Button|SumatraPDF - 2 running windows|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 7:34 AM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Pane||191,42,642,642
+ControlType.Edit||200,47,624,19
+ControlType.Text|# File History|348,66,80,19
+ControlType.Text|> Commands|444,66,84,19
+ControlType.Text|@ Tabs|544,66,43,19
+ControlType.Text|: Everything|603,66,72,19
+ControlType.List|: Everything|200,89,624,567
+ControlType.ScrollBar|Vertical Scroll Bar|807,89,17,567
+ControlType.Button|Back by small amount|807,89,17,17
+ControlType.Thumb|Thumb|807,106,17,89
+ControlType.Button|Forward by large amount|807,195,17,444
+ControlType.Button|Forward by small amount|807,639,17,17
+ControlType.ListItem|???|200,89,607,23
+ControlType.ListItem|???|200,112,607,23
+ControlType.ListItem|???|200,135,607,23
+ControlType.ListItem|???|200,158,607,23
+ControlType.ListItem|???|200,181,607,23
+ControlType.ListItem|???|200,204,607,23
+ControlType.ListItem|???|200,227,607,23
+ControlType.ListItem|???|200,250,607,23
+ControlType.ListItem|???|200,273,607,23
+ControlType.ListItem|???|200,296,607,23
+ControlType.ListItem|???|200,319,607,23
+ControlType.ListItem|???|200,342,607,23
+ControlType.ListItem|???|200,365,607,23
+ControlType.ListItem|???|200,388,607,23
+ControlType.ListItem|???|200,411,607,23
+ControlType.ListItem|???|200,434,607,23
+ControlType.ListItem|???|200,457,607,23
+ControlType.ListItem|???|200,480,607,23
+ControlType.ListItem|???|200,503,607,23
+ControlType.ListItem|???|200,526,607,23
+ControlType.ListItem|???|200,549,607,23
+ControlType.ListItem|???|200,572,607,23
+ControlType.ListItem|???|200,595,607,23
+ControlType.ListItem|???|200,618,607,23
+ControlType.ListItem|???|200,641,607,23
+ControlType.ListItem|???|200,664,607,23
+ControlType.ListItem|???|200,687,607,23
+ControlType.ListItem|???|200,710,607,23
+ControlType.ListItem|???|200,733,607,23
+ControlType.ListItem|???|200,756,607,23
+ControlType.ListItem|???|200,779,607,23
+ControlType.ListItem|???|200,802,607,23
+ControlType.ListItem|???|200,825,607,23
+ControlType.ListItem|???|200,848,607,23
+ControlType.ListItem|???|200,871,607,23
+ControlType.ListItem|???|200,894,607,23
+ControlType.ListItem|???|200,917,607,23
+ControlType.ListItem|???|200,940,607,23
+ControlType.ListItem|???|200,963,607,23
+ControlType.ListItem|???|200,986,607,23
+ControlType.ListItem|???|200,1009,607,23
+ControlType.ListItem|???|200,1032,607,23
+ControlType.ListItem|???|200,1055,607,23
+ControlType.ListItem|???|200,1078,607,23
+ControlType.ListItem|???|200,1101,607,23
+ControlType.ListItem|???|200,1124,607,23
+ControlType.ListItem|???|200,1147,607,23
+ControlType.ListItem|???|200,1170,607,23
+ControlType.ListItem|???|200,1193,607,23
+ControlType.ListItem|???|200,1216,607,23
+ControlType.ListItem|???|200,1239,607,23
+ControlType.ListItem|???|200,1262,607,23
+ControlType.ListItem|???|200,1285,607,23
+ControlType.ListItem|???|200,1308,607,23
+ControlType.ListItem|???|200,1331,607,23
+ControlType.ListItem|???|200,1354,607,23
+ControlType.ListItem|???|200,1377,607,23
+ControlType.ListItem|???|200,1400,607,23
+ControlType.ListItem|???|200,1423,607,23
+ControlType.ListItem|???|200,1446,607,23
+ControlType.ListItem|???|200,1469,607,23
+ControlType.ListItem|???|200,1492,607,23
+ControlType.ListItem|???|200,1515,607,23
+ControlType.ListItem|???|200,1538,607,23
+ControlType.ListItem|???|200,1561,607,23
+ControlType.ListItem|???|200,1584,607,23
+ControlType.ListItem|???|200,1607,607,23
+ControlType.ListItem|???|200,1630,607,23
+ControlType.ListItem|???|200,1653,607,23
+ControlType.ListItem|???|200,1676,607,23
+ControlType.ListItem|???|200,1699,607,23
+ControlType.ListItem|???|200,1722,607,23
+ControlType.ListItem|???|200,1745,607,23
+ControlType.ListItem|???|200,1768,607,23
+ControlType.ListItem|???|200,1791,607,23
+ControlType.ListItem|???|200,1814,607,23
+ControlType.ListItem|???|200,1837,607,23
+ControlType.ListItem|???|200,1860,607,23
+ControlType.ListItem|???|200,1883,607,23
+ControlType.ListItem|???|200,1906,607,23
+ControlType.ListItem|???|200,1929,607,23
+ControlType.ListItem|???|200,1952,607,23
+ControlType.ListItem|???|200,1975,607,23
+ControlType.ListItem|???|200,1998,607,23
+ControlType.ListItem|???|200,2021,607,23
+ControlType.ListItem|???|200,2044,607,23
+ControlType.ListItem|???|200,2067,607,23
+ControlType.ListItem|???|200,2090,607,23
+ControlType.ListItem|???|200,2113,607,23
+ControlType.ListItem|???|200,2136,607,23
+ControlType.ListItem|???|200,2159,607,23
+ControlType.ListItem|???|200,2182,607,23
+ControlType.ListItem|???|200,2205,607,23
+ControlType.ListItem|???|200,2228,607,23
+ControlType.ListItem|???|200,2251,607,23
+ControlType.ListItem|???|200,2274,607,23
+ControlType.ListItem|???|200,2297,607,23
+ControlType.ListItem|???|200,2320,607,23
+ControlType.ListItem|???|200,2343,607,23
+ControlType.ListItem|???|200,2366,607,23
+ControlType.ListItem|???|200,2389,607,23
+ControlType.ListItem|???|200,2412,607,23
+ControlType.ListItem|???|200,2435,607,23
+ControlType.ListItem|???|200,2458,607,23
+ControlType.ListItem|???|200,2481,607,23
+ControlType.ListItem|???|200,2504,607,23
+ControlType.ListItem|???|200,2527,607,23
+ControlType.ListItem|???|200,2550,607,23
+ControlType.ListItem|???|200,2573,607,23
+ControlType.ListItem|???|200,2596,607,23
+ControlType.ListItem|???|200,2619,607,23
+ControlType.ListItem|???|200,2642,607,23
+ControlType.ListItem|???|200,2665,607,23
+ControlType.ListItem|???|200,2688,607,23
+ControlType.ListItem|???|200,2711,607,23
+ControlType.ListItem|???|200,2734,607,23
+ControlType.ListItem|???|200,2757,607,23
+ControlType.ListItem|???|200,2780,607,23
+ControlType.ListItem|???|200,2803,607,23
+ControlType.ListItem|???|200,2826,607,23
+ControlType.ListItem|???|200,2849,607,23
+ControlType.ListItem|???|200,2872,607,23
+ControlType.ListItem|???|200,2895,607,23
+ControlType.ListItem|???|200,2918,607,23
+ControlType.ListItem|???|200,2941,607,23
+ControlType.ListItem|???|200,2964,607,23
+ControlType.ListItem|???|200,2987,607,23
+ControlType.ListItem|???|200,3010,607,23
+ControlType.ListItem|???|200,3033,607,23
+ControlType.ListItem|???|200,3056,607,23
+ControlType.ListItem|???|200,3079,607,23
+ControlType.ListItem|???|200,3102,607,23
+ControlType.ListItem|???|200,3125,607,23
+ControlType.ListItem|???|200,3148,607,23
+ControlType.ListItem|???|200,3171,607,23
+ControlType.ListItem|???|200,3194,607,23
+ControlType.ListItem|???|200,3217,607,23
+ControlType.ListItem|???|200,3240,607,23
+ControlType.ListItem|???|200,3263,607,23
+ControlType.ListItem|???|200,3286,607,23
+ControlType.ListItem|???|200,3309,607,23
+ControlType.ListItem|???|200,3332,607,23
+ControlType.ListItem|???|200,3355,607,23
+ControlType.Text|? ? to navigate      Enter to select     Esc to close|200,660,624,19
+ControlType.Window|sample.pdf - SumatraPDF|234,0,556,720
+ControlType.Pane||242,68,540,644
+ControlType.ScrollBar|Vertical Scroll Bar|765,68,17,644
+ControlType.Button|Back by small amount|765,68,17,17
+ControlType.Thumb|Thumb|765,85,17,203
+ControlType.Button|Forward by large amount|765,288,17,407
+ControlType.Button|Forward by small amount|765,695,17,17
+ControlType.Pane||242,8,395,30
+ControlType.Tab||290,14,347,24
+ControlType.TabItem|Home|292,16,171,24
+ControlType.TabItem|sample.pdf|463,16,171,24
+ControlType.Button||266,14,24,24
+ControlType.Button||242,14,24,24
+ControlType.Pane||242,38,540,30
+ControlType.ToolBar||244,40,538,30
+ControlType.Text||345,42,36,22
+ControlType.Text|Page:|309,46,35,15
+ControlType.Text|/ 3|384,46,17,15
+ControlType.Edit|/ 3|347,46,32,15
+ControlType.Text| / 3|680,42,102,22
+ControlType.Edit||682,46,98,15
+ControlType.Text|Find:|648,46,32,15
+ControlType.Button|Open (Ctrl + O)|244,40,28,26
+ControlType.Button|Print (Ctrl + P)|272,40,28,26
+ControlType.Button|Previous Page (P)|406,40,28,26
+ControlType.Button|Next Page (N)|434,40,28,26
+ControlType.Button|Fit Width and Show Pages Continuously|470,40,28,26
+ControlType.Button|Fit a Single Page|498,40,28,26
+ControlType.Button|Rotate Left (Ctrl + Shift + Subtract)|526,40,28,26
+ControlType.Button|Rotate Right (Ctrl + Shift + +)|554,40,28,26
+ControlType.Button|Zoom Out (Ctrl + Subtract)|582,40,28,26
+ControlType.Button|Zoom In (Ctrl + +)|610,40,28,26
+ControlType.Button|Find Previous (Shift + F3)|784,40,28,26
+ControlType.Button|Find Next (F3)|812,40,28,26
+ControlType.Button|Toggle Match Case|840,40,28,26
+ControlType.TitleBar|sample.pdf - SumatraPDF|242,8,540,23
+ControlType.MenuBar|System Menu Bar|242,8,22,22
+ControlType.MenuItem|System|242,8,22,22
+ControlType.Button|Minimize|643,1,47,30
+ControlType.Button|Maximize|690,1,46,30
+ControlType.Button|Close|736,1,47,30
+ControlType.Window|Performance Options|52,52,433,526
+ControlType.Button|OK|234,540,75,23
+ControlType.Button|Cancel|315,540,75,23
+ControlType.Button|Apply|396,540,75,23
+ControlType.Tab||66,90,405,444
+ControlType.TabItem|Advanced|68,92,60,18
+ControlType.Group|Processor scheduling|82,127,373,120
+ControlType.Text|Choose how to allocate processor resources.|95,150,348,30
+ControlType.Text|Adjust for best performance of:|95,187,348,15
+ControlType.RadioButton|Programs|95,210,131,23
+ControlType.RadioButton|Background services|238,210,149,23
+ControlType.Group|Virtual memory|82,260,373,124
+ControlType.Text|A paging file is an area on the hard disk that Windows uses as if it were RAM.|95,283,348,30
+ControlType.Text|Total paging file size for all drives:|95,320,219,15
+ControlType.Text|1920 MB|327,320,88,15
+ControlType.Button|Change...|355,345,88,26
+ControlType.TitleBar|Performance Options|60,60,417,23
+ControlType.Button|Close|444,53,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
+ControlType.ListItem|SumatraPDF|0,593,78,70
