@@ -1,0 +1,35 @@
+2026-12-01T15:10:07 == WizTree
+2026-12-01T15:10:19 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:10:19 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:13:06 WizTree window 1000x700
+2026-12-01T15:13:06 title [C:]  - WizTree
+2026-12-01T15:13:06 == PeaZip
+2026-12-01T15:13:16 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:13:16 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:13:32 PeaZip window 986x693
+2026-12-01T15:13:32 title Computer's root
+2026-12-01T15:13:32 == Shotcut
+2026-12-01T15:14:10 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:14:10 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:14:33 Shotcut window 990x693
+2026-12-01T15:14:33 title Untitled - Automatic - Shotcut
+2026-12-01T15:14:33 == HWiNFO
+2026-12-01T15:15:11 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:15:11 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:15:20 start True
+2026-12-01T15:15:40 hw HWiNFO® 64 v8.30-5800
+2026-12-01T15:15:43 HWiNFO window 754x512
+2026-12-01T15:15:43 title HWiNFO® 64 v8.30-5800
+2026-12-01T15:15:43 == GPU-Z
+2026-12-01T15:15:48 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:15:48 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:18:12 no True
+2026-12-01T15:18:26 GPU-Z window 428x346
+2026-12-01T15:18:26 title TechPowerUp GPU-Z
+2026-12-01T15:18:26 == CPU-Z
+2026-12-01T15:18:41 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:18:41 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:19:16 title 
+2026-12-01T15:19:16 == ImageGlass
+2026-12-01T15:19:52 exe 
+2026-12-01T15:19:53 ERR This command cannot be run due to the error: The system cannot find the file specified.
