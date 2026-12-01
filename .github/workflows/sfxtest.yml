@@ -1,0 +1,46 @@
+name: sfx-variants
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Variants
+        shell: pwsh
+        working-directory: essdisc
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          New-Item -ItemType Directory pk -Force | Out-Null
+          (Get-Content hta_template.html -Raw -Encoding UTF8).Replace('__DATA__','[]') | Set-Content pk\Start.hta -Encoding UTF8
+          Copy-Item Cairo.ttf pk\
+          $z='C:\Program Files\7-Zip\7z.exe'
+          Push-Location pk; & $z a -t7z -m0=lzma -mx=1 ..\a.7z * | Out-Null; Pop-Location
+          $v=@{
+            A='RunProgram="mshta.exe Start.hta"'
+            B='RunProgram="Start.hta"'
+            C='ExecuteFile="%SystemRoot%\System32\mshta.exe"' + "`n" + 'ExecuteParameters="Start.hta"'
+            D='ExecuteFile="cmd.exe"' + "`n" + 'ExecuteParameters="/c start /wait mshta.exe Start.hta"'
+            E='RunProgram="cmd.exe /c mshta.exe Start.hta"'
+          }
+          foreach($k in $v.Keys){
+            $cfg=";!@Install@!UTF-8!`nTitle=`"t`"`n"+$v[$k]+"`n;!@InstallEnd@!`n"
+            [IO.File]::WriteAllText("$PWD\c.txt",$cfg,(New-Object Text.UTF8Encoding $false))
+            $o=[IO.File]::Create("$PWD\t$k.exe"); foreach($f in '7zSD.sfx','c.txt','a.7z'){ $b=[IO.File]::ReadAllBytes("$PWD\$f"); $o.Write($b,0,$b.Length) }; $o.Close()
+            Get-Process mshta -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Process "$PWD\t$k.exe"; Start-Sleep 12
+            $m=Get-Process mshta -ErrorAction SilentlyContinue | Select-Object -First 1
+            "$k mshta=$([bool]$m) title=$($m.MainWindowTitle)" | Tee-Object -Append res.txt
+            $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.X,$b.Y,0,0,$bmp.Size); $bmp.Save("v$k.png")
+            Get-Process mshta,t* -ErrorAction SilentlyContinue | Where-Object {$_.ProcessName -match 'mshta|^t[A-E]$'} | Stop-Process -Force
+            Start-Sleep 2
+            Get-Process -Name '7zSD*' -ErrorAction SilentlyContinue | Stop-Process -Force
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sfxv
+          path: |
+            essdisc/res.txt
+            essdisc/v*.png
