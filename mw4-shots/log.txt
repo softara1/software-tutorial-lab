@@ -1,0 +1,69 @@
+2026-12-01T15:43:37 == HWiNFO
+2026-12-01T15:43:50 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:43:50 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:45:45 summary 0
+2026-12-01T15:45:46 == GPU-Z
+2026-12-01T15:45:49 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:45:49 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:49:55 gpuz keys
+2026-12-01T15:50:11 GPU-Z window 388x539 pw=True
+2026-12-01T15:50:11 title TechPowerUp GPU-Z 2.72.0
+2026-12-01T15:50:11 gpuz title TechPowerUp GPU-Z 2.72.0
+2026-12-01T15:50:11 == CPU-Z
+2026-12-01T15:50:23 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:50:23 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:50:52 cpuz CPU-Z 
+2026-12-01T15:51:00 CPU-Z window 403x402 pw=True
+2026-12-01T15:51:00 title CPU-Z 
+2026-12-01T15:51:00 == ImageGlass
+2026-12-01T15:52:02 exe 
+2026-12-01T15:52:03 == SumatraPDF
+2026-12-01T15:52:07 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:52:07 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:52:11 exe C:\Program Files\SumatraPDF\SumatraPDF.exe
+2026-12-01T15:52:28 title 
+2026-12-01T15:52:28 == 7-Zip
+2026-12-01T15:52:30 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:52:30 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:52:30 exe C:\Program Files\7-Zip\7zFM.exe
+2026-12-01T15:52:47 7-Zip window 754x512 pw=True
+2026-12-01T15:52:47 title 7-Zip
+2026-12-01T15:52:47 == PuTTY
+2026-12-01T15:52:52 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:52:52 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:53:04 exe C:\ProgramData\chocolatey\lib\putty.portable\tools\PUTTY.EXE
+2026-12-01T15:53:21 PuTTY window 452x442 pw=True
+2026-12-01T15:53:21 title PuTTY Configuration
+2026-12-01T15:53:21 == FileZilla
+2026-12-01T15:53:27 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:53:27 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:53:29 exe C:\Program Files\FileZilla FTP Client\filezilla.exe
+2026-12-01T15:53:46 FileZilla window 1000x663 pw=True
+2026-12-01T15:53:46 title FileZilla
+2026-12-01T15:53:46 == KeePassXC
+2026-12-01T15:53:53 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:53:53 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:53:55 exe C:\Program Files\KeePassXC\KeePassXC.exe
+2026-12-01T15:54:15 KeePassXC window 802x632 pw=True
+2026-12-01T15:54:15 title KeePassXC
+2026-12-01T15:54:15 == BleachBit
+2026-12-01T15:54:23 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:54:23 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:54:33 exe C:\Program Files (x86)\BleachBit\bleachbit.exe
+2026-12-01T15:54:52 BleachBit window 852x699 pw=True
+2026-12-01T15:54:52 title BleachBit
+2026-12-01T15:54:52 == Blender
+2026-12-01T15:55:51 choco Chocolatey installed 2/2 packages. 
+2026-12-01T15:55:51 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:55:51 exe C:\Program Files\Blender Foundation\Blender 5.3\blender.exe
+2026-12-01T15:57:34 nowin
+2026-12-01T15:57:34 == ShareX
+2026-12-01T15:58:04 choco Chocolatey installed 3/3 packages. 
+2026-12-01T15:58:04 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:58:16 exe C:\Program Files\ShareX\ShareX.exe
+2026-12-01T15:58:32 ShareX window 702x713 pw=True
+2026-12-01T15:58:32 title Welcome to ShareX
+2026-12-01T15:58:32 == Bitwarden
+2026-12-01T15:59:08 choco Chocolatey installed 1/1 packages. 
+2026-12-01T15:59:08 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T15:59:36 exe 
