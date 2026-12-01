@@ -1,0 +1,13 @@
+2026-12-01T17:14:27 == WizTree
+2026-12-01T17:14:38 choco Chocolatey installed 1/1 packages. 
+2026-12-01T17:14:38 choco  See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+2026-12-01T17:17:00 exe C:\Program Files\WizTree\WizTree64.exe
+2026-12-01T17:17:15 h 262254
+2026-12-01T17:17:18 wz1-start window 1000x700 pw=True
+2026-12-01T17:17:19 scan True
+2026-12-01T17:17:24 wz2-scanning window 1000x700 pw=True
+2026-12-01T17:18:09 fv True
+2026-12-01T17:18:13 wz5-fileview window 1000x700 pw=True
+2026-12-01T17:18:13 opt False
+2026-12-01T17:18:16 wz6-options window 1000x700 pw=True
+2026-12-01T17:18:20 wz7-about window 1000x700 pw=True
