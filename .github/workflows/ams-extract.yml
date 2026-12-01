@@ -33,6 +33,7 @@ jobs:
             $exe=(Get-ChildItem $k -Filter *.exe -Recurse -Force | Sort-Object Length -Descending | Select-Object -First 1).FullName
             "== $k $exe"
             if(-not $exe){ 'NO EXE in '+$k; Get-ChildItem $k -Recurse -Force | Out-String; continue }
+            New-Item -ItemType Directory -Force C:\ams | Out-Null; Copy-Item $exe "C:\ams\$k.exe" -Force; $exe="C:\ams\$k.exe"
             $before=(Get-ChildItem $tmp -Force | % Name)
             $p=Start-Process $exe -PassThru
             Start-Sleep 40
@@ -42,7 +43,7 @@ jobs:
             New-Item -ItemType Directory -Force "out/$k" | Out-Null
             foreach($n in $new){ if($n.PSIsContainer -and $n.Name -like 'ir_ext*'){ Copy-Item $n.FullName "out/$k/$($n.Name)" -Recurse -Force } }
             Get-ChildItem "out/$k" -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum | Format-List | Out-String | Write-Output
-            Get-Process | ? { $_.Path -like "*\$k\*" -or $_.Id -eq $p.Id } | Stop-Process -Force -ErrorAction SilentlyContinue
+            Get-Process | ? { $_.Path -like "C:\ams\*" -or $_.Id -eq $p.Id } | Stop-Process -Force -ErrorAction SilentlyContinue
             Start-Sleep 3
           }
           Get-ChildItem out -Recurse -File | Select -First 400 FullName,Length | Out-String -Width 250 | Set-Content out/listing.txt
