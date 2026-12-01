@@ -1,0 +1,401 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane|PopupHost|0,720,1024,48
+ControlType.ToolTip|No new notifications (Do not disturb on)|784,676,240,32
+ControlType.Text|No new notifications (Do not disturb on)|794,683,220,16
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|7-Zip File Manager - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:15 AM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|C:\Users\runneradmin\Documents\Project.zip\|-8,-8,1040,736
+ControlType.Window|Options|8,8,500,579
+ControlType.Button|OK|181,554,75,23
+ControlType.Button|Cancel|262,554,75,23
+ControlType.Button|Apply|343,554,75,23
+ControlType.Button|Help|424,554,75,23
+ControlType.Tab||17,41,482,507
+ControlType.TabItem|System|19,43,46,18
+ControlType.Text|Associate 7-Zip with:|33,76,450,13
+ControlType.Button|+|159,96,60,26
+ControlType.Button|+|312,96,60,26
+ControlType.DataGrid|Associate 7-Zip with:|33,128,450,403
+ControlType.Header|Header|35,130,429,24
+ControlType.HeaderItem|Type|35,130,72,24
+ControlType.HeaderItem|runneradmin|123,130,136,24
+ControlType.HeaderItem|All users|275,130,136,24
+ControlType.ScrollBar|Vertical Scroll Bar|464,130,17,399
+ControlType.Button|Back by small amount|464,130,17,17
+ControlType.Thumb|Thumb|464,147,17,201
+ControlType.Button|Forward by large amount|464,348,17,164
+ControlType.Button|Forward by small amount|464,512,17,17
+ControlType.DataItem|7z|35,154,384,17
+ControlType.Text|7z|35,154,80,17
+ControlType.Text||115,154,152,17
+ControlType.Text|ArchiveFolder|267,154,152,17
+ControlType.DataItem|zip|35,171,384,17
+ControlType.Text|zip|35,171,80,17
+ControlType.Text||115,171,152,17
+ControlType.Text|CompressedFolder|267,171,152,17
+ControlType.DataItem|rar|35,188,384,17
+ControlType.Text|rar|35,188,80,17
+ControlType.Text||115,188,152,17
+ControlType.Text|ArchiveFolder|267,188,152,17
+ControlType.DataItem|001|35,205,384,17
+ControlType.Text|001|35,205,80,17
+ControlType.Text||115,205,152,17
+ControlType.Text||267,205,152,17
+ControlType.DataItem|cab|35,222,384,17
+ControlType.Text|cab|35,222,80,17
+ControlType.Text||115,222,152,17
+ControlType.Text|CABFolder|267,222,152,17
+ControlType.DataItem|iso|35,239,384,17
+ControlType.Text|iso|35,239,80,17
+ControlType.Text||115,239,152,17
+ControlType.Text|Windows.IsoFile|267,239,152,17
+ControlType.DataItem|xz|35,256,384,17
+ControlType.Text|xz|35,256,80,17
+ControlType.Text||115,256,152,17
+ControlType.Text|ArchiveFolder|267,256,152,17
+ControlType.DataItem|txz|35,273,384,17
+ControlType.Text|txz|35,273,80,17
+ControlType.Text||115,273,152,17
+ControlType.Text|ArchiveFolder|267,273,152,17
+ControlType.DataItem|lzma|35,290,384,17
+ControlType.Text|lzma|35,290,80,17
+ControlType.Text||115,290,152,17
+ControlType.Text||267,290,152,17
+ControlType.DataItem|tar|35,307,384,17
+ControlType.Text|tar|35,307,80,17
+ControlType.Text||115,307,152,17
+ControlType.Text|ArchiveFolder|267,307,152,17
+ControlType.DataItem|cpio|35,324,384,17
+ControlType.Text|cpio|35,324,80,17
+ControlType.Text||115,324,152,17
+ControlType.Text||267,324,152,17
+ControlType.DataItem|bz2|35,341,384,17
+ControlType.Text|bz2|35,341,80,17
+ControlType.Text||115,341,152,17
+ControlType.Text|ArchiveFolder|267,341,152,17
+ControlType.DataItem|bzip2|35,358,384,17
+ControlType.Text|bzip2|35,358,80,17
+ControlType.Text||115,358,152,17
+ControlType.Text||267,358,152,17
+ControlType.DataItem|tbz2|35,375,384,17
+ControlType.Text|tbz2|35,375,80,17
+ControlType.Text||115,375,152,17
+ControlType.Text|ArchiveFolder|267,375,152,17
+ControlType.DataItem|tbz|35,392,384,17
+ControlType.Text|tbz|35,392,80,17
+ControlType.Text||115,392,152,17
+ControlType.Text||267,392,152,17
+ControlType.DataItem|gz|35,409,384,17
+ControlType.Text|gz|35,409,80,17
+ControlType.Text||115,409,152,17
+ControlType.Text|ArchiveFolder|267,409,152,17
+ControlType.DataItem|gzip|35,426,384,17
+ControlType.Text|gzip|35,426,80,17
+ControlType.Text||115,426,152,17
+ControlType.Text||267,426,152,17
+ControlType.DataItem|tgz|35,443,384,17
+ControlType.Text|tgz|35,443,80,17
+ControlType.Text||115,443,152,17
+ControlType.Text|ArchiveFolder|267,443,152,17
+ControlType.DataItem|tpz|35,460,384,17
+ControlType.Text|tpz|35,460,80,17
+ControlType.Text||115,460,152,17
+ControlType.Text||267,460,152,17
+ControlType.DataItem|zst|35,477,384,17
+ControlType.Text|zst|35,477,80,17
+ControlType.Text||115,477,152,17
+ControlType.Text|ArchiveFolder|267,477,152,17
+ControlType.DataItem|tzst|35,494,384,17
+ControlType.Text|tzst|35,494,80,17
+ControlType.Text||115,494,152,17
+ControlType.Text|ArchiveFolder|267,494,152,17
+ControlType.DataItem|z|35,511,384,17
+ControlType.Text|z|35,511,80,17
+ControlType.Text||115,511,152,17
+ControlType.Text||267,511,152,17
+ControlType.DataItem|taz|35,528,384,17
+ControlType.Text|taz|35,528,80,17
+ControlType.Text||115,528,152,17
+ControlType.Text||267,528,152,17
+ControlType.DataItem|lzh|35,545,384,17
+ControlType.Text|lzh|35,545,80,17
+ControlType.Text||115,545,152,17
+ControlType.Text||267,545,152,17
+ControlType.DataItem|lha|35,562,384,17
+ControlType.Text|lha|35,562,80,17
+ControlType.Text||115,562,152,17
+ControlType.Text||267,562,152,17
+ControlType.DataItem|rpm|35,579,384,17
+ControlType.Text|rpm|35,579,80,17
+ControlType.Text||115,579,152,17
+ControlType.Text||267,579,152,17
+ControlType.DataItem|deb|35,596,384,17
+ControlType.Text|deb|35,596,80,17
+ControlType.Text||115,596,152,17
+ControlType.Text||267,596,152,17
+ControlType.DataItem|arj|35,613,384,17
+ControlType.Text|arj|35,613,80,17
+ControlType.Text||115,613,152,17
+ControlType.Text||267,613,152,17
+ControlType.DataItem|vhd|35,630,384,17
+ControlType.Text|vhd|35,630,80,17
+ControlType.Text||115,630,152,17
+ControlType.Text|Windows.VhdFile|267,630,152,17
+ControlType.DataItem|vhdx|35,647,384,17
+ControlType.Text|vhdx|35,647,80,17
+ControlType.Text||115,647,152,17
+ControlType.Text|Windows.VhdFile|267,647,152,17
+ControlType.DataItem|wim|35,664,384,17
+ControlType.Text|wim|35,664,80,17
+ControlType.Text||115,664,152,17
+ControlType.Text||267,664,152,17
+ControlType.DataItem|swm|35,681,384,17
+ControlType.Text|swm|35,681,80,17
+ControlType.Text||115,681,152,17
+ControlType.Text||267,681,152,17
+ControlType.DataItem|esd|35,698,384,17
+ControlType.Text|esd|35,698,80,17
+ControlType.Text||115,698,152,17
+ControlType.Text||267,698,152,17
+ControlType.DataItem|fat|35,715,384,17
+ControlType.Text|fat|35,715,80,17
+ControlType.Text||115,715,152,17
+ControlType.Text||267,715,152,17
+ControlType.DataItem|ntfs|35,732,384,17
+ControlType.Text|ntfs|35,732,80,17
+ControlType.Text||115,732,152,17
+ControlType.Text||267,732,152,17
+ControlType.DataItem|dmg|35,749,384,17
+ControlType.Text|dmg|35,749,80,17
+ControlType.Text||115,749,152,17
+ControlType.Text||267,749,152,17
+ControlType.DataItem|hfs|35,766,384,17
+ControlType.Text|hfs|35,766,80,17
+ControlType.Text||115,766,152,17
+ControlType.Text||267,766,152,17
+ControlType.DataItem|xar|35,783,384,17
+ControlType.Text|xar|35,783,80,17
+ControlType.Text||115,783,152,17
+ControlType.Text||267,783,152,17
+ControlType.DataItem|squashfs|35,800,384,17
+ControlType.Text|squashfs|35,800,80,17
+ControlType.Text||115,800,152,17
+ControlType.Text||267,800,152,17
+ControlType.DataItem|apfs|35,817,384,17
+ControlType.Text|apfs|35,817,80,17
+ControlType.Text||115,817,152,17
+ControlType.Text||267,817,152,17
+ControlType.TabItem|7-Zip|65,43,42,18
+ControlType.TabItem|Folders|107,43,46,18
+ControlType.TabItem|Editor|153,43,42,18
+ControlType.TabItem|Settings|195,43,50,18
+ControlType.TabItem|Language|245,43,60,18
+ControlType.TitleBar|Options|16,16,484,23
+ControlType.Button|Context help|412,9,47,25
+ControlType.Button|Close|459,9,47,25
+ControlType.ToolBar||0,43,1024,52
+ControlType.Button|Add|0,45,42,46
+ControlType.Button|Extract|42,45,42,46
+ControlType.Button|Test|84,45,42,46
+ControlType.Button|Copy|126,45,42,46
+ControlType.Button|Move|168,45,42,46
+ControlType.Button|Delete|210,45,42,46
+ControlType.Button|Info|252,45,42,46
+ControlType.Pane||0,95,1024,625
+ControlType.DataGrid||0,119,1024,578
+ControlType.Header|Header|2,121,1020,24
+ControlType.HeaderItem|Name|2,121,152,24
+ControlType.HeaderItem|Size|170,121,84,24
+ControlType.HeaderItem|Packed Size|270,121,84,24
+ControlType.HeaderItem|Modified|370,121,84,24
+ControlType.HeaderItem|Created|470,121,84,24
+ControlType.HeaderItem|Accessed|570,121,84,24
+ControlType.HeaderItem|Attributes|670,121,84,24
+ControlType.HeaderItem|Encrypted|770,121,84,24
+ControlType.HeaderItem|Comment|870,121,84,24
+ControlType.HeaderItem|CRC|970,121,84,24
+ControlType.HeaderItem|Method|1070,121,84,24
+ControlType.HeaderItem|Characteristics|1170,121,84,24
+ControlType.HeaderItem|Host OS|1270,121,84,24
+ControlType.HeaderItem|Version|1370,121,84,24
+ControlType.HeaderItem|Volume Index|1470,121,84,24
+ControlType.HeaderItem|Offset|1570,121,84,24
+ControlType.HeaderItem|Folders|1670,121,84,24
+ControlType.HeaderItem|Files|1770,121,84,24
+ControlType.ScrollBar|Horizontal Scroll Bar|2,678,1020,17
+ControlType.Button|Back by small amount|2,678,17,17
+ControlType.Thumb|Thumb|19,678,541,17
+ControlType.Button|Forward by large amount|560,678,445,17
+ControlType.Button|Forward by small amount|1005,678,17,17
+ControlType.DataItem|Notes-1.txt|2,145,1860,19
+ControlType.Edit|Notes-1.txt|6,145,82,19
+ControlType.Edit|4 002|162,145,100,19
+ControlType.Edit|55|262,145,100,19
+ControlType.Edit|2026-12-01 09:13|362,145,100,19
+ControlType.Edit||462,145,100,19
+ControlType.Edit||562,145,100,19
+ControlType.Edit|A|662,145,100,19
+ControlType.Edit|-|762,145,100,19
+ControlType.Edit||862,145,100,19
+ControlType.Edit|EDF9CCFC|962,145,100,19
+ControlType.Edit|Deflate|1062,145,100,19
+ControlType.Edit|NTFS|1162,145,100,19
+ControlType.Edit|FAT|1262,145,100,19
+ControlType.Edit|20|1362,145,100,19
+ControlType.Edit|0|1462,145,100,19
+ControlType.Edit|0|1562,145,100,19
+ControlType.Edit||1662,145,100,19
+ControlType.Edit||1762,145,100,19
+ControlType.DataItem|Notes-2.txt|2,164,1860,19
+ControlType.Edit|Notes-2.txt|6,164,82,19
+ControlType.Edit|4 002|162,164,100,19
+ControlType.Edit|55|262,164,100,19
+ControlType.Edit|2026-12-01 09:13|362,164,100,19
+ControlType.Edit||462,164,100,19
+ControlType.Edit||562,164,100,19
+ControlType.Edit|A|662,164,100,19
+ControlType.Edit|-|762,164,100,19
+ControlType.Edit||862,164,100,19
+ControlType.Edit|310E107A|962,164,100,19
+ControlType.Edit|Deflate|1062,164,100,19
+ControlType.Edit|NTFS|1162,164,100,19
+ControlType.Edit|FAT|1262,164,100,19
+ControlType.Edit|20|1362,164,100,19
+ControlType.Edit|0|1462,164,100,19
+ControlType.Edit|96|1562,164,100,19
+ControlType.Edit||1662,164,100,19
+ControlType.Edit||1762,164,100,19
+ControlType.DataItem|Notes-3.txt|2,183,1860,19
+ControlType.Edit|Notes-3.txt|6,183,82,19
+ControlType.Edit|4 002|162,183,100,19
+ControlType.Edit|55|262,183,100,19
+ControlType.Edit|2026-12-01 09:13|362,183,100,19
+ControlType.Edit||462,183,100,19
+ControlType.Edit||562,183,100,19
+ControlType.Edit|A|662,183,100,19
+ControlType.Edit|-|762,183,100,19
+ControlType.Edit||862,183,100,19
+ControlType.Edit|7AA35BF8|962,183,100,19
+ControlType.Edit|Deflate|1062,183,100,19
+ControlType.Edit|NTFS|1162,183,100,19
+ControlType.Edit|FAT|1262,183,100,19
+ControlType.Edit|20|1362,183,100,19
+ControlType.Edit|0|1462,183,100,19
+ControlType.Edit|192|1562,183,100,19
+ControlType.Edit||1662,183,100,19
+ControlType.Edit||1762,183,100,19
+ControlType.DataItem|Notes-4.txt|2,202,1860,19
+ControlType.Edit|Notes-4.txt|6,202,82,19
+ControlType.Edit|4 002|162,202,100,19
+ControlType.Edit|55|262,202,100,19
+ControlType.Edit|2026-12-01 09:13|362,202,100,19
+ControlType.Edit||462,202,100,19
+ControlType.Edit||562,202,100,19
+ControlType.Edit|A|662,202,100,19
+ControlType.Edit|-|762,202,100,19
+ControlType.Edit||862,202,100,19
+ControlType.Edit|5390AF37|962,202,100,19
+ControlType.Edit|Deflate|1062,202,100,19
+ControlType.Edit|NTFS|1162,202,100,19
+ControlType.Edit|FAT|1262,202,100,19
+ControlType.Edit|20|1362,202,100,19
+ControlType.Edit|0|1462,202,100,19
+ControlType.Edit|288|1562,202,100,19
+ControlType.Edit||1662,202,100,19
+ControlType.Edit||1762,202,100,19
+ControlType.DataItem|Project.7z|2,221,1860,19
+ControlType.Edit|Project.7z|6,221,75,19
+ControlType.Edit|294|162,221,100,19
+ControlType.Edit|294|262,221,100,19
+ControlType.Edit|2026-12-01 09:14|362,221,100,19
+ControlType.Edit||462,221,100,19
+ControlType.Edit||562,221,100,19
+ControlType.Edit|A|662,221,100,19
+ControlType.Edit|-|762,221,100,19
+ControlType.Edit||862,221,100,19
+ControlType.Edit|22932BBD|962,221,100,19
+ControlType.Edit|Store|1062,221,100,19
+ControlType.Edit|NTFS|1162,221,100,19
+ControlType.Edit|FAT|1262,221,100,19
+ControlType.Edit|10|1362,221,100,19
+ControlType.Edit|0|1462,221,100,19
+ControlType.Edit|384|1562,221,100,19
+ControlType.Edit||1662,221,100,19
+ControlType.Edit||1762,221,100,19
+ControlType.Pane||0,95,1024,24
+ControlType.ToolBar||2,96,23,22
+ControlType.Button||2,96,23,22
+ControlType.ComboBox||33,95,991,24
+ControlType.Edit|C:\Users\runneradmin\Documents\Project.zip\|57,100,947,15
+ControlType.List||0,24,991,598
+ControlType.Button|Drop Down Button|1008,96,15,22
+ControlType.StatusBar|5 / 5 object(s) selected|0,697,1024,23
+ControlType.Edit|5 / 5 object(s) selected|0,699,220,21
+ControlType.Edit|16 302|222,699,98,21
+ControlType.Edit|4 002|322,699,98,21
+ControlType.Edit|2026-12-01 09:13:52|422,699,602,21
+ControlType.TitleBar|C:\Users\runneradmin\Documents\Project.zip\|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.MenuBar|Application|0,23,1024,19
+ControlType.MenuItem|File|0,23,32,19
+ControlType.MenuItem|Edit|32,23,34,19
+ControlType.MenuItem|View|66,23,39,19
+ControlType.MenuItem|Favorites|105,23,61,19
+ControlType.MenuItem|Tools|166,23,42,19
+ControlType.MenuItem|Help|208,23,39,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70

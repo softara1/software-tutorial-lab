@@ -1,0 +1,360 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane|PopupHost|0,720,1024,48
+ControlType.ToolTip|No new notifications (Do not disturb on)|784,676,240,32
+ControlType.Text|No new notifications (Do not disturb on)|794,683,220,16
+ControlType.Pane||797,720,227,48
+ControlType.Pane||251,720,400,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|206,720,45,48
+ControlType.Button|Search|253,728,220,32
+ControlType.Text|Search|290,734,42,19
+ControlType.Button|Task View|475,720,44,48
+ControlType.Button|File Explorer pinned|519,720,44,48
+ControlType.Button|Microsoft Edge pinned|563,720,44,48
+ControlType.Button|Terminal - 1 running window|607,720,44,48
+ControlType.Button|7-Zip File Manager - 1 running window|651,720,44,48
+ControlType.Button|7-Zip GUI - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:14 AM
+?12/?1/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Add to Archive|197,72,630,575
+ControlType.Text|C:\Users\runneradmin\Documents\Project\|272,111,540,13
+ControlType.Text|Archive:|212,118,60,13
+ControlType.ComboBox|Archive:|272,127,492,21
+ControlType.Edit|Archive:|275,130,469,15
+ControlType.List|Archive:|0,21,492,171
+ControlType.Button|Drop Down Button|748,128,15,19
+ControlType.Button|...|782,124,30,26
+ControlType.Text|Archive format:|212,165,156,13
+ControlType.ComboBox|Archive format:|368,161,132,21
+ControlType.List|Archive format:|0,21,132,54
+ControlType.ListItem|7z|1,22,130,13
+ControlType.ListItem|tar|1,35,130,13
+ControlType.ListItem|wim|1,48,130,13
+ControlType.ListItem|zip|1,61,130,13
+ControlType.Button|Drop Down Button|484,162,15,19
+ControlType.Text|Compression level:|212,199,156,13
+ControlType.ComboBox|Compression level:|368,196,132,21
+ControlType.List|Compression level:|0,21,132,132
+ControlType.ListItem|0 - Store|1,22,130,13
+ControlType.ListItem|1 - Fastest|1,35,130,13
+ControlType.ListItem|2|1,48,130,13
+ControlType.ListItem|3 - Fast|1,61,130,13
+ControlType.ListItem|4|1,74,130,13
+ControlType.ListItem|5 - Normal|1,87,130,13
+ControlType.ListItem|6|1,100,130,13
+ControlType.ListItem|7 - Maximum|1,113,130,13
+ControlType.ListItem|8|1,126,130,13
+ControlType.ListItem|9 - Ultra|1,139,130,13
+ControlType.Button|Drop Down Button|484,197,15,19
+ControlType.Text|Compression method:|212,233,156,13
+ControlType.ComboBox|Compression method:|368,230,132,21
+ControlType.List|Compression method:|0,21,132,54
+ControlType.ListItem|*  LZMA2|1,22,130,13
+ControlType.ListItem|LZMA|1,35,130,13
+ControlType.ListItem|PPMd|1,48,130,13
+ControlType.ListItem|BZip2|1,61,130,13
+ControlType.Button|Drop Down Button|484,231,15,19
+ControlType.Text|Dictionary size:|212,267,156,13
+ControlType.ComboBox|Dictionary size:|368,264,132,21
+ControlType.List|Dictionary size:|0,21,132,353
+ControlType.ListItem|*  32 MB|1,22,130,13
+ControlType.ListItem|64 KB|1,35,130,13
+ControlType.ListItem|256 KB|1,48,130,13
+ControlType.ListItem|1 MB|1,61,130,13
+ControlType.ListItem|2 MB|1,74,130,13
+ControlType.ListItem|3 MB|1,87,130,13
+ControlType.ListItem|4 MB|1,100,130,13
+ControlType.ListItem|6 MB|1,113,130,13
+ControlType.ListItem|8 MB|1,126,130,13
+ControlType.ListItem|12 MB|1,139,130,13
+ControlType.ListItem|16 MB|1,152,130,13
+ControlType.ListItem|24 MB|1,165,130,13
+ControlType.ListItem|32 MB|1,178,130,13
+ControlType.ListItem|48 MB|1,191,130,13
+ControlType.ListItem|64 MB|1,204,130,13
+ControlType.ListItem|96 MB|1,217,130,13
+ControlType.ListItem|128 MB|1,230,130,13
+ControlType.ListItem|192 MB|1,243,130,13
+ControlType.ListItem|256 MB|1,256,130,13
+ControlType.ListItem|384 MB|1,269,130,13
+ControlType.ListItem|512 MB|1,282,130,13
+ControlType.ListItem|768 MB|1,295,130,13
+ControlType.ListItem|1024 MB|1,308,130,13
+ControlType.ListItem|1536 MB|1,321,130,13
+ControlType.ListItem|2048 MB|1,334,130,13
+ControlType.ListItem|3072 MB|1,347,130,13
+ControlType.ListItem|3840 MB|1,360,130,13
+ControlType.Button|Drop Down Button|484,265,15,19
+ControlType.Text|Word size:|212,301,156,13
+ControlType.ComboBox|Word size:|368,298,132,21
+ControlType.List|Word size:|0,21,132,171
+ControlType.ListItem|*  32|1,22,130,13
+ControlType.ListItem|8|1,35,130,13
+ControlType.ListItem|12|1,48,130,13
+ControlType.ListItem|16|1,61,130,13
+ControlType.ListItem|24|1,74,130,13
+ControlType.ListItem|32|1,87,130,13
+ControlType.ListItem|48|1,100,130,13
+ControlType.ListItem|64|1,113,130,13
+ControlType.ListItem|96|1,126,130,13
+ControlType.ListItem|128|1,139,130,13
+ControlType.ListItem|192|1,152,130,13
+ControlType.ListItem|256|1,165,130,13
+ControlType.ListItem|273|1,178,130,13
+ControlType.Button|Drop Down Button|484,299,15,19
+ControlType.Text|Solid Block size:|212,335,156,13
+ControlType.ComboBox|Solid Block size:|368,332,132,21
+ControlType.List|Solid Block size:|0,21,132,262
+ControlType.ListItem|*  8 GB|1,22,130,13
+ControlType.ListItem|Non-solid|1,35,130,13
+ControlType.ListItem|1 MB|1,48,130,13
+ControlType.ListItem|2 MB|1,61,130,13
+ControlType.ListItem|4 MB|1,74,130,13
+ControlType.ListItem|8 MB|1,87,130,13
+ControlType.ListItem|16 MB|1,100,130,13
+ControlType.ListItem|32 MB|1,113,130,13
+ControlType.ListItem|64 MB|1,126,130,13
+ControlType.ListItem|128 MB|1,139,130,13
+ControlType.ListItem|256 MB|1,152,130,13
+ControlType.ListItem|512 MB|1,165,130,13
+ControlType.ListItem|1 GB|1,178,130,13
+ControlType.ListItem|2 GB|1,191,130,13
+ControlType.ListItem|4 GB|1,204,130,13
+ControlType.ListItem|8 GB|1,217,130,13
+ControlType.ListItem|16 GB|1,230,130,13
+ControlType.ListItem|32 GB|1,243,130,13
+ControlType.ListItem|64 GB|1,256,130,13
+ControlType.ListItem|Solid|1,269,130,13
+ControlType.Button|Drop Down Button|484,333,15,19
+ControlType.Text|Number of CPU threads:|212,369,156,13
+ControlType.ComboBox|Number of CPU threads:|368,366,72,21
+ControlType.List|Number of CPU threads:|0,21,72,67
+ControlType.ListItem|*  2|1,22,70,13
+ControlType.ListItem|1|1,35,70,13
+ControlType.ListItem|2|1,48,70,13
+ControlType.ListItem|3|1,61,70,13
+ControlType.ListItem|4|1,74,70,13
+ControlType.Button|Drop Down Button|424,367,15,19
+ControlType.Text|/ 2|440,369,60,26
+ControlType.Text|Memory usage for Compressing:|212,397,210,13
+ControlType.ComboBox|Memory usage for Compressing:|422,404,78,21
+ControlType.List|Memory usage for Compressing:|0,21,78,392
+ControlType.ListItem|*  80%|1,22,59,13
+ControlType.ListItem|10%|1,35,59,13
+ControlType.ListItem|20%|1,48,59,13
+ControlType.ListItem|30%|1,61,59,13
+ControlType.ListItem|40%|1,74,59,13
+ControlType.ListItem|50%|1,87,59,13
+ControlType.ListItem|60%|1,100,59,13
+ControlType.ListItem|70%|1,113,59,13
+ControlType.ListItem|80%|1,126,59,13
+ControlType.ListItem|90%|1,139,59,13
+ControlType.ListItem|100%|1,152,59,13
+ControlType.ListItem|256 MB|1,165,59,13
+ControlType.ListItem|384 MB|1,178,59,13
+ControlType.ListItem|512 MB|1,191,59,13
+ControlType.ListItem|768 MB|1,204,59,13
+ControlType.ListItem|1024 MB|1,217,59,13
+ControlType.ListItem|1536 MB|1,230,59,13
+ControlType.ListItem|2 GB|1,243,59,13
+ControlType.ListItem|3 GB|1,256,59,13
+ControlType.ListItem|4 GB|1,269,59,13
+ControlType.ListItem|6 GB|1,282,59,13
+ControlType.ListItem|8 GB|1,295,59,13
+ControlType.ListItem|12 GB|1,308,59,13
+ControlType.ListItem|16 GB|1,321,59,13
+ControlType.ListItem|24 GB|1,334,59,13
+ControlType.ListItem|32 GB|1,347,59,13
+ControlType.ListItem|48 GB|1,360,59,13
+ControlType.ListItem|64 GB|1,373,59,13
+ControlType.ListItem|96 GB|1,386,59,13
+ControlType.ListItem|128 GB|1,399,59,13
+ControlType.ListItem|192 GB|1,412,59,13
+ControlType.ListItem|256 GB|1,425,59,13
+ControlType.ListItem|384 GB|1,438,59,13
+ControlType.ListItem|512 GB|1,451,59,13
+ControlType.ListItem|768 GB|1,464,59,13
+ControlType.ListItem|1024 GB|1,477,59,13
+ControlType.ListItem|1536 GB|1,490,59,13
+ControlType.ListItem|2048 GB|1,503,59,13
+ControlType.ListItem|3072 GB|1,516,59,13
+ControlType.ListItem|4096 GB|1,529,59,13
+ControlType.ListItem|6144 GB|1,542,59,13
+ControlType.ListItem|8192 GB|1,555,59,13
+ControlType.ListItem|12288 GB|1,568,59,13
+ControlType.ListItem|16384 GB|1,581,59,13
+ControlType.Button|Drop Down Button|484,405,15,19
+ControlType.Text|378 MB / 6550 MB / 8187 MB|212,413,210,13
+ControlType.Text|Memory usage for Decompressing:|212,436,210,13
+ControlType.Text|34 MB|422,436,78,13
+ControlType.Text|Split to volumes, bytes:|212,464,288,13
+ControlType.ComboBox|Split to volumes, bytes:|212,483,288,21
+ControlType.Edit|Split to volumes, bytes:|215,486,265,15
+ControlType.List|Split to volumes, bytes:|0,21,288,119
+ControlType.ListItem|10M|1,22,286,13
+ControlType.ListItem|100M|1,35,286,13
+ControlType.ListItem|1000M|1,48,286,13
+ControlType.ListItem|650M - CD|1,61,286,13
+ControlType.ListItem|700M - CD|1,74,286,13
+ControlType.ListItem|4092M - FAT|1,87,286,13
+ControlType.ListItem|4480M - DVD|1,100,286,13
+ControlType.ListItem|8128M - DVD DL|1,113,286,13
+ControlType.ListItem|23040M - BD|1,126,286,13
+ControlType.Button|Drop Down Button|484,484,15,19
+ControlType.Text|Parameters:|212,514,288,13
+ControlType.Edit|Parameters:|212,534,288,23
+ControlType.Button|Options|212,573,96,26
+ControlType.Text||320,576,180,26
+ControlType.Text|Update mode:|536,165,120,13
+ControlType.ComboBox|Update mode:|662,161,150,21
+ControlType.List|Update mode:|0,21,150,54
+ControlType.ListItem|Add and replace files|1,22,148,13
+ControlType.ListItem|Update and add files|1,35,148,13
+ControlType.ListItem|Freshen existing files|1,48,148,13
+ControlType.ListItem|Synchronize files|1,61,148,13
+ControlType.Button|Drop Down Button|796,162,15,19
+ControlType.Text|Path mode:|536,197,120,13
+ControlType.ComboBox|Path mode:|662,194,150,21
+ControlType.List|Path mode:|0,21,150,41
+ControlType.ListItem|Relative pathnames|1,22,148,13
+ControlType.ListItem|Full pathnames|1,35,148,13
+ControlType.ListItem|Absolute pathnames|1,48,148,13
+ControlType.Button|Drop Down Button|796,195,15,19
+ControlType.Group|Options|536,228,276,104
+ControlType.CheckBox|Create SFX archive|548,251,252,16
+ControlType.CheckBox|Compress shared files|548,277,252,16
+ControlType.CheckBox|Delete files after compression|548,303,252,16
+ControlType.Group|Encryption|536,345,276,208
+ControlType.Text|Enter password:|548,368,252,13
+ControlType.Edit|Enter password:|548,387,252,23
+ControlType.Text|Reenter password:|548,420,252,13
+ControlType.Edit|Reenter password:|548,439,252,23
+ControlType.CheckBox|Show Password|548,473,252,16
+ControlType.Text|Encryption method:|548,499,150,13
+ControlType.ComboBox|Encryption method:|698,496,102,21
+ControlType.List|Encryption method:|0,21,102,15
+ControlType.ListItem|AES-256|1,22,100,13
+ControlType.Button|Drop Down Button|784,497,15,19
+ControlType.CheckBox|Encrypt file names|548,525,252,16
+ControlType.Button|OK|500,605,96,26
+ControlType.Button|Cancel|608,605,96,26
+ControlType.Button|Help|716,605,96,26
+ControlType.TitleBar|Add to Archive|205,80,614,23
+ControlType.Button|Close|791,73,34,25
+ControlType.Window|C:\Users\runneradmin\Documents\Project\|-8,-8,1040,736
+ControlType.ToolBar||0,43,1024,52
+ControlType.Button|Add|0,45,42,46
+ControlType.Button|Extract|42,45,42,46
+ControlType.Button|Test|84,45,42,46
+ControlType.Button|Copy|126,45,42,46
+ControlType.Button|Move|168,45,42,46
+ControlType.Button|Delete|210,45,42,46
+ControlType.Button|Info|252,45,42,46
+ControlType.Pane||0,95,1024,625
+ControlType.DataGrid||0,119,1024,578
+ControlType.Header|Header|2,121,1020,24
+ControlType.HeaderItem|Name|2,121,152,24
+ControlType.HeaderItem|Size|170,121,84,24
+ControlType.HeaderItem|Modified|270,121,84,24
+ControlType.HeaderItem|Created|370,121,84,24
+ControlType.HeaderItem|Comment|470,121,84,24
+ControlType.HeaderItem|Folders|570,121,84,24
+ControlType.HeaderItem|Files|670,121,84,24
+ControlType.DataItem|Notes-1.txt|2,145,760,19
+ControlType.Edit|Notes-1.txt|6,145,82,19
+ControlType.Edit|4 002|162,145,100,19
+ControlType.Edit|2026-12-01 09:13|262,145,100,19
+ControlType.Edit|2026-12-01 09:13|362,145,100,19
+ControlType.Edit||462,145,100,19
+ControlType.Edit||562,145,100,19
+ControlType.Edit||662,145,100,19
+ControlType.DataItem|Notes-2.txt|2,164,760,19
+ControlType.Edit|Notes-2.txt|6,164,82,19
+ControlType.Edit|4 002|162,164,100,19
+ControlType.Edit|2026-12-01 09:13|262,164,100,19
+ControlType.Edit|2026-12-01 09:13|362,164,100,19
+ControlType.Edit||462,164,100,19
+ControlType.Edit||562,164,100,19
+ControlType.Edit||662,164,100,19
+ControlType.DataItem|Notes-3.txt|2,183,760,19
+ControlType.Edit|Notes-3.txt|6,183,82,19
+ControlType.Edit|4 002|162,183,100,19
+ControlType.Edit|2026-12-01 09:13|262,183,100,19
+ControlType.Edit|2026-12-01 09:13|362,183,100,19
+ControlType.Edit||462,183,100,19
+ControlType.Edit||562,183,100,19
+ControlType.Edit||662,183,100,19
+ControlType.DataItem|Notes-4.txt|2,202,760,19
+ControlType.Edit|Notes-4.txt|6,202,82,19
+ControlType.Edit|4 002|162,202,100,19
+ControlType.Edit|2026-12-01 09:13|262,202,100,19
+ControlType.Edit|2026-12-01 09:13|362,202,100,19
+ControlType.Edit||462,202,100,19
+ControlType.Edit||562,202,100,19
+ControlType.Edit||662,202,100,19
+ControlType.Pane||0,95,1024,24
+ControlType.ToolBar||2,96,23,22
+ControlType.Button||2,96,23,22
+ControlType.ComboBox||33,95,991,24
+ControlType.Edit|C:\Users\runneradmin\Documents\Project\|57,100,947,15
+ControlType.List||0,24,991,598
+ControlType.Button|Drop Down Button|1008,96,15,22
+ControlType.StatusBar|4 / 4 object(s) selected|0,697,1024,23
+ControlType.Edit|4 / 4 object(s) selected|0,699,220,21
+ControlType.Edit|16 008|222,699,98,21
+ControlType.Edit|4 002|322,699,98,21
+ControlType.Edit|2026-12-01 09:13:52|422,699,602,21
+ControlType.TitleBar|C:\Users\runneradmin\Documents\Project\|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.MenuBar|Application|0,23,1024,19
+ControlType.MenuItem|File|0,23,32,19
+ControlType.MenuItem|Edit|32,23,34,19
+ControlType.MenuItem|View|66,23,39,19
+ControlType.MenuItem|Favorites|105,23,61,19
+ControlType.MenuItem|Tools|166,23,42,19
+ControlType.MenuItem|Help|208,23,39,19
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
