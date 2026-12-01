@@ -15,11 +15,12 @@ data=json.dumps([{'n':p['name'],'d':p['desc'],'v':p['version'],'l':p['license'],
 html=open('hta_template.html',encoding='utf8').read().replace('__DATA__',data)
 open(D+'/Start.hta','w',encoding='utf8').write(html)
 open(D+'/README.txt','w',encoding='utf8').write("أسطوانة البرامج الأساسية - النسخة الأولى | فريق سوفتارا\nبرامج مجانية ومفتوحة الرخصة من مواقعها الرسمية. لا كراك ولا ملفات تفعيل.\nبصمات SHA-256 في Programs\\programs-info.json\n",)
+open(D+'/launch.bat','w',newline='').write('@echo off\r\nif exist "%windir%\\sysnative\\mshta.exe" ("%windir%\\sysnative\\mshta.exe" "%~dp0Start.hta") else (mshta.exe "%~dp0Start.hta")\r\n')
 # single exe: 7-Zip SFX + config + archive
 sz=r'C:\Program Files\7-Zip'
 if os.path.exists('arc.7z'): os.remove('arc.7z')
 subprocess.check_call([sz+r'\7z.exe','a','-t7z','-m0=lzma','-mx=3','-md=16m','-mmt=on','..\\arc.7z','*'],cwd=D)
-cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nRunProgram="mshta.exe Start.hta"\n;!@InstallEnd@!\n'
+cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nRunProgram="cmd.exe /c \\"%%T\\launch.bat\\""\n;!@InstallEnd@!\n'
 open('sfx.cfg','w',encoding='utf8',newline='').write(cfg)
 with open('Softara-Essentials.exe','wb') as o:
     for f in ('7zSD.sfx','sfx.cfg','arc.7z'): o.write(open(f,'rb').read())
