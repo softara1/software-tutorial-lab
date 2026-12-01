@@ -18,7 +18,7 @@ open(D+'/README.txt','w',encoding='utf8').write("أسطوانة البرامج �
 # single exe: 7-Zip SFX + config + archive
 sz=r'C:\Program Files\7-Zip'
 if os.path.exists('arc.7z'): os.remove('arc.7z')
-subprocess.check_call([sz+r'\7z.exe','a','-t7z','-m0=lzma','-mx=3','-md=16m','-mmt=on','arc.7z','.\\'+D+'\\*'])
+subprocess.check_call([sz+r'\7z.exe','a','-t7z','-m0=lzma','-mx=3','-md=16m','-mmt=on','..\\arc.7z','*'],cwd=D)
 cfg=';!@Install@!UTF-8!\nTitle="Softara Essentials"\nProgress="yes"\nRunProgram="mshta.exe Start.hta"\n;!@InstallEnd@!\n'
 open('sfx.cfg','w',encoding='utf8',newline='').write(cfg)
 with open('Softara-Essentials.exe','wb') as o:
