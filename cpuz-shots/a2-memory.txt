@@ -1,0 +1,109 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|CPU-Z - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:33 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|CPU-Z |309,158,407,404
+ControlType.Tab||315,187,395,345
+ControlType.Text|8 GBytes|370,244,101,16
+ControlType.Text|Size|325,245,33,15
+ControlType.Text|Size|508,340,86,16
+ControlType.Text||508,358,86,16
+ControlType.Text|CAS# Latency (CL)|332,341,164,15
+ControlType.Text|CAS# Latency (CL)|508,375,86,16
+ControlType.Text|RAS# to CAS# Delay (tRCD)|332,359,164,15
+ControlType.Text|RAS# Precharge (tRP)|332,377,164,15
+ControlType.Text|RAS# Precharge (tRP)|508,393,86,16
+ControlType.Text||508,411,86,16
+ControlType.Text|Bank Cycle Time (tRC)|332,413,164,15
+ControlType.Text|Cycle Time (tRAS)|332,395,164,15
+ControlType.Text|Cycle Time (tRAS)|508,447,86,16
+ControlType.Text|DRAM Idle Timer|332,449,164,15
+ControlType.Text|DRAM Idle Timer|586,244,101,16
+ControlType.Text|DC Mode|478,245,104,15
+ControlType.Group|Timings|320,289,296,221
+ControlType.Text|Timings|508,304,86,16
+ControlType.Text|DRAM Frequency|332,306,164,15
+ControlType.Text|DRAM Frequency|586,262,101,16
+ControlType.Text|Uncore Frequency|485,263,96,15
+ControlType.Text|Uncore Frequency|508,465,86,16
+ControlType.Text||508,483,86,16
+ControlType.Text|Total CAS# (tRDRAM)|332,466,164,15
+ControlType.Text|Row To Column (tRCD)|332,484,164,15
+ControlType.Group|General|320,210,374,78
+ControlType.Text|General|586,226,101,16
+ControlType.Text|Channel #|485,228,96,15
+ControlType.Text|Channel #|508,322,86,16
+ControlType.Text|FSB:DRAM|332,323,164,15
+ControlType.Text|FSB:DRAM|370,226,101,16
+ControlType.Text|Type|325,228,33,15
+ControlType.Text|Type|508,429,86,16
+ControlType.Text|Command Rate (CR)|332,431,164,15
+ControlType.TabItem|CPU|317,189,42,18
+ControlType.TabItem|Mainboard|359,189,62,18
+ControlType.TabItem|Memory|421,189,50,18
+ControlType.TabItem|SPD|471,189,42,18
+ControlType.TabItem|Graphics|513,189,53,18
+ControlType.TabItem|Bench|566,189,42,18
+ControlType.TabItem|About|608,189,42,18
+ControlType.Text|Ver. 3.02.0.x64|393,542,83,15
+ControlType.Button|Validate|558,535,75,21
+ControlType.Button|Close|635,535,75,21
+ControlType.Button|Tools|480,535,75,21
+ControlType.TitleBar|CPU-Z |317,166,391,23
+ControlType.MenuBar|System Menu Bar|317,166,22,22
+ControlType.MenuItem|System|317,166,22,22
+ControlType.Button|Minimize|574,159,47,25
+ControlType.Button|Maximize|621,159,46,25
+ControlType.Button|Close|667,159,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|CPUID CPU-Z|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70

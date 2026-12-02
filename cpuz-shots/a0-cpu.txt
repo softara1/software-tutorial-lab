@@ -1,0 +1,137 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|CPU-Z - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:33 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|CPU-Z |309,158,407,404
+ControlType.Tab||315,187,395,345
+ControlType.Text|Name|331,226,59,15
+ControlType.Text|Family|332,322,57,15
+ControlType.Text|Model|461,322,54,15
+ControlType.Text|Stepping|584,322,53,15
+ControlType.Text|Brand ID|506,244,47,15
+ControlType.Text|Intel Xeon Platinum 8573C|395,224,210,16
+ControlType.Text|Emerald Rapids|395,242,110,16
+ControlType.Text|6|395,320,53,16
+ControlType.Text|F|523,320,53,16
+ControlType.Text|2|647,320,53,16
+ControlType.Text|2|559,242,47,16
+ControlType.Text|10 nm|395,278,57,16
+ControlType.Text|2300.00 MHz|394,411,101,16
+ControlType.Text|Core Speed|323,413,65,15
+ControlType.Text|x23.0 (5.0 - 23.0)|394,429,101,16
+ControlType.Text|Multiplier|323,431,65,15
+ControlType.Text|100.00 MHz|394,447,101,16
+ControlType.Text|Bus Speed|323,449,65,15
+ControlType.Text|A1|647,338,53,16
+ControlType.Text|Technology|329,280,60,15
+ControlType.Text|48 KBytes|551,411,99,16
+ControlType.Text|12-way|652,411,48,16
+ControlType.Text|2 MBytes|551,447,99,16
+ControlType.Text|L1 Inst.|506,431,41,15
+ControlType.Text|L1 Data|506,413,41,15
+ControlType.Text|Level 2|506,449,41,15
+ControlType.Text|Socket 4677 LGA|395,260,210,16
+ControlType.Text|Package|328,262,62,15
+ControlType.Text|INTEL® XEON® PLATINUM 8573C|395,302,305,16
+ControlType.Text|Specification|325,304,65,15
+ControlType.Group|Processor|320,210,386,184
+ControlType.Text|Processor|533,278,72,16
+ControlType.Text||609,224,93,70
+ControlType.Text|Ext. Family|329,340,60,15
+ControlType.Text|Ext. Model|460,338,56,15
+ControlType.Text|Revision|587,340,50,15
+ControlType.Text|6|395,338,53,16
+ControlType.Text|CF|523,338,53,16
+ControlType.Text|MMX, SSE (1, 2, 3, 4.1, 4.2), SSSE3, EM64T, AES, AVX, AVX2, AVX512, FMA3, TSX, SHA|395,356,305,29
+ControlType.Text|Instructions|329,358,60,15
+ControlType.Text|Code Name|325,244,65,15
+ControlType.Group|Clocks (Core #0)|320,395,179,96
+ControlType.Text|Clocks (Core #0)|394,465,101,16
+ControlType.Text|Rated FSB|323,466,65,15
+ControlType.Group|Cache|502,395,204,96
+ControlType.ComboBox|Cache|394,501,95,21
+ControlType.List|Cache|0,21,95,106
+ControlType.ListItem|Socket #1|1,22,93,13
+ControlType.Button|Drop Down Button|470,503,17,17
+ControlType.Text|Selection|331,504,57,15
+ControlType.Text|260 MBytes|551,465,99,16
+ControlType.Text|Level 3|506,466,41,15
+ControlType.Text|Core Voltage|464,280,63,15
+ControlType.Group|Core Voltage|320,488,386,41
+ControlType.Text|2|656,502,44,16
+ControlType.Text|1|530,502,74,16
+ControlType.Text|Threads|605,504,45,15
+ControlType.Text|32 KBytes|551,429,99,16
+ControlType.Text|8-way|652,429,48,16
+ControlType.Text|16-way|652,447,48,16
+ControlType.Text|20-way|652,465,48,16
+ControlType.Text|Cores|493,504,32,15
+ControlType.TabItem|CPU|317,189,42,18
+ControlType.TabItem|Mainboard|359,189,62,18
+ControlType.TabItem|Memory|421,189,50,18
+ControlType.TabItem|SPD|471,189,42,18
+ControlType.TabItem|Graphics|513,189,53,18
+ControlType.TabItem|Bench|566,189,42,18
+ControlType.TabItem|About|608,189,42,18
+ControlType.Text|Ver. 3.02.0.x64|393,542,83,15
+ControlType.Button|Validate|558,535,75,21
+ControlType.Button|Close|635,535,75,21
+ControlType.Button|Tools|480,535,75,21
+ControlType.TitleBar|CPU-Z |317,166,391,23
+ControlType.MenuBar|System Menu Bar|317,166,22,22
+ControlType.MenuItem|System|317,166,22,22
+ControlType.Button|Minimize|574,159,47,25
+ControlType.Button|Maximize|621,159,46,25
+ControlType.Button|Close|667,159,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|CPUID CPU-Z|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70

@@ -1,0 +1,149 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|CPU-Z - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:34 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|CPU-Z |309,158,407,404
+ControlType.Tab||315,187,395,345
+ControlType.ProgressBar||415,232,278,16
+ControlType.ProgressBar||415,297,278,16
+ControlType.ComboBox|<Please Select>|404,475,288,21
+ControlType.List||0,21,288,67
+ControlType.ListItem|<Please Select>|1,22,269,13
+ControlType.ListItem|Intel(R) Core(TM) Ultra 7 270K Plus (24C/24T)|1,35,269,13
+ControlType.ListItem|Intel(R) Core(TM) Ultra 9 285K (24C/24T)|1,48,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-14900K (24C/32T)|1,61,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-13900K (24C/32T)|1,74,269,13
+ControlType.ListItem|AMD Ryzen 9 7950X 16-Core Processor (16C/32T)|1,87,269,13
+ControlType.ListItem|AMD Ryzen 9 5950X 16-Core Processor (16C/32T)|1,100,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-12900K @ 3.20GHz (16C/24T)|1,113,269,13
+ControlType.ListItem|AMD Ryzen 9 3950X 16-Core Processor (16C/32T)|1,126,269,13
+ControlType.ListItem|Intel(R) Core(TM) i5-14600K (14C/20T)|1,139,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-7980XE CPU @ 2.60GHz (18C/36T)|1,152,269,13
+ControlType.ListItem|AMD Ryzen Threadripper 1950X Processor(16C/32T)|1,165,269,13
+ControlType.ListItem|Intel(R) Core(TM) Ultra 7 155H (16C/22T)|1,178,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz (10C/20T)|1,191,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz (10C/20T)|1,204,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-11900K CPU @ 3.50GHz (8C/16T)|1,217,269,13
+ControlType.ListItem|AMD Ryzen 5 9600X 6-Core Processor (6C/12T)|1,230,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz (8C/16T)|1,243,269,13
+ControlType.ListItem|AMD Ryzen 7 3700X Eight-Core Processor (8C/16T)|1,256,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-7900X CPU @ 3.30GHz (10C/20T)|1,269,269,13
+ControlType.ListItem|Intel(R) Core(TM) i9-9900KF CPU @ 3.60GHz (8C/16T)|1,282,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-6950X CPU @ 3.00GHz (10C/20T)|1,295,269,13
+ControlType.ListItem|AMD Ryzen 7 2700X Eight-Core Processor (8C/16T)|1,308,269,13
+ControlType.ListItem|AMD Ryzen 7 1800X Eight-Core Processor (8C/16T)|1,321,269,13
+ControlType.ListItem|AMD Ryzen 7 1700X Eight-Core Processor (8C/16T)|1,334,269,13
+ControlType.ListItem|AMD Ryzen 7 1700 Eight-Core Processor (8C/16T)|1,347,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz (6C/12T)|1,360,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz (8C/16T)|1,373,269,13
+ControlType.ListItem|AMD Ryzen 5 1600 Six-Core Processor (6C/12T)|1,386,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz (4C/8T)|1,399,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz (4C/8T)|1,412,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz (4C/8T)|1,425,269,13
+ControlType.ListItem|AMD FX(tm)-9590 Eight-Core Processor (4M/8T)|1,438,269,13
+ControlType.ListItem|Intel(R) Core(TM) i7-2600K CPU @ 3.40GHz (4C/8T)|1,451,269,13
+ControlType.ListItem|AMD FX(tm)-8350 Processor @ 4.00 GHz (4M/8T)|1,464,269,13
+ControlType.ListItem|Intel(R) Core(TM) i5-7600K CPU @ 3.80GHz (4C/4T)|1,477,269,13
+ControlType.ListItem|AMD A10-7850K APU @ 3.70GHz (2M/4T)|1,490,269,13
+ControlType.ListItem|Intel(R) Core(TM)2 Duo CPU E8500 @ 3.16GHz (2C/2T)|1,503,269,13
+ControlType.Button|Drop Down Button|673,477,17,17
+ControlType.Group|CPU Single Thread|320,213,386,63
+ControlType.ProgressBar|CPU Single Thread|415,250,278,16
+ControlType.Text|This Processor|326,232,81,15
+ControlType.Group|CPU Multi Thread|320,278,386,63
+ControlType.Text|This Processor|326,297,81,15
+ControlType.ProgressBar|This Processor|415,315,278,16
+ControlType.Button|Bench CPU|329,413,102,21
+ControlType.Group||320,439,386,68
+ControlType.Text|Reference|337,476,60,15
+ControlType.Button|Stress CPU|434,413,102,21
+ControlType.CheckBox|Reference|337,250,69,16
+ControlType.CheckBox|Reference|337,315,69,16
+ControlType.ComboBox|Reference|404,380,113,21
+ControlType.List||0,21,113,67
+ControlType.ListItem|All Cores (2T)|1,22,111,13
+ControlType.Button|Drop Down Button|498,382,17,17
+ControlType.Button|Submit and Compare|539,413,161,21
+ControlType.Text|Reference|623,384,69,16
+ControlType.Text|Multi Thread Ratio|523,384,95,16
+ControlType.Text|INTEL® XEON® PLATINUM 8573C|404,453,288,16
+ControlType.Text|This Processor|322,455,75,16
+ControlType.Group|This Processor|319,341,386,99
+ControlType.ComboBox|Version 17.01.64|404,356,288,21
+ControlType.List||0,21,288,67
+ControlType.ListItem|Version 17.01.64|1,22,286,13
+ControlType.ListItem|Version 19.01.64 (beta)|1,35,286,13
+ControlType.ListItem|Version 19.01.64 AVX2 (beta)|1,48,286,13
+ControlType.ListItem|Version 19.01.64 AVX-512 (beta)|1,61,286,13
+ControlType.Button|Drop Down Button|673,358,17,17
+ControlType.Text|Benchmark|337,358,60,15
+ControlType.Text|Run on|328,382,69,15
+ControlType.TabItem|CPU|317,189,42,18
+ControlType.TabItem|Mainboard|359,189,62,18
+ControlType.TabItem|Memory|421,189,50,18
+ControlType.TabItem|SPD|471,189,42,18
+ControlType.TabItem|Graphics|513,189,53,18
+ControlType.TabItem|Bench|566,189,42,18
+ControlType.TabItem|About|608,189,42,18
+ControlType.Text|Ver. 3.02.0.x64|393,542,83,15
+ControlType.Button|Validate|558,535,75,21
+ControlType.Button|Close|635,535,75,21
+ControlType.Button|Tools|480,535,75,21
+ControlType.TitleBar|CPU-Z |317,166,391,23
+ControlType.MenuBar|System Menu Bar|317,166,22,22
+ControlType.MenuItem|System|317,166,22,22
+ControlType.Button|Minimize|574,159,47,25
+ControlType.Button|Maximize|621,159,46,25
+ControlType.Button|Close|667,159,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|CPUID CPU-Z|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70

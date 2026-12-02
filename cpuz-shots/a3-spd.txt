@@ -1,0 +1,149 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|CPU-Z - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:33 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|CPU-Z |309,158,407,404
+ControlType.Tab||315,187,395,345
+ControlType.Text||412,231,128,16
+ControlType.Group|Memory Slot Selection|320,210,386,135
+ControlType.ComboBox|Memory Slot Selection|323,228,86,21
+ControlType.List|Memory Slot Selection|0,21,86,106
+ControlType.ListItem|Slot #1|1,22,84,13
+ControlType.ListItem|Slot #2|1,35,84,13
+ControlType.Button|Drop Down Button|390,230,17,17
+ControlType.Text|Microsoft Corporation|412,268,128,16
+ControlType.Text|Module Manuf.|326,270,80,15
+ControlType.Text|Module Manuf.|415,371,71,16
+ControlType.Text|Frequency|337,372,72,15
+ControlType.Text|Frequency|415,388,71,16
+ControlType.Text||415,406,71,16
+ControlType.Text||415,424,71,16
+ControlType.Text||487,371,71,16
+ControlType.Text||487,388,71,16
+ControlType.Text||487,406,71,16
+ControlType.Text||487,424,71,16
+ControlType.Text||487,442,71,16
+ControlType.Text||559,371,71,16
+ControlType.Text||559,388,71,16
+ControlType.Text||559,406,71,16
+ControlType.Text||559,424,71,16
+ControlType.Text||559,442,71,16
+ControlType.Text|CAS# Latency|325,390,84,15
+ControlType.Text|RAS# to CAS#|325,408,84,15
+ControlType.Text|RAS# Precharge|325,426,84,15
+ControlType.Text|tRAS|341,444,68,15
+ControlType.Group|Timings Table|320,346,386,172
+ControlType.Text|Timings Table|412,250,128,16
+ControlType.Text|Max Bandwidth|322,252,84,15
+ControlType.Text|None|412,304,128,16
+ControlType.Text|Part Number|332,306,74,15
+ControlType.Text|None|412,322,128,16
+ControlType.Text|Serial Number|322,323,84,15
+ControlType.Text|1 GBytes|608,231,93,16
+ControlType.Text|Module Size|542,234,62,15
+ControlType.Text|Module Size|608,304,93,16
+ControlType.Text|Correction|542,306,62,15
+ControlType.Text|Buffered|542,288,62,15
+ControlType.Text|Buffered|608,286,93,16
+ControlType.Text||608,268,93,16
+ControlType.Text|Week/Year|542,270,62,15
+ControlType.Text|Week/Year|608,323,93,16
+ControlType.Text|Registered|542,323,62,15
+ControlType.Text|Registered|608,250,93,16
+ControlType.Text|SPD Ext.|542,252,62,15
+ControlType.Text|SPD Ext.|631,371,71,16
+ControlType.Text||631,388,71,16
+ControlType.Text||631,406,71,16
+ControlType.Text||631,424,71,16
+ControlType.Text||631,442,71,16
+ControlType.Text||415,442,71,16
+ControlType.Text||487,460,71,16
+ControlType.Text||559,460,71,16
+ControlType.Text|tRC|341,462,68,15
+ControlType.Text|tRC|631,460,71,16
+ControlType.Text||415,460,71,16
+ControlType.Text||487,478,71,16
+ControlType.Text||559,478,71,16
+ControlType.Text|Command Rate|326,479,83,15
+ControlType.Text|Command Rate|631,478,71,16
+ControlType.Text||415,478,71,16
+ControlType.Text||487,496,71,16
+ControlType.Text||559,496,71,16
+ControlType.Text|Voltage|352,497,57,15
+ControlType.Text|Voltage|631,496,71,16
+ControlType.Text||415,496,71,16
+ControlType.Text||415,354,71,15
+ControlType.Text||487,354,71,15
+ControlType.Text||559,354,71,15
+ControlType.Text||631,354,71,15
+ControlType.Text||412,286,128,16
+ControlType.Text|DRAM Manuf.|326,288,80,15
+ControlType.TabItem|CPU|317,189,42,18
+ControlType.TabItem|Mainboard|359,189,62,18
+ControlType.TabItem|Memory|421,189,50,18
+ControlType.TabItem|SPD|471,189,42,18
+ControlType.TabItem|Graphics|513,189,53,18
+ControlType.TabItem|Bench|566,189,42,18
+ControlType.TabItem|About|608,189,42,18
+ControlType.Text|Ver. 3.02.0.x64|393,542,83,15
+ControlType.Button|Validate|558,535,75,21
+ControlType.Button|Close|635,535,75,21
+ControlType.Button|Tools|480,535,75,21
+ControlType.TitleBar|CPU-Z |317,166,391,23
+ControlType.MenuBar|System Menu Bar|317,166,22,22
+ControlType.MenuItem|System|317,166,22,22
+ControlType.Button|Minimize|574,159,47,25
+ControlType.Button|Maximize|621,159,46,25
+ControlType.Button|Close|667,159,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|CPUID CPU-Z|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70

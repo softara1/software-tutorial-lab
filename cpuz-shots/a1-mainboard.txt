@@ -1,0 +1,116 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|CPU-Z - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 9:33 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|CPU-Z |309,158,407,404
+ControlType.Tab||315,187,395,345
+ControlType.Text||469,289,156,16
+ControlType.Text||658,289,36,16
+ControlType.Text||439,492,84,16
+ControlType.Text|Bus|374,458,56,15
+ControlType.Text|Transfer Rate|325,476,105,15
+ControlType.Text|Side Band Addressing|325,494,105,16
+ControlType.Text|Side Band Addressing|439,457,254,16
+ControlType.Group|Graphic Interface|320,440,386,78
+ControlType.Text|Graphic Interface|398,289,69,16
+ControlType.Text|Microsoft Corporation|398,229,296,16
+ControlType.Text|Manufacturer|326,231,65,15
+ControlType.Text|Virtual Machine|398,247,189,16
+ControlType.Text|Model|332,249,59,15
+ControlType.Text|Microsoft Corporation|398,372,296,16
+ControlType.Text|Brand|337,374,54,15
+ControlType.Text|Hyper-V UEFI Release v4.1|398,390,296,16
+ControlType.Text|Version|337,392,54,15
+ControlType.Group|Motherboard|320,210,386,141
+ControlType.Text|Virtual Machine|589,247,105,16
+ControlType.Text|Chipset|332,291,59,15
+ControlType.Text|Rev.|632,291,23,15
+ControlType.Text|Rev.|469,307,156,16
+ControlType.Text||398,307,69,16
+ControlType.Text|Southbridge|326,309,65,15
+ControlType.Text|04/22/2026|398,408,137,16
+ControlType.Text|Date|337,410,54,15
+ControlType.Group|BIOS|320,354,386,80
+ControlType.Text|BIOS|398,325,69,16
+ControlType.Text|LPCIO|335,327,56,15
+ControlType.Text|LPCIO|439,475,84,16
+ControlType.Text||613,475,80,16
+ControlType.Text|Max. Supported|524,476,83,15
+ControlType.Text|Max. Supported|469,325,156,16
+ControlType.Text||658,307,36,16
+ControlType.Text|Rev.|632,309,23,15
+ControlType.Text|Rev.|398,265,296,16
+ControlType.Text|Bus Specs.|326,267,65,15
+ControlType.Text|Bus Specs.|613,492,80,16
+ControlType.Text|Max. Supported|524,494,83,15
+ControlType.Text|Max. Supported|626,408,68,16
+ControlType.Text|CPU Microcode|542,410,75,15
+ControlType.TabItem|CPU|317,189,42,18
+ControlType.TabItem|Mainboard|359,189,62,18
+ControlType.TabItem|Memory|421,189,50,18
+ControlType.TabItem|SPD|471,189,42,18
+ControlType.TabItem|Graphics|513,189,53,18
+ControlType.TabItem|Bench|566,189,42,18
+ControlType.TabItem|About|608,189,42,18
+ControlType.Text|Ver. 3.02.0.x64|393,542,83,15
+ControlType.Button|Validate|558,535,75,21
+ControlType.Button|Close|635,535,75,21
+ControlType.Button|Tools|480,535,75,21
+ControlType.TitleBar|CPU-Z |317,166,391,23
+ControlType.MenuBar|System Menu Bar|317,166,22,22
+ControlType.MenuItem|System|317,166,22,22
+ControlType.Button|Minimize|574,159,47,25
+ControlType.Button|Maximize|621,159,46,25
+ControlType.Button|Close|667,159,47,25
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|CPUID CPU-Z|0,103,78,70
+ControlType.ListItem|Firefox|0,201,78,70
+ControlType.ListItem|Google Chrome|0,299,78,85
+ControlType.ListItem|Microsoft Edge|0,397,78,85
+ControlType.ListItem|R 4.6.2|0,495,78,70
+ControlType.ListItem|Unity Hub|0,593,78,70
