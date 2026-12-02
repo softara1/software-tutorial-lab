@@ -37,41 +37,36 @@ function SetValIn($winLike,$name,$val){foreach($w in (Wins $winLike)){$all=$w.Fi
 function WaitIn($winLike,$name,$sec){$t=0;while($t -lt $sec){foreach($w in (Wins $winLike)){$all=$w.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like $name){return $true}}catch{}}};Start-Sleep 3;$t+=3};return $false}
 function CountWins($like){return (Wins $like).Count}
 
-# --- run the NSIS wizard (per-user install; scoped to visible windows) ---
+# --- run the NSIS wizard: keyboard accelerators (NSIS buttons ignore scoped UIA), SelIn only for the radio ---
+function FocusWin($like){$ws=Wins $like; if($ws.Count -gt 0){try{$ws[0].SetFocus();return $true}catch{}};return $false}
 $W='*FileZilla Client*Setup*'
-if($ok){Start-Process $exe;Start-Sleep 18}
-Mouse;Shot 'p1-license';Log 'p1'
-$ok=PickIn $W 'I &Agree';Log "agree $ok";Start-Sleep 5;Mouse;Shot 'p2-options'
+if($ok){Start-Process $exe}
+$t=0;while($t -lt 60){if((CountWins $W) -ge 1){break};Start-Sleep 3;$t+=3}
+Start-Sleep 4;$null=FocusWin $W;Mouse;Shot 'p1-license';Log 'p1'
+Keys '%a';Log 'agree sent';Start-Sleep 5;$null=FocusWin $W;Mouse;Shot 'p2-options'
 $ok=SelIn $W 'O&nly for me*';if(!$ok){$ok=SelIn $W '*nly for me*'};Log "peruser $ok";Start-Sleep 2;Mouse;Shot 'p2b-peruser'
-$ok=PickIn $W '&Next >';Log "opt next $ok"
-Start-Sleep 15;Log "setupwins $(CountWins '*Setup*')";Mouse;Shot 'p3-components'
-$ok=PickIn $W '&Next >';Log "p4 next $ok";Start-Sleep 5;Mouse;Shot 'p4-location'
-$ok=PickIn $W '&Next >';Log "p5 next $ok";Start-Sleep 5;Mouse;Shot 'p5-startmenu'
-$ok=PickIn $W '&Install';if(!$ok){$ok=PickIn $W 'Install'};Log "install $ok"
-Start-Sleep 8;Mouse;Shot 'p6-installing'
-$w=WaitIn $W '&Finish' 150;if(!$w){$w=WaitIn $W 'Finish' 60};Log "finishbtn $w";Mouse;Shot 'p7-finish'
-$ok=PickIn $W '&Finish';if(!$ok){$ok=PickIn $W 'Finish'};Log "done $ok";Start-Sleep 10
+$null=FocusWin $W;Keys '%n';Log 'opt next sent';Start-Sleep 15;Log "setupwins $(CountWins $W)";$null=FocusWin $W;Mouse;Shot 'p3-components'
+Keys '%n';Log 'p4 sent';Start-Sleep 5;$null=FocusWin $W;Mouse;Shot 'p4-location'
+Keys '%n';Log 'p5 sent';Start-Sleep 5;$null=FocusWin $W;Mouse;Shot 'p5-startmenu'
+Keys '%i';Log 'install sent';Start-Sleep 8;Mouse;Shot 'p6-installing'
+$w=WaitIn $W '&Finish' 150;if(!$w){$w=WaitIn $W 'Finish' 60};Log "finishbtn $w";$null=FocusWin $W;Mouse;Shot 'p7-finish'
+Keys '%f';Log 'finish sent';Start-Sleep 12
 Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force;Log 'notepad killed'
 
 # --- launch FileZilla (finish-page Run checkbox; fallback to installed exe) ---
 $A='FileZilla'
-$fzw=WaitIn $A '*' 5
-$fzwin=(CountWins 'FileZilla') -gt 0;Log "fzwin $fzwin"
+$fzwin=$false;$t=0;while($t -lt 60){if((CountWins $A) -ge 1){$fzwin=$true;break};Start-Sleep 3;$t+=3};Log "fzwin $fzwin"
 if(!$fzwin){
   $fzexe=Get-ChildItem "$env:LOCALAPPDATA\Programs\FileZilla FTP Client","$env:ProgramFiles\FileZilla FTP Client","${env:ProgramFiles(x86)}\FileZilla FTP Client" -Filter filezilla.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-  if($fzexe){Log "launch $($fzexe.FullName)";Start-Process $fzexe.FullName;Start-Sleep 15;$fzwin=(CountWins 'FileZilla') -gt 0;Log "fzwin2 $fzwin"}
+  if($fzexe){Log "launch $($fzexe.FullName)";Start-Process $fzexe.FullName;$t=0;while($t -lt 60){if((CountWins $A) -ge 1){$fzwin=$true;break};Start-Sleep 3;$t+=3};Log "fzwin2 $fzwin"}
 }
-Start-Sleep 6
-$null=PickIn $A '&OK';Start-Sleep 2
-$null=PickIn $A '&No';Start-Sleep 2
+Start-Sleep 5;$null=FocusWin $A
+Keys '{ENTER}';Start-Sleep 2
 Mouse;Shot 'a0-main';Log 'a0'
-$r=SetValIn $A 'Host*' 'ftp.example.com';Log "host $r"
-$r2=SetValIn $A 'Username*' 'demo';Log "user $r2"
-Start-Sleep 2;Mouse;Shot 'a1-quickconnect';Log 'a1'
-Keys '^s';Start-Sleep 5;Mouse;Shot 'a2-sitemanager';Log 'a2'
-$null=PickIn '*Site Manager*' '&Close';if(!$null){$null=PickIn '*Site Manager*' 'Close'};Start-Sleep 2;Log 'sm closed'
-$null=PickIn $A 'Edit';Start-Sleep 2
-$null=PickIn $A 'Settings*';Start-Sleep 4;Log 'settings open'
-Mouse;Shot 'a3-settings';Log 'a3'
+Keys '^s';Start-Sleep 5;Mouse;Shot 'a1-sitemanager';Log 'a1'
+Keys '{ESCAPE}';Start-Sleep 2
+$null=FocusWin $A;Keys '%e';Start-Sleep 2;Mouse;Shot 'a2-editmenu';Log 'a2'
+$ok=$false;$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like 'Settings*'){$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke();$ok=$true;break}}catch{}};Log "settings menu $ok"
+Start-Sleep 5;Mouse;Shot 'a3-settings';Log 'a3'
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
