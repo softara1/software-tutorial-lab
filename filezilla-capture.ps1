@@ -33,35 +33,43 @@ if(!$ok){
 if(!$ok){Log 'FATAL no installer';exit 1}
 $sh.MinimizeAll();Start-Sleep 2
 
-# --- run the NSIS wizard ---
+# --- run the NSIS wizard (per-user install: avoids the UAC secure desktop) ---
+function Sel($name){$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like $name){$e.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select();return $true}}catch{}};return $false}
+function WaitApp($sec){$t=0;while($t -lt $sec){$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition);foreach($e in $kids){try{$n=$e.Current.Name;if($n -like '*FileZilla*' -and $n -notlike '*Setup*'){return $true}}catch{}};Start-Sleep 3;$t+=3};return $false}
 if($ok){Start-Process $exe;Start-Sleep 18}
-Mouse;Shot 'p1-welcome';Log 'p1'
-$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p2 next $ok";Start-Sleep 4;Mouse;Shot 'p2-license'
-$ok=(Pick 'I &Agree') -or (Pick 'I Agree');Log "p3 agree $ok";Start-Sleep 4;Mouse;Shot 'p3-components'
-$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p4 next $ok";Start-Sleep 4;Mouse;Shot 'p4-location'
-$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p5 next $ok";Start-Sleep 4;Mouse;Shot 'p5-startmenu'
+Mouse;Shot 'p1-license';Log 'p1'
+$ok=(Pick 'I &Agree') -or (Pick 'I Agree');Log "agree $ok";Start-Sleep 5;Mouse;Shot 'p2-options'
+$ok=Sel 'O&nly for me*';if(!$ok){$ok=Sel '*nly for me*'};Log "peruser $ok";Start-Sleep 2;Mouse;Shot 'p2b-peruser'
+$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next');Log "p3 next $ok";Start-Sleep 5;Mouse;Shot 'p3-components'
+$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next');Log "p4 next $ok";Start-Sleep 5;Mouse;Shot 'p4-location'
+$ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next');Log "p5 next $ok";Start-Sleep 5;Mouse;Shot 'p5-startmenu'
 $ok=(Pick '&Install') -or (Pick 'Install');Log "install $ok"
-Start-Sleep 10;Mouse;Shot 'p6-installing'
-$w=WaitFor '&Finish' 120;if(!$w){$w=WaitFor 'Finish' 60};Log "finishbtn $w";Mouse;Shot 'p7-finish'
-$ok=(Pick '&Finish') -or (Pick 'Finish');Log "done $ok";Start-Sleep 5
+Start-Sleep 8;Mouse;Shot 'p6-installing'
+$w=WaitFor '&Finish' 150;if(!$w){$w=WaitFor 'Finish' 60};Log "finishbtn $w";Mouse;Shot 'p7-finish'
+$ok=(Pick '&Finish') -or (Pick 'Finish');Log "done $ok";Start-Sleep 8
 Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force;Log 'notepad killed'
 
-# --- launch FileZilla ---
-$fzw=WaitFor '*FileZilla*' 40;Log "fzwin $fzw";Start-Sleep 4
-# dismiss possible welcome/update dialogs
+# --- launch FileZilla (finish page Run checkbox default; fallback to installed exe) ---
+$fzw=WaitApp 30;Log "fzwin $fzw"
+if(!$fzw){
+  $fzexe=Get-ChildItem "$env:LOCALAPPDATA\Programs","$env:ProgramFiles","${env:ProgramFiles(x86)}" -Recurse -Filter filezilla.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+  if($fzexe){Log "launch $($fzexe.FullName)";Start-Process $fzexe.FullName;$fzw=WaitApp 40;Log "fzwin2 $fzw"}
+}
+Start-Sleep 6
+# dismiss first-run dialogs
+$null=(Pick '&OK') -or (Pick 'OK');Start-Sleep 2
 $null=(Pick '&No') -or (Pick 'No');Start-Sleep 2
-$null=(Pick '&Close') -or (Pick 'Close');Start-Sleep 2
-$sh.MinimizeAll()
-Start-Process 'C:\Program Files\FileZilla FTP Client\filezilla.exe' -ErrorAction SilentlyContinue
-Start-Sleep 12;Mouse;Shot 'a0-main';Log 'a0'
-# quickconnect host
+Mouse;Shot 'a0-main';Log 'a0'
+# quickconnect fields (wxWidgets UIA is spotty; try, shot either way)
 $r=SetVal 'Host*' 'ftp.example.com';if(!$r){$r=SetVal '*Host*' 'ftp.example.com'};Log "host $r"
 $r2=SetVal 'Username*' 'demo';if(!$r2){$r2=SetVal '*Username*' 'demo'};Log "user $r2"
 Start-Sleep 2;Mouse;Shot 'a1-quickconnect';Log 'a1'
 # site manager via Ctrl+S
 Keys '^s';Start-Sleep 5;Mouse;Shot 'a2-sitemanager';Log 'a2'
 $null=(Pick '&Close') -or (Pick 'Close') -or (Pick 'Cancel');Start-Sleep 2;Log 'sm closed'
-# settings dialog via Ctrl+P? use Edit > Settings = Ctrl+P in FileZilla is 'Settings'? (actually Edit->Settings). try UIA menu
-Keys '^p';Start-Sleep 5;Mouse;Shot 'a3-settings';Log 'a3'
+# settings via Edit menu
+$null=(Pick 'Edit');Start-Sleep 2
+$null=(Pick 'Settings...') -or (Pick 'Settings');Start-Sleep 4;Log 'settings open'
+Mouse;Shot 'a3-settings';Log 'a3'
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
