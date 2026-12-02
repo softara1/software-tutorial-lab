@@ -10,32 +10,20 @@ function SetVal($name,$val){$all=[Windows.Automation.AutomationElement]::RootEle
 function WaitFor($name,$sec){$t=0;while($t -lt $sec){$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like $name){return $true}}catch{}};Start-Sleep 3;$t+=3};return $false}
 function Keys($s){[System.Windows.Forms.SendKeys]::SendWait($s);Start-Sleep 2}
 
-# --- get the plain official installer (no sponsored variant) ---
+# --- use the plain official installer committed in this repo (SHA-512 verified) ---
 $exe="$PWD\FileZilla_3.72.1_win64-setup.exe"
 $ok=$false
-foreach($ua in @('Mozilla/5.0 (Windows NT 10.0; Win64; x64)','Wget/1.21','Salt/3006')){
-  try{Invoke-WebRequest 'https://download.filezilla-project.org/client/FileZilla_3.72.1_win64-setup.exe' -OutFile $exe -UseBasicParsing -UserAgent $ua -MaximumRedirection 5 -TimeoutSec 120}catch{Log "iwr fail $ua $($_.Exception.Message)"}
-  if((Test-Path $exe) -and (Get-Item $exe).Length -gt 1000000){$ok=$true;Log "iwr ok ua=$ua size=$((Get-Item $exe).Length)";break}
-}
-if(!$ok){
-  Log 'winget show:'
-  winget show --id TimKosse.FileZilla.Client -e --version 3.72.1 --source winget --accept-source-agreements 2>&1 | Tee-Object "$out\winget-show.txt" | Out-Null
-  Log 'trying winget download'
-  New-Item -ItemType Directory -Force "$PWD\wzdl"|Out-Null
-  winget download --id TimKosse.FileZilla.Client -e --version 3.72.1 --source winget --accept-package-agreements --accept-source-agreements -d "$PWD\wzdl" 2>&1 | Tee-Object "$out\winget-dl.txt" | Out-Null
-  $f=Get-ChildItem "$PWD\wzdl" -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-  if($f){Copy-Item $f.FullName $exe;$ok=$true;Log "winget size=$((Get-Item $exe).Length)"}
-}
-Log ('final size '+((Get-Item $exe -ErrorAction SilentlyContinue).Length))
+$expect='9af587dff5e09b80f10495b0c68b7a8bc8fb9748f1c9bd4b657e90622ec7fc49baa9590034ff290a0f027721553f8db7e0e16953adaf066f8966d1aeb0b59ccb'
+if(Test-Path $exe){
+  $h=(Get-FileHash $exe -Algorithm SHA512).Hash.ToLower()
+  Log "repo exe size=$((Get-Item $exe).Length) sha512=$h"
+  if($h -eq $expect){$ok=$true;Log 'sha512 OK'}else{Log 'sha512 MISMATCH'}
+}else{Log 'repo exe MISSING'}
+if(!$ok){Log 'FATAL no installer';exit 1}
 $sh.MinimizeAll();Start-Sleep 2
 
 # --- run the NSIS wizard ---
 if($ok){Start-Process $exe;Start-Sleep 18}
-else{
-  Log 'winget install interactive'
-  Start-Process 'winget' -ArgumentList 'install','--id','TimKosse.FileZilla.Client','-e','--version','3.72.1','--interactive','--source','winget','--accept-package-agreements','--accept-source-agreements'
-  $wz=WaitFor '*Setup*' 240;Log "wizardwait $wz"
-}
 Mouse;Shot 'p1-welcome';Log 'p1'
 $ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p2 next $ok";Start-Sleep 4;Mouse;Shot 'p2-license'
 $ok=(Pick 'I &Agree') -or (Pick 'I Agree');Log "p3 agree $ok";Start-Sleep 4;Mouse;Shot 'p3-components'
