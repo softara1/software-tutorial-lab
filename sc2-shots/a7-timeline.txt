@@ -1,0 +1,377 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|Shotcut - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 6:42 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Untitled - Automatic - Shotcut|0,23,1024,697
+ControlType.TitleBar|Untitled - Automatic - Shotcut|0,0,1024,23
+ControlType.MenuBar|System Menu Bar|0,0,22,22
+ControlType.MenuItem|System|0,0,22,22
+ControlType.Button|Minimize|883,0,47,22
+ControlType.Button|Restore|930,0,46,22
+ControlType.Button|Close|976,0,48,22
+ControlType.Pane|Properties|-900,-787,400,310
+ControlType.Group||-900,-769,400,292
+ControlType.Group||-899,-768,398,276
+ControlType.Group||-899,-768,482,276
+ControlType.Edit||-890,-759,464,23
+ControlType.Group||-890,-730,464,199
+ControlType.Group||-890,-730,450,199
+ControlType.Group||-890,-730,450,452
+ControlType.Text|Comments:|-884,-724,438,16
+ControlType.Edit||-884,-705,438,60
+ControlType.Group||-883,-704,436,58
+ControlType.Spinner||-835,-614,105,23
+ControlType.Edit||-832,-611,85,17
+ControlType.Text|Duration|-884,-614,46,23
+ControlType.Spinner||-835,-642,105,25
+ControlType.Text|Speed|-884,-642,46,25
+ControlType.ComboBox||-727,-642,20,24
+ControlType.Button|Apply|-704,-642,80,24
+ControlType.CheckBox|Pitch Compensation|-621,-640,130,21
+ControlType.Group||-884,-588,438,310
+ControlType.Pane||-882,-561,434,281
+ControlType.Group||-882,-561,434,281
+ControlType.Text|Scan mode|-873,-403,63,24
+ControlType.Text|Color range|-873,-373,63,24
+ControlType.Text|Rotation|-873,-343,63,24
+ControlType.Table||-873,-522,416,82
+ControlType.DataItem|Codec|-873,-522,109,26
+ControlType.DataItem|H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10|-763,-522,291,26
+ControlType.DataItem|Resolution|-873,-495,109,26
+ControlType.DataItem|1280x720 |-763,-495,291,26
+ControlType.DataItem|Frame rate|-873,-468,109,26
+ControlType.DataItem|30.000000 |-763,-468,291,26
+ControlType.DataItem|Format|-873,-441,109,26
+ControlType.DataItem|yuv420p|-763,-441,291,26
+ControlType.Text|Aspect ratio|-873,-434,63,25
+ControlType.Text|Track|-873,-552,28,24
+ControlType.ComboBox||-839,-552,115,24
+ControlType.Spinner||-798,-434,51,25
+ControlType.Text|:|-741,-434,3,25
+ControlType.Spinner||-732,-434,51,25
+ControlType.ComboBox||-798,-373,166,24
+ControlType.ComboBox||-798,-403,88,24
+ControlType.ComboBox||-704,-403,122,24
+ControlType.ComboBox||-798,-343,47,24
+ControlType.Text|°|-745,-343,5,24
+ControlType.Text|LUT file|-873,-313,63,24
+ControlType.Edit||-798,-313,221,24
+ControlType.Button||-571,-313,24,23
+ControlType.Button||-541,-313,24,23
+ControlType.Button|Copy|-511,-313,24,23
+ControlType.Button|Paste|-481,-313,24,23
+ControlType.Tab|Video|-884,-588,166,27
+ControlType.TabItem|Video|-884,-588,48,27
+ControlType.TabItem|Audio|-836,-588,50,27
+ControlType.TabItem|Metadata|-786,-588,68,27
+ControlType.Group||-440,-730,14,199
+ControlType.ScrollBar||-440,-730,14,199
+ControlType.Button||-890,-525,34,24
+ControlType.Button|Convert...|-850,-525,80,24
+ControlType.Button|Reverse...|-764,-525,80,24
+ControlType.Button|Proxy|-678,-525,80,24
+ControlType.Button|Open With|-592,-525,80,24
+ControlType.Button|Reload|-506,-525,80,24
+ControlType.Group||-899,-492,398,14
+ControlType.ScrollBar||-899,-492,398,14
+ControlType.Button|Close|-519,-786,18,14
+ControlType.Button|Float|-538,-786,18,14
+ControlType.Pane|Export|-900,-787,400,310
+ControlType.Group||-900,-769,400,292
+ControlType.Text|Presets|-900,-769,111,16
+ControlType.Edit||-900,-753,111,24
+ControlType.Tree||-900,-729,111,228
+ControlType.TreeItem|Custom|-879,-728,75,16
+ControlType.TreeItem|Stock|-879,-712,75,16
+ControlType.TreeItem|AV1 WebM|-859,-696,55,16
+ControlType.TreeItem|Default|-859,-680,55,16
+ControlType.TreeItem|GIF Animation|-859,-664,55,16
+ControlType.TreeItem|H.264 Baseline Profile|-859,-648,55,16
+ControlType.TreeItem|H.264 High Profile|-859,-632,55,16
+ControlType.TreeItem|H.264 Main Profile|-859,-616,55,16
+ControlType.TreeItem|HEVC Main Profile|-859,-600,55,16
+ControlType.TreeItem|MJPEG|-859,-584,55,16
+ControlType.TreeItem|MPEG-2|-859,-568,55,16
+ControlType.TreeItem|Slide Deck (H.264)|-859,-552,55,16
+ControlType.TreeItem|Slide Deck (HEVC)|-859,-536,55,16
+ControlType.TreeItem|WMV|-859,-520,55,16
+ControlType.TreeItem|WebM|-859,-504,55,16
+ControlType.Button||-900,-501,34,24
+ControlType.Button||-860,-501,34,24
+ControlType.Group||-789,-769,289,268
+ControlType.Group||-789,-769,289,268
+ControlType.Group||-789,-769,289,268
+ControlType.Text|Export Help
+The defaults create a H.264/AAC MP4 file, which is suitable for most users and purposes. Choose a Preset at the left before deciding to use the Advanced mode. The Advanced mode does not prevent creating an invalid combination of options!|-783,-763,277,108
+ControlType.Text|From|-783,-652,28,24
+ControlType.ComboBox||-752,-652,65,24
+ControlType.CheckBox|Use hardware encoder|-752,-624,139,21
+ControlType.Button|Configure...|-608,-625,80,24
+ControlType.Button|Export Video/Audio|-789,-501,117,24
+ControlType.Button|Reset|-666,-501,80,24
+ControlType.CheckBox|Advanced|-580,-501,80,24
+ControlType.Button|Close|-519,-786,18,14
+ControlType.Button|Float|-538,-786,18,14
+ControlType.Pane|Playlist|-900,-787,400,310
+ControlType.Group||-900,-769,400,292
+ControlType.Pane||-900,-769,400,257
+ControlType.Group||-900,-769,400,257
+ControlType.Text||-900,-769,400,257
+ControlType.Group||-899,-768,398,255
+ControlType.ToolBar|Playlist Controls|-900,-512,400,33
+ControlType.Button||-899,-511,32,31
+ControlType.Group||-864,-511,6,31
+ControlType.Button|New Bin|-855,-511,32,31
+ControlType.Group||-820,-511,6,31
+ControlType.Button|Append|-811,-511,32,31
+ControlType.Button|Remove|-776,-511,32,31
+ControlType.Button|Add Files|-741,-511,32,31
+ControlType.Button|Update|-706,-511,32,31
+ControlType.Group||-671,-511,6,31
+ControlType.CheckBox|Details|-662,-511,32,31
+ControlType.CheckBox|Tiles|-627,-511,32,31
+ControlType.CheckBox|Icons|-592,-511,32,31
+ControlType.Group||-557,-511,6,31
+ControlType.Button|Close|-519,-786,18,14
+ControlType.Button|Float|-538,-786,18,14
+ControlType.MenuBar||0,23,1024,21
+ControlType.MenuItem|File|6,23,26,21
+ControlType.MenuItem|Edit|38,23,28,21
+ControlType.MenuItem|View|72,23,33,21
+ControlType.MenuItem|Player|111,23,40,21
+ControlType.MenuItem|Settings|157,23,50,21
+ControlType.MenuItem|Help|213,23,33,21
+ControlType.ToolBar|Toolbar|0,44,1024,59
+ControlType.CheckBox||1009,48,12,51
+ControlType.Button|Open File|4,48,64,51
+ControlType.Button|Generate|69,48,73,51
+ControlType.Button|Save|143,48,38,51
+ControlType.Group||182,48,6,51
+ControlType.Group||275,48,6,51
+ControlType.Button|Peak Meter|282,48,73,51
+ControlType.Button|Properties|356,48,67,51
+ControlType.Button|Recent|424,48,50,51
+ControlType.Button|Playlist|475,48,51,51
+ControlType.Button|Timeline|527,48,60,51
+ControlType.Button|Filters|588,48,45,51
+ControlType.Button|Keyframes|634,48,69,51
+ControlType.Button|Export|704,48,47,51
+ControlType.Button|Jobs|752,48,37,51
+ControlType.Button|Subtitles|790,48,59,51
+ControlType.Button|What's This?|850,48,80,51
+ControlType.Button|Undo|189,48,43,51
+ControlType.Button|Redo|233,48,41,51
+ControlType.Group||931,48,76,51
+ControlType.Group||713,48,156,48
+ControlType.CheckBox|Logging|713,50,53,19
+ControlType.CheckBox|Editing|772,48,50,23
+ControlType.CheckBox|FX|837,50,22,19
+ControlType.CheckBox|Color|720,77,38,19
+ControlType.CheckBox|Audio|776,77,41,19
+ControlType.CheckBox|Player|828,77,41,19
+ControlType.Pane|Audio Peak Meter|764,103,68,337
+ControlType.Group||764,121,68,319
+ControlType.Group||764,121,68,319
+ControlType.Group||764,121,57,319
+ControlType.Group||768,125,49,311
+ControlType.Button|Close|813,104,18,14
+ControlType.Button|Float|794,104,18,14
+ControlType.Pane|Keyframes|-700,-528,200,51
+ControlType.Group||-700,-510,200,33
+ControlType.ToolBar|Keyframes Controls|-700,-510,200,33
+ControlType.Button||-512,-509,12,31
+ControlType.Button||-699,-509,32,31
+ControlType.Group||-664,-509,6,31
+ControlType.Button|Set Filter Start|-655,-509,32,31
+ControlType.Button|Set Filter End|-620,-509,32,31
+ControlType.Button|Set First Simple Keyframe|-585,-509,32,31
+ControlType.Button|Set Second Simple Keyframe|-550,-509,32,31
+ControlType.ScrollBar||-648,-441,4,4
+ControlType.Text||-688,-465,8,24
+ControlType.Button|Close|-519,-527,18,14
+ControlType.Button|Float|-538,-527,18,14
+ControlType.Pane|History|-650,-565,150,88
+ControlType.List||-650,-547,150,70
+ControlType.ListItem|<empty>|-647,-544,144,16
+ControlType.Button|Close|-519,-564,18,14
+ControlType.Button|Float|-538,-564,18,14
+ControlType.Pane|Elements|838,103,186,310
+ControlType.Group||838,121,186,292
+ControlType.Group||838,121,186,35
+ControlType.CheckBox|Emojis|840,123,32,31
+ControlType.CheckBox|Sounds|874,123,32,31
+ControlType.CheckBox|Text|908,123,32,31
+ControlType.CheckBox|Transitions|942,123,32,31
+ControlType.CheckBox|Graphics|976,123,32,31
+ControlType.Group||838,156,186,24
+ControlType.Edit||842,156,178,24
+ControlType.Pane||838,180,186,233
+ControlType.Group||838,180,186,233
+ControlType.Group||838,180,186,24
+ControlType.ComboBox||842,180,178,24
+ControlType.Group||838,210,186,203
+ControlType.Group||839,211,170,201
+ControlType.Group||1009,211,14,201
+ControlType.ScrollBar||1009,211,14,201
+ControlType.Button|Close|1005,104,18,14
+ControlType.Button|Float|986,104,18,14
+ControlType.Pane|Recent|-896,-773,396,296
+ControlType.Group||-896,-755,396,278
+ControlType.Edit||-896,-755,396,24
+ControlType.List||-896,-731,396,254
+ControlType.ListItem|sample.mp4|-893,-728,390,16
+ControlType.Button|Close|-519,-772,18,14
+ControlType.Button|Float|-538,-772,18,14
+ControlType.Tab|Filters|0,413,400,27
+ControlType.TabItem|Playlist|0,413,55,27
+ControlType.TabItem|Filters|55,413,49,27
+ControlType.TabItem|Properties|104,413,71,27
+ControlType.TabItem|Export|175,413,51,27
+ControlType.Tab|Elements|838,413,186,27
+ControlType.TabItem|Recent|838,413,54,27
+ControlType.TabItem|History|892,413,56,27
+ControlType.TabItem|Elements|948,413,66,27
+ControlType.Tab|Timeline|0,693,1024,27
+ControlType.TabItem|Keyframes|0,693,73,27
+ControlType.TabItem|Timeline|73,693,64,27
+ControlType.Tab||-600,-507,100,30
+ControlType.Pane|Filters|0,103,400,310
+ControlType.Group||0,121,400,292
+ControlType.Text|sample.mp4|10,131,380,23
+ControlType.Pane||10,160,380,136
+ControlType.Button||10,301,24,24
+ControlType.Button||39,301,24,24
+ControlType.Button||68,303,1,20
+ControlType.Button||74,301,24,24
+ControlType.Button||103,301,24,24
+ControlType.Button||132,301,24,24
+ControlType.Button||161,303,1,20
+ControlType.Button||167,301,24,24
+ControlType.Button||196,301,24,24
+ControlType.Button||225,303,1,20
+ControlType.Button||231,301,24,24
+ControlType.Button|Close|381,104,18,14
+ControlType.Button|Float|362,104,18,14
+ControlType.Group||406,103,352,337
+ControlType.Group||406,107,352,333
+ControlType.Group||406,107,352,194
+ControlType.Group||406,107,352,194
+ControlType.Group||406,305,352,30
+ControlType.ToolBar|Current/Total Times|406,376,191,33
+ControlType.Spinner||407,381,105,23
+ControlType.Edit||410,384,85,17
+ControlType.Text| / |515,377,11,31
+ControlType.Text|00:00:12.000|529,380,67,25
+ControlType.ToolBar|Player Controls|410,339,174,33
+ControlType.Button|Skip Previous|411,340,32,31
+ControlType.Button|Rewind|446,340,32,31
+ControlType.Button|Play/Pause|481,340,32,31
+ControlType.Button|Fast Forward|516,340,32,31
+ControlType.Button|Skip Next|551,340,32,31
+ControlType.ToolBar|Player Options|588,339,166,33
+ControlType.Button|Loop|589,341,41,29
+ControlType.Button||633,341,41,29
+ControlType.Button||677,341,41,29
+ControlType.Button|Volume|721,340,32,31
+ControlType.ToolBar|Player Options|611,376,147,33
+ControlType.Text|--:--:--.---|612,380,64,25
+ControlType.Text| / |679,377,11,31
+ControlType.Text|--:--:--.---|693,380,64,25
+ControlType.Tab|Source|406,413,109,27
+ControlType.TabItem|Source|406,413,54,27
+ControlType.TabItem|Project|460,413,55,27
+ControlType.Group||601,376,6,33
+ControlType.Pane|Timeline|0,446,1024,247
+ControlType.Group||0,464,1024,229
+ControlType.ToolBar|Timeline Controls|0,464,1024,33
+ControlType.Button||1,465,32,31
+ControlType.Group||36,465,6,31
+ControlType.Button|Cut|45,465,32,31
+ControlType.Button|Copy|80,465,32,31
+ControlType.Button|Paste|115,465,32,31
+ControlType.Group||150,465,6,31
+ControlType.Button||159,465,32,31
+ControlType.Button|Append|194,465,32,31
+ControlType.Button|Ripple Delete|229,465,32,31
+ControlType.Button|Lift|264,465,32,31
+ControlType.Button|Overwrite|299,465,32,31
+ControlType.Button|Split At Playhead|334,465,32,31
+ControlType.Group||369,465,6,31
+ControlType.Button|Create/Edit Marker|378,465,32,31
+ControlType.Button|Previous Marker|413,465,32,31
+ControlType.Button|Next Marker|448,465,32,31
+ControlType.Group||483,465,6,31
+ControlType.CheckBox|Snap|492,465,32,31
+ControlType.CheckBox|Scrub While Dragging|527,465,32,31
+ControlType.CheckBox|Ripple|562,465,32,31
+ControlType.CheckBox|Ripple All Tracks|597,465,32,31
+ControlType.CheckBox|Ripple Markers|632,465,32,31
+ControlType.Group||667,465,6,31
+ControlType.Button|Zoom Timeline Out|676,465,32,31
+ControlType.Slider||711,473,198,15
+ControlType.Button|Zoom Timeline In|912,465,32,31
+ControlType.Button|Zoom Timeline To Fit|947,465,32,31
+ControlType.Group||982,465,6,31
+ControlType.CheckBox|Record Audio|991,465,32,31
+ControlType.Group||0,497,1024,196
+ControlType.Pane||0,525,165,30
+ControlType.Text||4,501,8,24
+ControlType.Button|Close|1005,447,18,14
+ControlType.Button|Float|986,447,18,14
+ControlType.Window|System Properties|311,319,420,192
+ControlType.Button|OK|633,470,75,23
+ControlType.Image||340,373,32,32
+ControlType.Text|Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.|381,373,312,67
+ControlType.TitleBar|System Properties|319,327,404,23
+ControlType.Button|Close|690,320,34,30
+ControlType.Window|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-32000,-32000,160,28
+ControlType.Pane||-31660,-31999,688,40
+ControlType.Pane||-32000,-31999,1028,626
+ControlType.Tab||-32000,-31991,340,32
+ControlType.List||-31975,-31991,252,32
+ControlType.TabItem|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31973,-31991,248,32
+ControlType.Text|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31934,-31983,164,16
+ControlType.Button|Close Tab|-31766,-31987,32,24
+ControlType.SplitButton|New Tab|-31723,-31987,63,24
+ControlType.Custom||-32000,-31959,1028,586
+ControlType.Text|Default|-32000,-31959,1028,586
+ControlType.ScrollBar|Vertical|-30988,-31959,16,586
+ControlType.Button|Vertical Small Decrease|-30988,-31959,16,16
+ControlType.Button|Vertical Large Decrease|-30988,-31943,16,445
+ControlType.Button|Vertical Small Increase|-30988,-31389,16,16
+ControlType.TitleBar|C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent|-31992,-31992,144,23
+ControlType.MenuBar|System Menu Bar|-31992,-31992,22,22
+ControlType.MenuItem|System|-31992,-31992,22,22
+ControlType.Button|Restore|-31987,-31999,47,27
+ControlType.Button|Maximize|-31940,-31999,46,27
+ControlType.Button|Close|-31894,-31999,47,27
+ControlType.Pane|Program Manager|0,0,1024,768
+ControlType.List|Desktop|0,0,1024,768
+ControlType.ListItem|Recycle Bin|0,5,78,70
+ControlType.ListItem|Firefox|0,103,78,70
+ControlType.ListItem|Google Chrome|0,201,78,85
+ControlType.ListItem|Microsoft Edge|0,299,78,85
+ControlType.ListItem|R 4.6.2|0,397,78,70
+ControlType.ListItem|Unity Hub|0,495,78,70
