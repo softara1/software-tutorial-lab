@@ -4,7 +4,7 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - name: Get rcedit
@@ -43,8 +43,14 @@ jobs:
           Start-Sleep 25; Shot 'window-mid.png' $r
           Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object ProcessName,MainWindowTitle | Format-Table -AutoSize | Out-String -Width 200 | Out-File procs-mid.txt
           $ok=$false
-          for($i=0;$i -lt 70;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 11){$ok=$true;break} }
-          Start-Sleep 3; Shot 'window-end.png' $r
+          for($i=0;$i -lt 120;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 25){$ok=$true;break} }
+          Start-Sleep 3; Shot 'window-end.png' $r; Shot 'taskbar.png' $null
+          Get-ChildItem $env:TEMP -Filter 'sf_*.done' | ForEach-Object { "$($_.Name): $((Get-Content $_.FullName) -join '')" } | Out-File done-bundled.txt
+          [W]::SetCursorPos(680,187); Start-Sleep 1; [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0); Start-Sleep 2; Shot 'tab2.png' $r
+          [W]::SetCursorPos($cx,$cy); Start-Sleep 1; [W]::mouse_event(2,0,0,0,0); [W]::mouse_event(4,0,0,0,0)
+          Start-Sleep 20; Shot 'online-mid.png' $r
+          for($i=0;$i -lt 90;$i++){ Start-Sleep 10; $n=(Get-ChildItem $env:TEMP -Filter 'sf_*.done' -ErrorAction SilentlyContinue | Measure-Object).Count; if($n -ge 39){break} }
+          Start-Sleep 3; Shot 'online-end.png' $r
           Get-ChildItem $env:TEMP -Filter 'sf_*.done' | ForEach-Object { "$($_.Name): $((Get-Content $_.FullName) -join '')" } | Tee-Object done.txt; 'dirs:' | Out-File -Append done.txt; Get-ChildItem "$env:LOCALAPPDATA\SumatraPDF","$env:LOCALAPPDATA\Programs","$env:ProgramFiles\SumatraPDF","$env:ProgramFiles\BCUninstaller","${env:ProgramFiles(x86)}\BCUninstaller" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName | Out-File -Append done.txt
           $keys='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
           $keys += 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'

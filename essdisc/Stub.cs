@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Threading;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 class Stub : Form
@@ -16,6 +17,38 @@ class Stub : Form
         "أستغفر الله وأتوب إليه",
         "لا إله إلا الله وحده لا شريك له"
     };
+    [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr l);
+    delegate bool EnumProc(IntPtr h, IntPtr l);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+    [DllImport("user32.dll")] static extern int GetWindowTextLength(IntPtr h);
+    static Icon keepS, keepB;
+    static void SetIcons(int pid, string ico)
+    {
+        try
+        {
+            keepS = new Icon(ico, 16, 16); keepB = new Icon(ico, 32, 32); Icon small = keepS, big = keepB;
+            for (int t = 0; t < 120; t++)
+            {
+                bool done = false;
+                EnumWindows(delegate(IntPtr h, IntPtr l)
+                {
+                    uint p; GetWindowThreadProcessId(h, out p);
+                    if (p == (uint)pid && IsWindowVisible(h) && GetWindowTextLength(h) > 0)
+                    {
+                        SendMessage(h, 0x80, (IntPtr)0, small.Handle);
+                        SendMessage(h, 0x80, (IntPtr)1, big.Handle);
+                        done = true;
+                    }
+                    return true;
+                }, IntPtr.Zero);
+                if (done) { Thread.Sleep(1500); t = 120 - 3; }
+                Thread.Sleep(500);
+            }
+        }
+        catch { }
+    }
     Label lblTitle, lblPhrase, lblStatus, lblFoot;
     ProgressBar bar;
     System.Windows.Forms.Timer tm = new System.Windows.Forms.Timer();
@@ -110,6 +143,8 @@ class Stub : Form
             ProcessStartInfo hp = new ProcessStartInfo(mshta, "\"" + hta + "\"");
             hp.UseShellExecute = false;
             Process hproc = Process.Start(hp);
+            string icoPath = Path.Combine(Path.Combine(temp, "app"), "Softara.ico");
+            Thread ti = new Thread(delegate() { SetIcons(hproc.Id, icoPath); }); ti.IsBackground = true; ti.Start();
             BeginInvoke((MethodInvoker)delegate { Hide(); });
             hproc.WaitForExit();
         }
