@@ -1,33 +1,33 @@
-2026-12-02T20:01:41 exe size=15140856 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
-2026-12-02T20:01:41 sha256 OK
-2026-12-02T20:01:51 after-launch wins:  | Installer Language | Program Manager
-2026-12-02T20:01:53 lang invoke ok=True k=0
-2026-12-02T20:01:56 language closed=True
-2026-12-02T20:01:56 waiting setup t=0
-2026-12-02T20:02:27 waiting setup t=30
-2026-12-02T20:02:57 waiting setup t=60
-2026-12-02T20:03:27 waiting setup t=90
-2026-12-02T20:03:57 waiting setup t=120
-2026-12-02T20:04:27 waiting setup t=150
-2026-12-02T20:04:57 waiting setup t=180
-2026-12-02T20:05:27 waiting setup t=210
-2026-12-02T20:05:57 waiting setup t=240
-2026-12-02T20:06:27 waiting setup t=270
-2026-12-02T20:06:57 setup present=False t=300
-2026-12-02T20:07:01 waiting setup2 t=0
-2026-12-02T20:07:31 waiting setup2 t=30
-2026-12-02T20:08:01 waiting setup2 t=60
-2026-12-02T20:08:31 waiting setup2 t=90
-2026-12-02T20:09:01 waiting setup2 t=120
-2026-12-02T20:09:31 waiting setup2 t=150
-2026-12-02T20:10:02 waiting setup2 t=180
-2026-12-02T20:10:32 waiting setup2 t=210
-2026-12-02T20:11:02 waiting setup2 t=240
-2026-12-02T20:11:32 waiting setup2 t=270
-2026-12-02T20:12:02 FATAL setup window never appeared
-2026-12-02T20:12:02 fatal wins:  | BleachBit 6.0.6.633 Setup | Program Manager
-2026-12-02T20:12:02 setup gone at i=0
-2026-12-02T20:12:02 advancedPages=0 setupWins=0
-2026-12-02T20:13:32 bbwin False
-2026-12-02T20:13:32 after-app wins:  | BleachBit 6.0.6.633 Setup | Program Manager
-2026-12-02T20:13:32 finished
+2026-12-02T20:17:19 exe size=15140856 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
+2026-12-02T20:17:19 sha256 OK
+2026-12-02T20:17:29 after-launch wins:  | Installer Language | System Properties | Program Manager
+2026-12-02T20:17:32 lang invoke ok=True k=0
+2026-12-02T20:17:35 language closed=True
+2026-12-02T20:17:35 waiting setup t=0
+2026-12-02T20:18:05 waiting setup t=30
+2026-12-02T20:18:35 waiting setup t=60
+2026-12-02T20:19:05 waiting setup t=90
+2026-12-02T20:19:35 waiting setup t=120
+2026-12-02T20:20:05 waiting setup t=150
+2026-12-02T20:20:35 waiting setup t=180
+2026-12-02T20:21:05 waiting setup t=210
+2026-12-02T20:21:35 waiting setup t=240
+2026-12-02T20:22:05 waiting setup t=270
+2026-12-02T20:22:35 setup present=False t=300
+2026-12-02T20:22:39 waiting setup2 t=0
+2026-12-02T20:23:10 waiting setup2 t=30
+2026-12-02T20:23:40 waiting setup2 t=60
+2026-12-02T20:24:10 waiting setup2 t=90
+2026-12-02T20:24:40 waiting setup2 t=120
+2026-12-02T20:25:10 waiting setup2 t=150
+2026-12-02T20:25:40 waiting setup2 t=180
+2026-12-02T20:26:10 waiting setup2 t=210
+2026-12-02T20:26:40 waiting setup2 t=240
+2026-12-02T20:27:10 waiting setup2 t=270
+2026-12-02T20:27:40 FATAL setup window never appeared
+2026-12-02T20:27:40 fatal wins:  | BleachBit 6.0.6.633 Setup | System Properties | Program Manager
+2026-12-02T20:27:40 setup gone at i=0
+2026-12-02T20:27:40 advancedPages=0 setupWins=0
+2026-12-02T20:29:10 bbwin False
+2026-12-02T20:29:10 after-app wins:  | BleachBit 6.0.6.633 Setup | System Properties | Program Manager
+2026-12-02T20:29:10 finished
