@@ -1,76 +1,13 @@
-2026-12-02T20:37:12 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
-2026-12-02T20:37:25 win: BleachBit-6.0.6-setup :: Installer Language
-2026-12-02T20:37:25 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-02T20:37:29 lang uia ok=False
-2026-12-02T20:37:30 lang enter sent
-2026-12-02T20:37:33 setup handle=328176 t=0
-2026-12-02T20:37:36 shot p1 rect=260,165,763,555
-2026-12-02T20:37:43 advanced n=0
-2026-12-02T20:37:46 shot p2 rect=260,165,763,555
-2026-12-02T20:37:53 click no-effect n=1 k=0
-2026-12-02T20:37:59 click no-effect n=1 k=1
-2026-12-02T20:38:06 click no-effect n=1 k=2
-2026-12-02T20:38:06 stuck n=1 sleeping
-2026-12-02T20:38:39 shot p3 rect=260,165,763,555
-2026-12-02T20:38:46 click no-effect n=2 k=0
-2026-12-02T20:38:52 click no-effect n=2 k=1
-2026-12-02T20:38:59 click no-effect n=2 k=2
-2026-12-02T20:38:59 stuck n=2 sleeping
-2026-12-02T20:39:32 shot p4 rect=260,165,763,555
-2026-12-02T20:39:39 click no-effect n=3 k=0
-2026-12-02T20:39:45 click no-effect n=3 k=1
-2026-12-02T20:39:52 click no-effect n=3 k=2
-2026-12-02T20:39:52 stuck n=3 sleeping
-2026-12-02T20:40:25 shot p5 rect=260,165,763,555
-2026-12-02T20:40:32 click no-effect n=4 k=0
-2026-12-02T20:40:38 click no-effect n=4 k=1
-2026-12-02T20:40:45 click no-effect n=4 k=2
-2026-12-02T20:40:45 stuck n=4 sleeping
-2026-12-02T20:41:18 shot p6 rect=260,165,763,555
-2026-12-02T20:41:25 click no-effect n=5 k=0
-2026-12-02T20:41:31 click no-effect n=5 k=1
-2026-12-02T20:41:38 click no-effect n=5 k=2
-2026-12-02T20:41:38 stuck n=5 sleeping
-2026-12-02T20:42:11 shot p7 rect=260,165,763,555
-2026-12-02T20:42:18 click no-effect n=6 k=0
-2026-12-02T20:42:24 click no-effect n=6 k=1
-2026-12-02T20:42:31 click no-effect n=6 k=2
-2026-12-02T20:42:31 stuck n=6 sleeping
-2026-12-02T20:43:04 shot p8 rect=260,165,763,555
-2026-12-02T20:43:10 click no-effect n=7 k=0
-2026-12-02T20:43:17 click no-effect n=7 k=1
-2026-12-02T20:43:24 click no-effect n=7 k=2
-2026-12-02T20:43:24 stuck n=7 sleeping
-2026-12-02T20:44:01 click no-effect n=8 k=0
-2026-12-02T20:44:08 click no-effect n=8 k=1
-2026-12-02T20:44:15 click no-effect n=8 k=2
-2026-12-02T20:44:15 stuck n=8 sleeping
-2026-12-02T20:44:52 click no-effect n=9 k=0
-2026-12-02T20:44:59 click no-effect n=9 k=1
-2026-12-02T20:45:05 click no-effect n=9 k=2
-2026-12-02T20:45:05 stuck n=9 sleeping
-2026-12-02T20:45:43 click no-effect n=10 k=0
-2026-12-02T20:45:50 click no-effect n=10 k=1
-2026-12-02T20:45:56 click no-effect n=10 k=2
-2026-12-02T20:45:56 stuck n=10 sleeping
-2026-12-02T20:46:34 click no-effect n=11 k=0
-2026-12-02T20:46:40 click no-effect n=11 k=1
-2026-12-02T20:46:47 click no-effect n=11 k=2
-2026-12-02T20:46:47 stuck n=11 sleeping
-2026-12-02T20:47:25 click no-effect n=12 k=0
-2026-12-02T20:47:31 click no-effect n=12 k=1
-2026-12-02T20:47:38 click no-effect n=12 k=2
-2026-12-02T20:47:38 stuck n=12 sleeping
-2026-12-02T20:48:15 click no-effect n=13 k=0
-2026-12-02T20:48:22 click no-effect n=13 k=1
-2026-12-02T20:48:29 click no-effect n=13 k=2
-2026-12-02T20:48:29 stuck n=13 sleeping
-2026-12-02T20:49:06 click no-effect n=14 k=0
-2026-12-02T20:49:13 click no-effect n=14 k=1
-2026-12-02T20:49:19 click no-effect n=14 k=2
-2026-12-02T20:49:19 stuck n=14 sleeping
-2026-12-02T20:49:49 pages=15 setupGone=False
-2026-12-02T20:51:50 bbwin False t=120
-2026-12-02T20:51:50 win3: BleachBit-6.0.6-setup :: BleachBit 6.0.6.633 Setup 
-2026-12-02T20:51:50 win3: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-02T20:51:50 finished
+2026-12-02T21:06:40 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
+2026-12-02T21:06:50 win: BleachBit-6.0.6-setup :: Installer Language
+2026-12-02T21:06:50 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-02T21:06:53 lang uia ok=False
+2026-12-02T21:06:55 lang enter sent
+2026-12-02T21:06:58 setup handle=524652 t=0
+2026-12-02T21:07:01 shot p1 rect=260,165,763,555
+2026-12-02T21:07:07 advanced n=0
+2026-12-02T21:07:10 shot p2 rect=260,165,763,555
+2026-12-02T21:07:17 click no-effect n=1 k=0
+2026-12-02T21:07:24 click no-effect n=1 k=1
+2026-12-02T21:07:27 license radio click at +29,+300
+2026-12-02T21:07:36 advanced n=1
