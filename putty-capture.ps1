@@ -21,6 +21,7 @@ $ok=(Pick '&Install') -or (Pick 'Install');Log "install $ok"
 Start-Sleep 10;Mouse;Shot 'p5-installing'
 $w=WaitFor '&Finish' 120;Log "finishbtn $w";Mouse;Shot 'p6-finish'
 $ok=(Pick '&Finish') -or (Pick 'Finish');Log "done $ok";Start-Sleep 4
+Get-Process notepad -ErrorAction SilentlyContinue | Stop-Process -Force;Start-Sleep 3;Log 'notepad killed'
 # launch PuTTY
 Start-Process 'C:\Program Files\PuTTY\putty.exe';Start-Sleep 8;Mouse;Shot 'a0-session';Log 'a0'
 $r=SetVal 'Host Name*' 'ssh.example.com';Log "host $r";Start-Sleep 2;Mouse;Shot 'a1-host'
