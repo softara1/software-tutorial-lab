@@ -44,11 +44,11 @@ if((CountWins 'Installer Language') -ge 1){
     Start-Sleep 3
   }
   Log "language closed=$((CountWins 'Installer Language') -lt 1)"
-  $t=0;while($t -lt 60){if((CountWins $W) -ge 1){break};Start-Sleep 3;$t+=3}
-  Log "setup present=$((CountWins $W) -ge 1)";Start-Sleep 4
+  $t=0;while($t -lt 300){if((CountWins $W) -ge 1){break};if(($t % 30) -eq 0){Log "waiting setup t=$t"};Start-Sleep 3;$t+=3}
+  Log "setup present=$((CountWins $W) -ge 1) t=$t";Start-Sleep 4
 }
-$t=0;while($t -lt 30){if((CountWins $W) -ge 1){break};Start-Sleep 3;$t+=3}
-if((CountWins $W) -lt 1){Log 'FATAL setup window never appeared';DumpWins 'fatal'}
+$t=0;while($t -lt 300){if((CountWins $W) -ge 1){break};if(($t % 30) -eq 0){Log "waiting setup2 t=$t"};Start-Sleep 3;$t+=3}
+if((CountWins $W) -lt 1){Log 'FATAL setup window never appeared';DumpWins 'fatal'}else{Log "setup ready t=$t"}
 $names=@('p1','p2','p3','p4','p5','p6','p7','p8')
 $advancedPages=0
 for($i=0;$i -lt 8;$i++){
