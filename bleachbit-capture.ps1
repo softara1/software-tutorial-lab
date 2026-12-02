@@ -23,7 +23,7 @@ if(!$ok){
 }
 if(!$ok){Log 'FATAL no installer';exit 1}
 $sh.MinimizeAll();Start-Sleep 2
-function Wins($like){$r=@();$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition);foreach($e in $kids){try{if($e.Current.Name -like $like -and -not $e.Current.IsOffscreen){$r+=$e}}catch{}};return $r}
+function Wins($like){$r=@();$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition);foreach($e in $kids){try{if($e.Current.Name -like $like -and -not $e.Current.IsOffscreen){$r+=$e}}catch{}};return ,$r}
 function WaitIn($winLike,$name,$sec){$t=0;while($t -lt $sec){foreach($w in (Wins $winLike)){$all=$w.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like $name){return $true}}catch{}}};Start-Sleep 3;$t+=3};return $false}
 function CountWins($like){return (Wins $like).Count}
 function FocusWin($like){$ws=Wins $like; if($ws.Count -gt 0){try{$ws[0].SetFocus();return $true}catch{}};return $false}
