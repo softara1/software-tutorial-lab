@@ -1,0 +1,23 @@
+2026-12-02T14:10:03 iwr fail Mozilla/5.0 (Windows NT 10.0; Win64; x64) The remote server returned an error: (403) Forbidden.
+2026-12-02T14:10:03 iwr fail Wget/1.21 The remote server returned an error: (403) Forbidden.
+2026-12-02T14:10:03 iwr fail Salt/3006 The remote server returned an error: (403) Forbidden.
+2026-12-02T14:10:03 trying winget download
+2026-12-02T14:10:06 final size 0
+2026-12-02T14:10:29 p1
+2026-12-02T14:10:30 p2 next False
+2026-12-02T14:10:36 p3 agree False
+2026-12-02T14:10:42 p4 next False
+2026-12-02T14:10:48 p5 next False
+2026-12-02T14:10:55 install False
+2026-12-02T14:14:10 finishbtn False
+2026-12-02T14:14:12 done False
+2026-12-02T14:14:17 notepad killed
+2026-12-02T14:15:00 fzwin False
+2026-12-02T14:15:22 a0
+2026-12-02T14:15:23 host False
+2026-12-02T14:15:23 user False
+2026-12-02T14:15:27 a1
+2026-12-02T14:15:36 a2
+2026-12-02T14:15:38 sm closed
+2026-12-02T14:15:47 a3
+2026-12-02T14:15:48 finished
