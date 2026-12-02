@@ -36,10 +36,19 @@ Start-Sleep 4
 DumpWins 'after-launch'
 if((CountWins 'Installer Language') -ge 1){
   Mouse;Shot 'p0-language'
-  $r=WinRect 'Installer Language'
-  for($k=0;$k -lt 3 -and (CountWins 'Installer Language') -ge 1;$k++){if($r){ClickAt ([int]($r.Right-75)) ([int]($r.Bottom-24))};Start-Sleep 2}
-  Log "language closed=$((CountWins 'Installer Language') -lt 1)";Start-Sleep 4
+  for($k=0;$k -lt 3 -and (CountWins 'Installer Language') -ge 1;$k++){
+    $okI=$false
+    foreach($w in (Wins 'Installer Language')){$all=$w.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -eq 'OK' -and $e.Current.ControlType -eq [Windows.Automation.ControlType]::Button){$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke();$okI=$true;break}}catch{}};if($okI){break}}
+    Log "lang invoke ok=$okI k=$k"
+    if(!$okI){$null=FocusWin 'Installer Language';[System.Windows.Forms.SendKeys]::SendWait('{ENTER}')}
+    Start-Sleep 3
+  }
+  Log "language closed=$((CountWins 'Installer Language') -lt 1)"
+  $t=0;while($t -lt 60){if((CountWins $W) -ge 1){break};Start-Sleep 3;$t+=3}
+  Log "setup present=$((CountWins $W) -ge 1)";Start-Sleep 4
 }
+$t=0;while($t -lt 30){if((CountWins $W) -ge 1){break};Start-Sleep 3;$t+=3}
+if((CountWins $W) -lt 1){Log 'FATAL setup window never appeared';DumpWins 'fatal'}
 $names=@('p1','p2','p3','p4','p5','p6','p7','p8')
 $advancedPages=0
 for($i=0;$i -lt 8;$i++){
