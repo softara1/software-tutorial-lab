@@ -1,0 +1,21 @@
+2026-12-02T18:33:33 iwr done
+2026-12-02T18:33:33 exe size=15140856 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
+2026-12-02T18:33:33 sha256 OK
+2026-12-02T18:34:40 after-launch wins:  | Installer Language | Program Manager
+2026-12-02T18:34:44 language EN ok
+2026-12-02T18:34:51 p1
+2026-12-02T18:34:53 welcome next sent
+2026-12-02T18:35:02 agree sent
+2026-12-02T18:35:12 comp next sent
+2026-12-02T18:35:21 loc next sent
+2026-12-02T18:35:30 install sent
+2026-12-02T18:39:11 finishbtn False
+2026-12-02T18:39:16 finish sent
+2026-12-02T18:41:01 bbwin False
+2026-12-02T18:41:01 after-app wins:  | BleachBit 6.0.6.633 Setup  | Program Manager
+2026-12-02T18:41:09 a0
+2026-12-02T18:41:09 toggle temp False
+2026-12-02T18:41:13 a1
+2026-12-02T18:41:13 prefs False
+2026-12-02T18:41:20 a2
+2026-12-02T18:41:20 finished
