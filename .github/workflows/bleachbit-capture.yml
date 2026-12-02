@@ -1,0 +1,29 @@
+name: bleachbit-capture
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**bleachbit-capture*'
+permissions:
+  contents: write
+jobs:
+  cap:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture BleachBit installer
+        shell: powershell
+        run: |
+          $s=Get-ChildItem -Path . -Filter '*bleachbit-capture.ps1' | Select-Object -First 1
+          & $s.FullName
+      - name: Store screenshots
+        if: always()
+        shell: bash
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m 'BleachBit installer screenshots' || true
+          git pull --rebase --autostash
+          git push
