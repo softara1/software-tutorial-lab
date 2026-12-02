@@ -18,17 +18,25 @@ foreach($ua in @('Mozilla/5.0 (Windows NT 10.0; Win64; x64)','Wget/1.21','Salt/3
   if((Test-Path $exe) -and (Get-Item $exe).Length -gt 1000000){$ok=$true;Log "iwr ok ua=$ua size=$((Get-Item $exe).Length)";break}
 }
 if(!$ok){
+  Log 'winget show:'
+  winget show --id TimKosse.FileZilla.Client -e --version 3.72.1 --source winget --accept-source-agreements 2>&1 | Tee-Object "$out\winget-show.txt" | Out-Null
   Log 'trying winget download'
   New-Item -ItemType Directory -Force "$PWD\wzdl"|Out-Null
-  winget download --id TimKosse.FileZilla.Client --version 3.72.1 -e --accept-package-agreements --accept-source-agreements -d "$PWD\wzdl" | Out-Null
-  $f=Get-ChildItem "$PWD\wzdl" -Recurse -Filter '*.exe' | Select-Object -First 1
-  if($f){Copy-Item $f.FullName $exe;Log "winget size=$((Get-Item $exe).Length)"}
+  winget download --id TimKosse.FileZilla.Client -e --version 3.72.1 --source winget --accept-package-agreements --accept-source-agreements -d "$PWD\wzdl" 2>&1 | Tee-Object "$out\winget-dl.txt" | Out-Null
+  $f=Get-ChildItem "$PWD\wzdl" -Recurse -Filter '*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+  if($f){Copy-Item $f.FullName $exe;$ok=$true;Log "winget size=$((Get-Item $exe).Length)"}
 }
 Log ('final size '+((Get-Item $exe -ErrorAction SilentlyContinue).Length))
 $sh.MinimizeAll();Start-Sleep 2
 
 # --- run the NSIS wizard ---
-Start-Process $exe;Start-Sleep 18;Mouse;Shot 'p1-welcome';Log 'p1'
+if($ok){Start-Process $exe;Start-Sleep 18}
+else{
+  Log 'winget install interactive'
+  Start-Process 'winget' -ArgumentList 'install','--id','TimKosse.FileZilla.Client','-e','--version','3.72.1','--interactive','--source','winget','--accept-package-agreements','--accept-source-agreements'
+  $wz=WaitFor '*Setup*' 240;Log "wizardwait $wz"
+}
+Mouse;Shot 'p1-welcome';Log 'p1'
 $ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p2 next $ok";Start-Sleep 4;Mouse;Shot 'p2-license'
 $ok=(Pick 'I &Agree') -or (Pick 'I Agree');Log "p3 agree $ok";Start-Sleep 4;Mouse;Shot 'p3-components'
 $ok=(Pick '&Next >') -or (Pick 'Next >') -or (Pick '&Next') -or (Pick 'Next');Log "p4 next $ok";Start-Sleep 4;Mouse;Shot 'p4-location'
