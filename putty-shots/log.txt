@@ -1,0 +1,15 @@
+2026-12-02T11:54:59 size 3846144
+2026-12-02T11:55:18 p1
+2026-12-02T11:55:19 p2-dest next True
+2026-12-02T11:55:25 p3-features next True
+2026-12-02T11:55:30 p4-ready next False
+2026-12-02T11:55:36 install True
+2026-12-02T11:57:51 finishbtn False
+2026-12-02T11:57:54 done True
+2026-12-02T11:58:08 a0
+2026-12-02T11:58:09 host True
+2026-12-02T11:58:13 savedname True
+2026-12-02T11:58:15 save True
+2026-12-02T11:58:20 trans True
+2026-12-02T11:58:34 gen True
+2026-12-02T11:58:46 a4
