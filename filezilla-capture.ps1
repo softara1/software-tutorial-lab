@@ -10,15 +10,26 @@ function SetVal($name,$val){$all=[Windows.Automation.AutomationElement]::RootEle
 function WaitFor($name,$sec){$t=0;while($t -lt $sec){$all=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){try{if($e.Current.Name -like $name){return $true}}catch{}};Start-Sleep 3;$t+=3};return $false}
 function Keys($s){[System.Windows.Forms.SendKeys]::SendWait($s);Start-Sleep 2}
 
-# --- use the plain official installer committed in this repo (SHA-512 verified) ---
+# --- get the plain official installer: repo copy first, then signed CDN URL ---
 $exe="$PWD\FileZilla_3.72.1_win64-setup.exe"
 $ok=$false
 $expect='9af587dff5e09b80f10495b0c68b7a8bc8fb9748f1c9bd4b657e90622ec7fc49baa9590034ff290a0f027721553f8db7e0e16953adaf066f8966d1aeb0b59ccb'
-if(Test-Path $exe){
+function CheckExe(){
+  if(!(Test-Path $exe)){return $false}
+  $len=(Get-Item $exe).Length
+  if($len -lt 1000000){Log "exe too small $len";return $false}
   $h=(Get-FileHash $exe -Algorithm SHA512).Hash.ToLower()
-  Log "repo exe size=$((Get-Item $exe).Length) sha512=$h"
-  if($h -eq $expect){$ok=$true;Log 'sha512 OK'}else{Log 'sha512 MISMATCH'}
-}else{Log 'repo exe MISSING'}
+  Log "exe size=$len sha512=$h"
+  if($h -eq $expect){Log 'sha512 OK';return $true}
+  Log 'sha512 MISMATCH';return $false
+}
+$ok=CheckExe
+if(!$ok){
+  Remove-Item $exe -Force -ErrorAction SilentlyContinue
+  $signed='https://dl4.cdn.filezilla-project.org/client/FileZilla_3.72.1_win64-setup.exe?h=KGCIgiu1S--JF6RfsDWbUw&x=1796227573'
+  try{Invoke-WebRequest $signed -OutFile $exe -UseBasicParsing -UserAgent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' -MaximumRedirection 5 -TimeoutSec 180;Log 'iwr signed done'}catch{Log "iwr signed fail $($_.Exception.Message)"}
+  $ok=CheckExe
+}
 if(!$ok){Log 'FATAL no installer';exit 1}
 $sh.MinimizeAll();Start-Sleep 2
 
