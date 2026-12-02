@@ -1,0 +1,46 @@
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||797,720,227,48
+ControlType.Pane||295,720,356,48
+ControlType.Pane||0,720,1024,48
+ControlType.Pane||0,720,1024,48
+ControlType.Button|Start|250,720,45,48
+ControlType.Button|Search|297,728,220,32
+ControlType.Text|Search|334,734,42,19
+ControlType.Button|Task View|519,720,44,48
+ControlType.Button|File Explorer pinned|563,720,44,48
+ControlType.Button|Microsoft Edge pinned|607,720,44,48
+ControlType.Button|Terminal - 1 running window|651,720,44,48
+ControlType.Button|Select Setup Install Mode - 1 running window|695,720,44,48
+ControlType.Button|Show Hidden Icons|797,720,32,48
+ControlType.Button|Azure Arc|829,720,32,48
+ControlType.Image||837,736,16,16
+ControlType.Button|Network Network
+Internet access
+
+Ethernet 5
+No internet access|861,720,28,48
+ControlType.Button|Volume No audio device is installed|889,720,28,48
+ControlType.Button|Clock 6:30 AM
+?12/?2/?2026|917,720,67,48
+ControlType.Button|Notifications No new notifications (Do not disturb on)|984,720,28,48
+ControlType.Button|Show Desktop|1012,720,12,48
+ControlType.Window|Select Setup Install Mode|321,197,366,263
+ControlType.Image|MainInstructionIcon|339,238,32,32
+ControlType.Text|Select install mode|381,238,130,21
+ControlType.Text|Shotcut can be installed for all users (requires administrative privileges), or for you only.|381,274,288,30
+ControlType.Button|Install for all users (recommended)|381,319,288,41
+ControlType.Button|Install for me only|381,360,288,41
+ControlType.Button|Cancel|597,420,72,23
+ControlType.TitleBar|Select Setup Install Mode|329,205,350,23
+ControlType.MenuBar|System Menu Bar|329,205,22,22
+ControlType.MenuItem|System|329,205,22,22
+ControlType.Button|Close|646,198,34,30
+ControlType.MenuBar|System Menu Bar|329,205,22,22
+ControlType.MenuItem|System|329,205,22,22
+ControlType.Button|Close|646,198,34,30
+ControlType.MenuBar|System Menu Bar|329,205,22,22
+ControlType.MenuItem|System|329,205,22,22
+ControlType.Button|Close|646,198,34,30
+ControlType.MenuBar|System Menu Bar|329,205,22,22
+ControlType.MenuItem|System|329,205,22,22
+ControlType.Button|Close|646,198,34,30
