@@ -1,9 +1,13 @@
-2026-12-02T19:33:34 exe size=15140856 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
-2026-12-02T19:33:34 sha256 OK
-2026-12-02T19:33:44 after-launch wins:  | Installer Language | Program Manager
-2026-12-02T19:33:50 language closed=True
-2026-12-02T19:33:54 setup gone at i=0
-2026-12-02T19:33:55 advancedPages=0 setupWins=0
-2026-12-02T19:35:25 bbwin False
-2026-12-02T19:35:25 after-app wins:  | Program Manager
-2026-12-02T19:35:25 finished
+2026-12-02T19:46:00 exe size=15140856 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
+2026-12-02T19:46:00 sha256 OK
+2026-12-02T19:46:10 after-launch wins:  | Installer Language | Program Manager
+2026-12-02T19:46:13 lang invoke ok=True k=0
+2026-12-02T19:46:16 language closed=True
+2026-12-02T19:47:16 setup present=False
+2026-12-02T19:47:50 FATAL setup window never appeared
+2026-12-02T19:47:50 fatal wins:  | BleachBit 6.0.6.633 Setup | Program Manager
+2026-12-02T19:47:50 setup gone at i=0
+2026-12-02T19:47:50 advancedPages=0 setupWins=0
+2026-12-02T19:49:20 bbwin False
+2026-12-02T19:49:20 after-app wins:  | BleachBit 6.0.6.633 Setup | Program Manager
+2026-12-02T19:49:20 finished
