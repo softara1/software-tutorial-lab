@@ -64,12 +64,22 @@ while((Get-Date) -lt $deadline){
   $hx=[int]($r.Left+155);$hy=[int]($r.Top+40)
   $c0=HashCrop $hx $hy 300 200
   $adv=$false
-  for($k=0;$k -lt 3;$k++){
+  for($k=0;$k -lt 5;$k++){
     ClickAt $cx $cy;Start-Sleep 4
     if((ProcWin $Wt) -eq [IntPtr]::Zero){$adv=$true;break}
     $c1=HashCrop $hx $hy 300 200
     if($c1 -ne $c0){$adv=$true;break}
     Log "click no-effect n=$n k=$k"
+    if($k -eq 1){
+      Front $hw
+      ClickAt ([int]($r.Left+29)) ([int]($r.Top+300));Log 'license radio click at +29,+300'
+      Start-Sleep 2
+    }
+    if($k -eq 3){
+      Front $hw
+      [System.Windows.Forms.SendKeys]::SendWait('%a');Log 'alt+a accept sent'
+      Start-Sleep 2
+    }
   }
   if($adv){Log "advanced n=$n"}else{Log "stuck n=$n sleeping";Start-Sleep 30}
   $n++
