@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<cleaner id="ajunkdemo">
+  <label>AJunk demo</label>
+  <description>Sample junk files for demonstration</description>
+  <option id="tempfiles">
+    <label>Temporary files</label>
+    <description>Delete the temporary files</description>
+    <action command="delete" search="walk.files" path="%TEMP%\bbjunk"/>
+  </option>
+</cleaner>

@@ -1,18 +1,21 @@
-2026-12-03T14:15:43 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T14:15:56 expand done
-2026-12-03T14:15:56 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T14:16:07 bbwin True t=9
-2026-12-03T14:16:19 rect L=86 T=10 R=938 B=709
-2026-12-03T14:16:23 a0-main
-2026-12-03T14:16:28 tick changed=True
-2026-12-03T14:16:30 a1-checked
-2026-12-03T14:16:31 preview clicked
-2026-12-03T14:16:55 preview done=True t=24
-2026-12-03T14:17:02 a2-preview
-2026-12-03T14:17:03 menu retry
-2026-12-03T14:17:06 menu opened=False
-2026-12-03T14:17:08 a3-menu
-2026-12-03T14:17:24 pref win=0
-2026-12-03T14:17:24 win4: bleachbit :: BleachBit
-2026-12-03T14:17:24 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-03T14:17:26 finished
+2026-12-03T14:31:14 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T14:31:23 expand done
+2026-12-03T14:31:23 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T14:31:26 junk seeded
+2026-12-03T14:31:26 cleaner xml -> C:\Users\runneradmin\AppData\Roaming\BleachBit\cleaners
+2026-12-03T14:31:26 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\cleaners
+2026-12-03T14:31:26 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\settings\cleaners
+2026-12-03T14:31:46 bbwin True t=18
+2026-12-03T14:31:58 rect L=86 T=10 R=938 B=709
+2026-12-03T14:32:02 a0-main
+2026-12-03T14:32:07 tick changed=True
+2026-12-03T14:32:09 a1-checked
+2026-12-03T14:32:11 preview clicked
+2026-12-03T14:32:35 preview done=True t=24
+2026-12-03T14:32:41 a2-preview
+2026-12-03T14:32:42 menu opened=True
+2026-12-03T14:32:44 a3-menu
+2026-12-03T14:33:00 pref win=0
+2026-12-03T14:33:01 win4: bleachbit :: Browse for Folder
+2026-12-03T14:33:01 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T14:33:03 finished
