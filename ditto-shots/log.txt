@@ -1,0 +1,36 @@
+desktop icons hidden
+2026-12-03T08:54:51 iwr done
+2026-12-03T08:54:51 sha256=fc354f1e9b9d2984099d4da93b4c569866dfe9bf1f590c1313e85e07f41224d3
+2026-12-03T08:54:51 size=5773896
+2026-12-03T08:54:56 lang handle=197298 t=3
+2026-12-03T08:55:00 p0-language window-only
+2026-12-03T08:55:04 lang ENTER sent
+2026-12-03T08:55:04 wizard handle=328370 t=0
+2026-12-03T08:55:04 winW: DittoSetup_3_25_113_0.tmp :: Setup - Ditto 3.25.113.0
+2026-12-03T08:55:04 winW: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T08:55:07 shot p1 rect=206,124,818,595
+2026-12-03T08:55:13 alt-n adv=True
+2026-12-03T08:55:16 shot p2 rect=206,124,818,595
+2026-12-03T08:55:21 alt-n adv=True
+2026-12-03T08:55:24 shot p3 rect=206,124,818,595
+2026-12-03T08:55:24 installed marker present
+2026-12-03T08:55:31 finish closed
+2026-12-03T08:55:31 install loop done n=2
+2026-12-03T08:55:31 win2: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T08:55:31 ditto exe=C:\Program Files\Ditto\Ditto.exe exists=True
+2026-12-03T08:55:31 ditto proc=True t=0
+2026-12-03T08:55:40 a1-tray
+2026-12-03T08:55:47 a1b-tray-open
+2026-12-03T08:55:55 clipboard seeded
+2026-12-03T08:55:58 notepad=131702
+2026-12-03T08:56:00 ditto menu=262794 t=2
+2026-12-03T08:56:00 win3: notepad :: Untitled - Notepad
+2026-12-03T08:56:00 win3: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T08:56:04 a2-menu cropped
+2026-12-03T08:56:09 a3-search cropped
+2026-12-03T08:56:23 a4-context cropped
+2026-12-03T08:56:29 a4b-submenu cropped
+2026-12-03T08:56:44 a5-pasted cropped
+2026-12-03T08:56:44 win4: notepad :: *Untitled - Notepad
+2026-12-03T08:56:44 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T08:56:44 finished
