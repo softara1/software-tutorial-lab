@@ -58,10 +58,15 @@ if(!(Test-Path $exe)){Log 'FATAL no installer';exit 1}
 $h=(Get-FileHash $exe -Algorithm SHA256).Hash.ToLower();Log "sha256=$h"
 if($h -ne $expect){Log 'FATAL sha256 MISMATCH';exit 1}
 Log 'silent install start'
-Start-Process $exe -ArgumentList '/S' -Wait
-Log 'silent install done'
+$p=Start-Process $exe -ArgumentList '/S' -PassThru
+try{Wait-Process -Id $p.Id -Timeout 90 -ErrorAction Stop}catch{Log 'launcher wait timeout'}
+Log 'launcher exited; polling for bleachbit.exe'
 $bbinst=$null
-foreach($c in @("${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe","${env:ProgramFiles}\BleachBit\bleachbit.exe","$env:LOCALAPPDATA\BleachBit\bleachbit.exe")){if(Test-Path $c){$bbinst=$c;break}}
+for($i=0;$i -lt 75 -and !$bbinst;$i++){
+  Start-Sleep 2
+  foreach($c in @("${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe","${env:ProgramFiles}\BleachBit\bleachbit.exe","$env:LOCALAPPDATA\BleachBit\bleachbit.exe")){if(Test-Path $c){$bbinst=$c;break}}
+}
+Log "poll done bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';Get-ChildItem "${env:ProgramFiles(x86)}","$env:ProgramFiles" -Filter bleachbit* -ErrorAction SilentlyContinue | ForEach-Object {Log "cand: $($_.FullName)"};exit 1}
 Log "bbinst=$bbinst"
 
