@@ -86,11 +86,16 @@ Mouse;Shot 'a0-main';Log 'a0-main'
 $c=P 70 199;ClickAt $c[0] $c[1]
 Start-Sleep 1
 $c=P 232 199
-$cb0=HashCrop ($c[0]-8) ($c[1]-7) 16 16
-ClickAt $c[0] $c[1]
+$cbx=$c[0];$cby=$c[1]
+$cb0=HashCrop ($cbx-8) ($cby-7) 16 16
+ClickAt $cbx $cby
 Start-Sleep 1
-$cb1=HashCrop ($c[0]-8) ($c[1]-7) 16 16
-if($cb1 -eq $cb0){Log 'tick retry';ClickAt $c[0] $c[1];Start-Sleep 1;$cb1=HashCrop ($c[0]-8) ($c[1]-7) 16 16}
+$cb1=HashCrop ($cbx-8) ($cby-7) 16 16
+if($cb1 -eq $cb0){Log 'tick retry';ClickAt $cbx $cby;Start-Sleep 1}
+# 'Enable Deep scan' confirmation modal for the protected option: click its red 'Enable anyway' button (dialog centered on the window; harmless if absent)
+$c2=P 636 372;ClickAt $c2[0] $c2[1];Start-Sleep 2
+$cb1=HashCrop ($cbx-8) ($cby-7) 16 16
+if($cb1 -eq $cb0){Log 'modal retry';ClickAt $cbx $cby;Start-Sleep 1;$c2=P 636 372;ClickAt $c2[0] $c2[1];Start-Sleep 2;$cb1=HashCrop ($cbx-8) ($cby-7) 16 16}
 Log "tick changed=$($cb1 -ne $cb0)"
 Mouse;Shot 'a1-checked';Log 'a1-checked'
 
