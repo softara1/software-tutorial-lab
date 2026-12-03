@@ -1,21 +1,28 @@
-2026-12-03T14:31:14 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T14:31:23 expand done
-2026-12-03T14:31:23 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T14:31:26 junk seeded
-2026-12-03T14:31:26 cleaner xml -> C:\Users\runneradmin\AppData\Roaming\BleachBit\cleaners
-2026-12-03T14:31:26 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\cleaners
-2026-12-03T14:31:26 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\settings\cleaners
-2026-12-03T14:31:46 bbwin True t=18
-2026-12-03T14:31:58 rect L=86 T=10 R=938 B=709
-2026-12-03T14:32:02 a0-main
-2026-12-03T14:32:07 tick changed=True
-2026-12-03T14:32:09 a1-checked
-2026-12-03T14:32:11 preview clicked
-2026-12-03T14:32:35 preview done=True t=24
-2026-12-03T14:32:41 a2-preview
-2026-12-03T14:32:42 menu opened=True
-2026-12-03T14:32:44 a3-menu
-2026-12-03T14:33:00 pref win=0
-2026-12-03T14:33:01 win4: bleachbit :: Browse for Folder
-2026-12-03T14:33:01 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-03T14:33:03 finished
+2026-12-03T14:44:37 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T14:44:43 expand done
+2026-12-03T14:44:43 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T14:44:44 junk seeded
+2026-12-03T14:44:44 cleaner xml -> C:\Users\runneradmin\AppData\Roaming\BleachBit\cleaners
+2026-12-03T14:44:44 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\cleaners
+2026-12-03T14:44:44 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\settings\cleaners
+2026-12-03T14:44:44 version: BleachBit version 6.0.6
+Copyright (C) 2008-2026 Andrew Ziem.  All rights reserved.
+License GPLv3+: GNU GPL version 3 or later <https://www.gnu.org/licenses/gpl-3.0.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+2026-12-03T14:44:45 cleaners count=290 ajunk=False
+2026-12-03T14:44:45 console preview head: bleachbit_console.exe : Failed to clean | At D:\a\software-tutorial-lab\software-tutorial-lab\bleachbit-capture.ps1:79 char:7 | +   $pv=& $con --preview ajunkdemo.tempfiles 2>&1 | Out-String
+2026-12-03T14:44:53 bbwin True t=6
+2026-12-03T14:45:05 rect L=86 T=10 R=938 B=709
+2026-12-03T14:45:09 a0-main
+2026-12-03T14:45:14 tick changed=True
+2026-12-03T14:45:16 a1-checked
+2026-12-03T14:45:18 preview clicked
+2026-12-03T14:45:42 preview done=True t=24
+2026-12-03T14:45:48 a2-preview
+2026-12-03T14:45:49 menu opened=True
+2026-12-03T14:45:51 a3-menu
+2026-12-03T14:46:08 pref win=0
+2026-12-03T14:46:08 win4: bleachbit :: BleachBit
+2026-12-03T14:46:08 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T14:46:10 finished
