@@ -51,6 +51,26 @@ if(!$bbinst){
 Log "bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
 
+# --- seed demo junk + custom cleaner so the preview has real results ---
+$junk="$env:TEMP\bbjunk";New-Item -ItemType Directory -Force $junk|Out-Null
+$buf=New-Object byte[] 262144;(New-Object Random).NextBytes($buf)
+for($i=0;$i -lt 200;$i++){[IO.File]::WriteAllBytes("$junk\temp$i.tmp",$buf)}
+Log 'junk seeded'
+$xml=@'
+<?xml version="1.0" encoding="UTF-8"?>
+<cleaner id="ajunkdemo">
+  <label>AJunk demo</label>
+  <description>Sample junk files for demonstration</description>
+  <option id="tempfiles">
+    <label>Temporary files</label>
+    <description>Delete the temporary files</description>
+    <action command="delete" search="walk.files" path="%TEMP%\bbjunk"/>
+  </option>
+</cleaner>
+'@
+$cdirs=@("$env:APPDATA\BleachBit\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\settings\cleaners")
+foreach($d in $cdirs){try{New-Item -ItemType Directory -Force $d|Out-Null;Set-Content "$d\ajunkdemo.xml" $xml -Encoding UTF8;Log "cleaner xml -> $d"}catch{Log "xml fail $d"}}
+
 # --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $bbinst
@@ -68,10 +88,10 @@ function P($dx,$dy){$rr=RectOf $script:bh;if(!$rr){Log 'FATAL no window rect';ex
 $c=P 514 347;ClickAt $c[0] $c[1]
 Mouse;Shot 'a0-main';Log 'a0-main'
 
-# --- a1: select 'Temporary files' row (description pane), then tick its checkbox ---
-$c=P 77 220;ClickAt $c[0] $c[1]
+# --- a1: select 'Temporary files' under 'AJunk demo' (first section), then tick it ---
+$c=P 70 84;ClickAt $c[0] $c[1]
 Start-Sleep 1
-$c=P 232 220
+$c=P 232 84
 $cb0=HashCrop ($c[0]-8) ($c[1]-7) 16 16
 ClickAt $c[0] $c[1]
 Start-Sleep 1
@@ -99,7 +119,7 @@ Front $bh
 Mouse;Shot 'a2-preview';Log 'a2-preview'
 
 # --- a3: app menu (hamburger) ---
-$c=P 597 22
+$c=P 649 24
 $m0=HashCrop ($c[0]-60) ($c[1]+15) 300 300
 ClickAt $c[0] $c[1]
 $m1=HashCrop ($c[0]-60) ($c[1]+15) 300 300
