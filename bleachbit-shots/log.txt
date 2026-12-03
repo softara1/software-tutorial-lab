@@ -1,17 +1,17 @@
-2026-12-03T15:27:31 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T15:27:42 expand done
-2026-12-03T15:27:42 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T15:27:43 thumbs seeded
-2026-12-03T15:27:54 bbwin True t=9
-2026-12-03T15:28:06 rect L=86 T=10 R=938 B=709
-2026-12-03T15:28:09 security warning OK clicked
-2026-12-03T15:28:11 a0-main
-2026-12-03T15:28:16 tick changed=True
-2026-12-03T15:28:18 a1-checked
-2026-12-03T15:28:20 preview clicked
-2026-12-03T15:28:44 preview done=True t=24
-2026-12-03T15:28:50 a2-preview
-2026-12-03T15:28:52 menu opened=True
-2026-12-03T15:28:54 a3-menu
-2026-12-03T15:29:05 a4-prefs
-2026-12-03T15:29:06 finished
+2026-12-03T15:44:00 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T15:44:07 expand done
+2026-12-03T15:44:07 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T15:44:07 thumbs seeded
+2026-12-03T15:44:18 bbwin True t=9
+2026-12-03T15:44:31 rect L=86 T=10 R=938 B=709
+2026-12-03T15:44:34 security warning OK clicked
+2026-12-03T15:44:36 a0-main
+2026-12-03T15:44:41 tick changed=True
+2026-12-03T15:44:43 a1-checked
+2026-12-03T15:44:45 preview clicked
+2026-12-03T15:45:09 preview done=True t=24
+2026-12-03T15:45:15 a2-preview
+2026-12-03T15:45:16 menu opened=True
+2026-12-03T15:45:19 a3-menu
+2026-12-03T15:45:29 a4-prefs
+2026-12-03T15:45:30 finished
