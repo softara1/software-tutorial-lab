@@ -1,0 +1,22 @@
+name: ditto-capture
+on:
+  push:
+    paths: ['ditto-capture.ps1', '.github/workflows/ditto-capture.yml']
+  workflow_dispatch:
+permissions: contents: write
+jobs:
+  capture:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run capture
+        shell: pwsh
+        run: ./ditto-capture.ps1
+      - name: Commit shots
+        shell: pwsh
+        run: |
+          git config user.name "capture-bot"
+          git config user.email "bot@localhost"
+          git add ditto-shots
+          git commit -m "ditto shots $(Get-Date -Format yyyyMMdd-HHmmss)" || echo "nothing to commit"
+          git push
