@@ -24,6 +24,32 @@ function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindo
 function RectOf($h){$r=New-Object U32+RECT;$hr=[U32]::DwmGetWindowAttribute($h,9,[ref]$r,[Runtime.InteropServices.Marshal]::SizeOf([type][U32+RECT]));if($hr -eq 0 -and $r.Right -gt $r.Left){return $r};$r2=New-Object U32+RECT;$ok=[U32]::GetWindowRect($h,[ref]$r2);if($ok -and $r2.Right -gt $r2.Left){return $r2};return $null}
 function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 
+function Dismiss-DeepScanModal {
+  # find the red 'Enable anyway' button of the Deep scan confirmation modal by color and click its center
+  $b=New-Object Drawing.Bitmap 1024,768
+  $g=[Drawing.Graphics]::FromImage($b)
+  $g.CopyFromScreen(0,0,0,0,(New-Object Drawing.Size(1024,768)))
+  $sx=0;$sy=0;$n=0
+  for($yy=340;$yy -lt 520;$yy+=4){for($xx=150;$xx -lt 1000;$xx+=4){$p=$b.GetPixel($xx,$yy);if($p.R -gt 170 -and $p.G -lt 100 -and $p.B -lt 100){$sx+=$xx;$sy+=$yy;$n++}}}
+  $g.Dispose();$b.Dispose()
+  if($n -gt 20){
+    $cx=[int]($sx/$n);$cy=[int]($sy/$n)
+    Log "deep-scan modal red button at $cx,$cy (n=$n)"
+    ClickAt $cx $cy;Start-Sleep 2
+    return $true
+  }
+  return $false
+}
+function IsTicked($x,$y){
+  $b=New-Object Drawing.Bitmap 16,16
+  $g=[Drawing.Graphics]::FromImage($b)
+  $g.CopyFromScreen($x-8,$y-7,0,0,(New-Object Drawing.Size(16,16)))
+  $n=0
+  for($yy=0;$yy -lt 16;$yy++){for($xx=0;$xx -lt 16;$xx++){$p=$b.GetPixel($xx,$yy);if($p.B -gt 150 -and $p.R -lt 130 -and $p.G -gt 60){$n++}}}
+  $g.Dispose();$b.Dispose()
+  return $n
+}
+
 # --- get BleachBit: portable zip first (no installer/UAC issues), installer fallback ---
 $bbinst=$null
 $zip="$PWD\BleachBit-6.0.6-portable.zip"
@@ -87,16 +113,12 @@ $c=P 70 199;ClickAt $c[0] $c[1]
 Start-Sleep 1
 $c=P 232 199
 $cbx=$c[0];$cby=$c[1]
-$cb0=HashCrop ($cbx-8) ($cby-7) 16 16
 ClickAt $cbx $cby
-Start-Sleep 1
-$cb1=HashCrop ($cbx-8) ($cby-7) 16 16
-if($cb1 -eq $cb0){Log 'tick retry';ClickAt $cbx $cby;Start-Sleep 1}
-# 'Enable Deep scan' confirmation modal for the protected option: click its red 'Enable anyway' button (dialog centered on the window; harmless if absent)
-$c2=P 636 372;ClickAt $c2[0] $c2[1];Start-Sleep 2
-$cb1=HashCrop ($cbx-8) ($cby-7) 16 16
-if($cb1 -eq $cb0){Log 'modal retry';ClickAt $cbx $cby;Start-Sleep 1;$c2=P 636 372;ClickAt $c2[0] $c2[1];Start-Sleep 2;$cb1=HashCrop ($cbx-8) ($cby-7) 16 16}
-Log "tick changed=$($cb1 -ne $cb0)"
+Start-Sleep 2
+$null=Dismiss-DeepScanModal
+$tb=IsTicked $cbx $cby
+Log "tick blue=$tb"
+if($tb -lt 60){Log 'tick retry';ClickAt $cbx $cby;Start-Sleep 2;$null=Dismiss-DeepScanModal;$tb=IsTicked $cbx $cby;Log "tick2 blue=$tb"}
 Mouse;Shot 'a1-checked';Log 'a1-checked'
 
 # --- a2: Preview ---
@@ -104,6 +126,10 @@ $c=P 259 42;$rpx=$c[0];$rpy=$c[1]
 $rp0=HashCrop $rpx $rpy 500 560
 $c=P 44 23;ClickAt $c[0] $c[1]
 Log 'preview clicked'
+Start-Sleep 4
+$null=Dismiss-DeepScanModal
+Start-Sleep 2
+$null=Dismiss-DeepScanModal
 $prev='';$done=$false;$t=0
 while($t -lt 420){
   Start-Sleep 8;$t+=8
@@ -118,6 +144,7 @@ Front $bh
 Mouse;Shot 'a2-preview';Log 'a2-preview'
 
 # --- a3: app menu (hamburger) ---
+$null=Dismiss-DeepScanModal
 $c=P 649 24
 $m0=HashCrop ($c[0]-60) ($c[1]+15) 300 300
 ClickAt $c[0] $c[1]
