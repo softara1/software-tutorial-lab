@@ -3,7 +3,8 @@ on:
   push:
     paths: ['ditto-capture.ps1', '.github/workflows/ditto-capture.yml']
   workflow_dispatch:
-permissions: contents: write
+permissions:
+  contents: write
 jobs:
   capture:
     runs-on: windows-latest
