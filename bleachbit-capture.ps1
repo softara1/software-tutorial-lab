@@ -105,6 +105,9 @@ function P($dx,$dy){$rr=RectOf $script:bh;if(!$rr){Log 'FATAL no window rect';ex
 
 # dismiss first-run hint by clicking empty right pane
 $c=P 514 347;ClickAt $c[0] $c[1]
+# accept the 'new/changed cleaner files' security warning (OK button) if shown; harmless otherwise
+$c=P 564 574;ClickAt $c[0] $c[1]
+Log 'security warning OK clicked'
 Mouse;Shot 'a0-main';Log 'a0-main'
 
 # --- a1: select 'Temporary files' under 'AJunk demo' (first section), then tick it ---
