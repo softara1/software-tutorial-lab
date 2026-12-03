@@ -31,6 +31,7 @@ if(!(Test-Path $zip)){try{Invoke-WebRequest 'https://download.bleachbit.org/Blea
 if(Test-Path $zip){
   $zh=(Get-FileHash $zip -Algorithm SHA256).Hash.ToLower();Log "zip sha256=$zh"
   $dst="$PWD\bb-portable"
+  Remove-Item $dst -Recurse -Force -ErrorAction SilentlyContinue
   try{Expand-Archive $zip -DestinationPath $dst -Force;Log 'expand done'}catch{Log "expand fail $($_.Exception.Message)"}
   $f=Get-ChildItem $dst -Recurse -Filter bleachbit.exe -ErrorAction SilentlyContinue | Select-Object -First 1
   if($f){$bbinst=$f.FullName}
