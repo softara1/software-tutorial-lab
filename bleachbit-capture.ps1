@@ -51,44 +51,10 @@ if(!$bbinst){
 Log "bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
 
-# --- seed demo junk + custom cleaner so the preview has real results ---
-$junk="$env:TEMP\bbjunk";New-Item -ItemType Directory -Force $junk|Out-Null
-$buf=New-Object byte[] 262144;(New-Object Random).NextBytes($buf)
-for($i=0;$i -lt 200;$i++){[IO.File]::WriteAllBytes("$junk\temp$i.tmp",$buf)}
-Log 'junk seeded'
-$xml=@'
-<?xml version="1.0" encoding="UTF-8"?>
-<cleaner id="ajunkdemo">
-  <label>AJunk demo</label>
-  <description>Sample junk files for demonstration</description>
-  <option id="tempfiles">
-    <label>Temporary files</label>
-    <description>Delete the temporary files</description>
-    <action command="delete" search="walk.files" path="%TEMP%\bbjunk"/>
-  </option>
-</cleaner>
-'@
-$cdirs=@("$env:APPDATA\BleachBit\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\settings\cleaners")
-foreach($d in $cdirs){try{New-Item -ItemType Directory -Force $d|Out-Null;Set-Content "$d\ajunkdemo.xml" $xml -Encoding UTF8;Log "cleaner xml -> $d"}catch{Log "xml fail $d"}}
-
-$con=Join-Path (Split-Path $bbinst) 'bleachbit_console.exe'
-if(Test-Path $con){
-  $ver=& $con --version 2>&1 | Out-String;Log "version: $($ver.Trim())"
-  $lst=& $con --list-cleaners 2>&1 | Out-String
-  Log ("cleaners count=" + (($lst -split "`n").Count) + " ajunk=" + ($lst -match 'ajunk'))
-  $pv=& $con --preview ajunkdemo.tempfiles 2>&1 | Out-String
-  Log "console preview head: $(($pv -split "`n" | Select-Object -First 3) -join ' | ')"
-}else{Log 'no console exe'}
-
-# --- warm launch to discover the real options dir, then re-drop cleaner XML there ---
-Start-Process $bbinst
-Start-Sleep 15
-Get-Process bleachbit -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-Start-Sleep 3
-$inis=Get-ChildItem "$env:APPDATA\BleachBit","$env:LOCALAPPDATA\BleachBit","$PWD\bb-portable" -Recurse -Filter bleachbit.ini -ErrorAction SilentlyContinue
-foreach($f in $inis){Log "ini: $($f.FullName)"}
-foreach($f in $inis){$cd=Join-Path (Split-Path $f.FullName) 'cleaners';New-Item -ItemType Directory -Force $cd|Out-Null;Set-Content "$cd\ajunkdemo.xml" $xml -Encoding UTF8;Log "xml2 -> $cd"}
-if(Test-Path $con){$lst2=& $con --list-cleaners 2>&1 | Out-String;Log ("recheck ajunk=" + ($lst2 -match 'ajunk'))}
+# --- seed real Thumbs.db files so Deep scan preview has real results ---
+$buf=New-Object byte[] 102400;(New-Object Random).NextBytes($buf)
+foreach($d in @("C:\bbjunk-a","C:\bbjunk-b","$env:TEMP\bbjunk")){for($i=0;$i -lt 27;$i++){$sd=New-Item -ItemType Directory -Force "$d\sub$i";[IO.File]::WriteAllBytes("$sd\Thumbs.db",$buf)}}
+Log 'thumbs seeded'
 
 # --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
 $sh.MinimizeAll();Start-Sleep 2
@@ -110,10 +76,10 @@ $c=P 564 574;ClickAt $c[0] $c[1]
 Log 'security warning OK clicked'
 Mouse;Shot 'a0-main';Log 'a0-main'
 
-# --- a1: select 'Temporary files' under 'AJunk demo' (first section), then tick it ---
-$c=P 70 84;ClickAt $c[0] $c[1]
+# --- a1: select 'Thumbs.db' under 'Deep scan' (not protected), then tick it ---
+$c=P 70 199;ClickAt $c[0] $c[1]
 Start-Sleep 1
-$c=P 232 84
+$c=P 232 199
 $cb0=HashCrop ($c[0]-8) ($c[1]-7) 16 16
 ClickAt $c[0] $c[1]
 Start-Sleep 1
@@ -128,7 +94,7 @@ $rp0=HashCrop $rpx $rpy 500 560
 $c=P 44 23;ClickAt $c[0] $c[1]
 Log 'preview clicked'
 $prev='';$done=$false;$t=0
-while($t -lt 200){
+while($t -lt 420){
   Start-Sleep 8;$t+=8
   $h=HashCrop $rpx $rpy 500 560
   if($h -ne $rp0 -and $h -eq $prev){$done=$true;break}
