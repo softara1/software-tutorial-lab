@@ -18,98 +18,125 @@ function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.
 function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
 function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Point(1000,740)}
 function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 2}
-function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 function ProcWin($titlePat){$p=Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -like $titlePat} | Select-Object -First 1;if($p){return $p.MainWindowHandle};return [IntPtr]::Zero}
 function RectOf($h){$r=New-Object U32+RECT;$null=[U32]::GetWindowRect($h,[ref]$r);return $r}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
+function UiaInvoke($hwnd,$ctype,$namePat){
+  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
+    foreach($e in $all){if($e.Current.ControlType -eq $ctype -and $e.Current.Name -like $namePat){
+      $p=$null
+      if($e.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern,[ref]$p)){$p.Invoke();return $true}
+    }}
+  }catch{Log "uia err $namePat $($_.Exception.Message)"}
+  return $false}
+function UiaToggle($hwnd,$namePat){
+  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
+    foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::CheckBox -and $e.Current.Name -like $namePat){
+      $p=$null
+      if($e.TryGetCurrentPattern([Windows.Automation.TogglePattern]::Pattern,[ref]$p)){$p.Toggle();return $true}
+    }}
+  }catch{Log "uia tgl err"}
+  return $false}
+function UiaSelect($hwnd,$namePat){
+  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
+    foreach($e in $all){if($e.Current.Name -like $namePat){
+      $p=$null
+      if($e.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$p)){$p.Select();return $true}
+    }}
+  }catch{Log "uia sel err"}
+  return $false}
+function UiaNames($hwnd){try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd);$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);$i=0;foreach($e in $all){if($e.Current.Name -and $i -lt 60){Log "uia: $($e.Current.ControlType.ProgrammaticName) :: $($e.Current.Name)";$i++}}}catch{Log 'uia dump err'}}
+
+# --- install silently ---
 $exe="$PWD\BleachBit-6.0.6-setup.exe"
 $expect='a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4'
-if(!(Test-Path $exe)){try{Invoke-WebRequest 'https://download.bleachbit.org/BleachBit-6.0.6-setup.exe' -OutFile $exe -UseBasicParsing -UserAgent 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36' -MaximumRedirection 5 -TimeoutSec 300;Log 'iwr done'}catch{Log "iwr fail $($_.Exception.Message)"}}
+if(!(Test-Path $exe)){try{Invoke-WebRequest 'https://download.bleachbit.org/BleachBit-6.0.6-setup.exe' -OutFile $exe -UseBasicParsing -UserAgent 'Mozilla/5.0' -MaximumRedirection 5 -TimeoutSec 300;Log 'iwr done'}catch{Log "iwr fail $($_.Exception.Message)"}}
 if(!(Test-Path $exe)){Log 'FATAL no installer';exit 1}
 $h=(Get-FileHash $exe -Algorithm SHA256).Hash.ToLower();Log "sha256=$h"
 if($h -ne $expect){Log 'FATAL sha256 MISMATCH';exit 1}
+Log 'silent install start'
+Start-Process $exe -ArgumentList '/S' -Wait
+Log 'silent install done'
+$bbinst=$null
+foreach($c in @("${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe","${env:ProgramFiles}\BleachBit\bleachbit.exe","$env:LOCALAPPDATA\BleachBit\bleachbit.exe")){if(Test-Path $c){$bbinst=$c;break}}
+if(!$bbinst){Log 'FATAL bleachbit.exe not found';Get-ChildItem "${env:ProgramFiles(x86)}","$env:ProgramFiles" -Filter bleachbit* -ErrorAction SilentlyContinue | ForEach-Object {Log "cand: $($_.FullName)"};exit 1}
+Log "bbinst=$bbinst"
+
+# --- launch app ---
 $sh.MinimizeAll();Start-Sleep 2
-$Wt='*BleachBit*Setup*'
-Start-Process $exe
-$t=0;while($t -lt 60){if((ProcWin 'Installer Language') -ne [IntPtr]::Zero -or (ProcWin $Wt) -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
-Start-Sleep 4
-Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"}
-$lh=ProcWin 'Installer Language'
-if($lh -ne [IntPtr]::Zero){
-  Front $lh;Mouse;Shot 'p0-language'
-  $okI=$false
-  try{$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children,[Windows.Automation.Condition]::TrueCondition);foreach($e in $kids){if($e.Current.Name -eq 'Installer Language'){$all=$e.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($b in $all){if($b.Current.Name -eq 'OK' -and $b.Current.ControlType -eq [Windows.Automation.ControlType]::Button){$b.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke();$okI=$true;break}};break}}}catch{Log "lang uia err"}
-  Log "lang uia ok=$okI"
-  if(!$okI){Front $lh;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Log 'lang enter sent'}
-  Start-Sleep 3
-}
-$t=0;while($t -lt 300){if((ProcWin $Wt) -ne [IntPtr]::Zero){break};if(($t % 30) -eq 0){Log "waiting setup t=$t"};Start-Sleep 3;$t+=3}
-$h0w=ProcWin $Wt;Log "setup handle=$h0w t=$t"
-if($h0w -eq [IntPtr]::Zero){Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win2: $($_.ProcessName) :: $($_.MainWindowTitle)"}}
-$bbinst="${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe"
-$names=@('p1','p2','p3','p4','p5','p6','p7','p8')
-$deadline=(Get-Date).AddMinutes(12);$n=0
-while((Get-Date) -lt $deadline){
-  $hw=ProcWin $Wt
-  if($hw -eq [IntPtr]::Zero){Log "setup gone n=$n";break}
-  Front $hw
-  $r=RectOf $hw
-  if($n -lt 8){Mouse;Shot $names[$n];Log "shot $($names[$n]) rect=$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"}
-  $cx=[int]($r.Right-141);$cy=[int]($r.Bottom-23)
-  if(Test-Path $bbinst){
-    Log "installed file present n=$n - finish clicking"
-    for($k=0;$k -lt 10;$k++){ClickAt $cx $cy;Start-Sleep 8;if((ProcWin $Wt) -eq [IntPtr]::Zero){Log "finish closed k=$k";break};Log "finish wait k=$k"}
-    break
-  }
-  $hx=[int]($r.Left+155);$hy=[int]($r.Top+40)
-  $c0=HashCrop $hx $hy 300 200
-  $adv=$false
-  for($k=0;$k -lt 5;$k++){
-    ClickAt $cx $cy;Start-Sleep 4
-    if((ProcWin $Wt) -eq [IntPtr]::Zero){$adv=$true;break}
-    $c1=HashCrop $hx $hy 300 200
-    if($c1 -ne $c0){$adv=$true;break}
-    Log "click no-effect n=$n k=$k"
-    if($k -eq 1){
-      Front $hw
-      ClickAt ([int]($r.Left+29)) ([int]($r.Top+300));Log 'license radio click at +29,+300'
-      Start-Sleep 2
-    }
-    if($k -eq 3){
-      Front $hw
-      [System.Windows.Forms.SendKeys]::SendWait('%a');Log 'alt+a accept sent'
-      Start-Sleep 2
-    }
-  }
-  if($adv){Log "advanced n=$n"}else{Log "stuck n=$n sleeping";Start-Sleep 30}
-  $n++
-}
-Log "pages=$n setupGone=$((ProcWin $Wt) -eq [IntPtr]::Zero)"
+Start-Process $bbinst
 $A=$false;$bh=[IntPtr]::Zero;$t=0
-while($t -lt 120){$p=Get-Process bleachbit -ErrorAction SilentlyContinue | Select-Object -First 1;if($p -and $p.MainWindowHandle -ne [IntPtr]::Zero){$bh=$p.MainWindowHandle;$A=$true;break};Start-Sleep 3;$t+=3}
+while($t -lt 180){$p=Get-Process bleachbit -ErrorAction SilentlyContinue | Select-Object -First 1;if($p -and $p.MainWindowHandle -ne [IntPtr]::Zero){$bh=$p.MainWindowHandle;$A=$true;break};Start-Sleep 3;$t+=3}
 Log "bbwin $A t=$t"
-if(!$A){
-  if(Test-Path $bbinst){Log "launch $bbinst";Start-Process $bbinst;$t=0;while($t -lt 120){$p=Get-Process bleachbit -ErrorAction SilentlyContinue | Select-Object -First 1;if($p -and $p.MainWindowHandle -ne [IntPtr]::Zero){$bh=$p.MainWindowHandle;$A=$true;break};Start-Sleep 3;$t+=3};Log "bbwin2 $A"}
+if(!$A){Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"};exit 1}
+Start-Sleep 10
+# dismiss any first-run/update dialogs
+for($k=0;$k -lt 3;$k++){
+  $d=ProcWin '*BleachBit*'
+  $esc=[Windows.Automation.SendKeys]
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 2
 }
-Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win3: $($_.ProcessName) :: $($_.MainWindowTitle)"}
-if($A){
-  Start-Sleep 6;Front $bh
-  Mouse;Shot 'a0-main';Log 'a0'
-  $r=RectOf $bh
-  $tgl=$false
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($bh);$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::CheckBox -and $e.Current.Name -like 'Temporary*'){$e.GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern).Toggle();$tgl=$true;break}}}catch{Log "tgl uia err"}
-  Log "toggle temp $tgl"
-  if(!$tgl){ClickAt ([int]($r.Left+45)) ([int]($r.Top+170));Log 'toggle fallback click'}
-  Start-Sleep 2;Mouse;Shot 'a1-checked';Log 'a1'
-  $cl=$false
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($bh);$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $e.Current.Name -eq 'Clean'){$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke();$cl=$true;break}}}catch{Log "clean uia err"}
-  Log "clean btn $cl"
-  if(!$cl){ClickAt ([int]($r.Left+110)) ([int]($r.Top+45));Log 'clean fallback click'}
-  Start-Sleep 6;Mouse;Shot 'a2-confirm';Log 'a2'
-  $del=$false
-  try{$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);foreach($e in $kids){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $e.Current.Name -eq 'Delete'){$e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke();$del=$true;break}}}catch{Log "del uia err"}
-  Log "delete btn $del"
-  Start-Sleep 25;Mouse;Shot 'a3-done';Log 'a3'
+Front $bh;Start-Sleep 2
+
+# maximize for a clean full window
+$r0=RectOf $bh
+$null=[U32]::ShowWindow($bh,3);Start-Sleep 2;Front $bh
+Mouse;Shot 'a0-main';Log 'a0-main'
+UiaNames $bh
+
+# --- a1: tick a couple of safe items (Temporary files + Recycle bin) then PREVIEW ---
+$t1=UiaToggle $bh 'Temporary*';Log "tgl temp $t1"
+$t2=UiaToggle $bh 'Recycle*';Log "tgl recycle $t2"
+Start-Sleep 2;Mouse;Shot 'a1-checked';Log 'a1-checked'
+$pv=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) 'Preview'
+Log "preview btn $pv"
+if(!$pv){$r=RectOf $bh;ClickAt ([int]($r.Left+60)) ([int]($r.Top+40));Log 'preview fallback click'}
+# wait for scan to finish: poll until status text mentions 'Done' or timeout 240s
+$t=0;$done=$false
+while($t -lt 240){
+  try{$root=[Windows.Automation.AutomationElement]::FromHandle($bh)
+    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
+    foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::Text -and ($e.Current.Name -like 'Done*' -or $e.Current.Name -like '*Disk space*')){$done=$true;break}}
+  }catch{}
+  if($done){break}
+  Start-Sleep 5;$t+=5
+}
+Log "preview done=$done t=$t"
+Start-Sleep 3;Front $bh;Mouse;Shot 'a2-preview';Log 'a2-preview'
+
+# --- a3: Preferences (General tab) ---
+$mn=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) 'Menu'
+if(!$mn){$mn=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) '*menu*'}
+Log "menu btn $mn"
+if(!$mn){$r=RectOf $bh;ClickAt ([int]($r.Left+18)) ([int]($r.Top+18));Log 'menu fallback click (top-left)'}
+Start-Sleep 2;Mouse;Shot 'a3-menu';Log 'a3-menu'
+$pf=$false
+try{$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
+  foreach($e in $kids){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::MenuItem -and $e.Current.Name -like 'Preferences*'){
+    $p=$null;if($e.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern,[ref]$p)){$p.Invoke();$pf=$true;break}
+    $p2=$null;if(!$pf -and $e.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$p2)){$p2.Select();$pf=$true;break}
+  }}}catch{Log "pref mi err"}
+Log "pref menuitem $pf"
+if(!$pf){[System.Windows.Forms.SendKeys]::SendWait('{DOWN}');Start-Sleep 1;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Log 'pref fallback keys'}
+Start-Sleep 5
+$ph=ProcWin '*Preferences*'
+Log "pref win=$ph"
+if($ph -eq [IntPtr]::Zero){Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win4: $($_.ProcessName) :: $($_.MainWindowTitle)"}}
+if($ph -ne [IntPtr]::Zero){
+  Front $ph;Mouse;Shot 'a4-prefs';Log 'a4-prefs'
+  # --- a5: Cookies tab ---
+  $ck=UiaSelect $ph 'Cookies*'
+  if(!$ck){$ck=UiaInvoke $ph ([Windows.Automation.ControlType]::TabItem) 'Cookies*'}
+  Log "cookies tab $ck"
+  if(!$ck){$rp=RectOf $ph;ClickAt ([int]($rp.Left+70)) ([int]($rp.Top+180));Log 'cookies fallback click'}
+  Start-Sleep 4;Mouse;Shot 'a5-cookies';Log 'a5-cookies'
+  # close prefs
+  UiaInvoke $ph ([Windows.Automation.ControlType]::Button) 'Close' | Out-Null
+  Start-Sleep 2
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
 }
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
