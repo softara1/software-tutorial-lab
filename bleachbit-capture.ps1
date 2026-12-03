@@ -51,6 +51,11 @@ if(!$bbinst){
 }
 Log "bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
+# enable expert mode so protected (deep scan) options are tickable without the warning banner
+$ini=Join-Path (Split-Path $bbinst) 'BleachBit.ini'
+Set-Content $ini "[bleachbit]`nexpert_mode = True" -Encoding ASCII
+Log "ini written: $ini"
+Get-Content $ini | ForEach-Object {Log "ini> $_"}
 
 # --- seed real Thumbs.db files so Deep scan preview has real results ---
 $buf=New-Object byte[] 102400;(New-Object Random).NextBytes($buf)
