@@ -85,7 +85,7 @@ Get-Content $ini | ForEach-Object {Log "ini> $_"}
 
 # --- seed real Thumbs.db files so Deep scan preview has real results ---
 $buf=New-Object byte[] 102400;(New-Object Random).NextBytes($buf)
-foreach($d in @("C:\bbjunk-a","C:\bbjunk-b","$env:TEMP\bbjunk")){for($i=0;$i -lt 27;$i++){$sd=New-Item -ItemType Directory -Force "$d\sub$i";[IO.File]::WriteAllBytes("$sd\Thumbs.db",$buf)}}
+foreach($d in @("$env:USERPROFILE\bbjunk-a","$env:USERPROFILE\Documents\bbjunk-b","$env:USERPROFILE\Downloads\bbjunk-c")){for($i=0;$i -lt 27;$i++){$sd=New-Item -ItemType Directory -Force "$d\sub$i";[IO.File]::WriteAllBytes("$sd\Thumbs.db",$buf)}}
 Log 'thumbs seeded'
 
 # --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
