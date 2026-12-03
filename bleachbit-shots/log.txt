@@ -1,23 +1,17 @@
-2026-12-03T13:08:58 zip download done
-2026-12-03T13:08:59 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T13:09:10 expand done
-2026-12-03T13:09:10 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T13:09:10 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T13:09:21 bbwin True t=9
-2026-12-03T13:09:45 a0-main
-2026-12-03T13:09:46 tgl temp False
-2026-12-03T13:09:46 tgl recycle False
-2026-12-03T13:09:50 a1-checked
-2026-12-03T13:09:50 preview btn False
-2026-12-03T13:09:52 preview fallback click
-2026-12-03T13:13:53 preview done=False t=240
-2026-12-03T13:13:59 a2-preview
-2026-12-03T13:13:59 menu btn False
-2026-12-03T13:14:01 menu fallback click (top-left)
-2026-12-03T13:14:05 a3-menu
-2026-12-03T13:14:05 pref menuitem False
-2026-12-03T13:14:06 pref fallback keys
-2026-12-03T13:14:11 pref win=0
-2026-12-03T13:14:11 win4: bleachbit :: BleachBit
-2026-12-03T13:14:11 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-03T13:14:11 finished
+2026-12-03T13:22:44 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T13:22:56 expand done
+2026-12-03T13:22:56 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T13:23:07 bbwin True t=9
+2026-12-03T13:23:26 a0-main
+2026-12-03T13:23:31 tick changed=True
+2026-12-03T13:23:33 a1-checked
+2026-12-03T13:23:35 preview clicked
+2026-12-03T13:26:55 preview done=False t=200
+2026-12-03T13:27:01 a2-preview
+2026-12-03T13:27:03 menu retry
+2026-12-03T13:27:05 menu opened=False
+2026-12-03T13:27:07 a3-menu
+2026-12-03T13:27:23 pref win=0
+2026-12-03T13:27:23 win4: bleachbit :: BleachBit
+2026-12-03T13:27:23 win4: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-03T13:27:25 finished
