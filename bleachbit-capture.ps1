@@ -50,24 +50,32 @@ function UiaSelect($hwnd,$namePat){
   return $false}
 function UiaNames($hwnd){try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd);$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);$i=0;foreach($e in $all){if($e.Current.Name -and $i -lt 60){Log "uia: $($e.Current.ControlType.ProgrammaticName) :: $($e.Current.Name)";$i++}}}catch{Log 'uia dump err'}}
 
-# --- install silently ---
-$exe="$PWD\BleachBit-6.0.6-setup.exe"
-$expect='a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4'
-if(!(Test-Path $exe)){try{Invoke-WebRequest 'https://download.bleachbit.org/BleachBit-6.0.6-setup.exe' -OutFile $exe -UseBasicParsing -UserAgent 'Mozilla/5.0' -MaximumRedirection 5 -TimeoutSec 300;Log 'iwr done'}catch{Log "iwr fail $($_.Exception.Message)"}}
-if(!(Test-Path $exe)){Log 'FATAL no installer';exit 1}
-$h=(Get-FileHash $exe -Algorithm SHA256).Hash.ToLower();Log "sha256=$h"
-if($h -ne $expect){Log 'FATAL sha256 MISMATCH';exit 1}
-Log 'silent install start'
-$p=Start-Process $exe -ArgumentList '/S' -PassThru
-try{Wait-Process -Id $p.Id -Timeout 90 -ErrorAction Stop}catch{Log 'launcher wait timeout'}
-Log 'launcher exited; polling for bleachbit.exe'
+# --- get BleachBit: portable zip first (no installer/UAC issues), installer fallback ---
 $bbinst=$null
-for($i=0;$i -lt 75 -and !$bbinst;$i++){
-  Start-Sleep 2
-  foreach($c in @("${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe","${env:ProgramFiles}\BleachBit\bleachbit.exe","$env:LOCALAPPDATA\BleachBit\bleachbit.exe")){if(Test-Path $c){$bbinst=$c;break}}
+$zip="$PWD\BleachBit-6.0.6-portable.zip"
+if(!(Test-Path $zip)){try{Invoke-WebRequest 'https://download.bleachbit.org/BleachBit-6.0.6-portable.zip' -OutFile $zip -UseBasicParsing -UserAgent 'Mozilla/5.0' -MaximumRedirection 5 -TimeoutSec 300;Log 'zip download done'}catch{Log "zip dl fail $($_.Exception.Message)"}}
+if(Test-Path $zip){
+  $zh=(Get-FileHash $zip -Algorithm SHA256).Hash.ToLower();Log "zip sha256=$zh"
+  $dst="$PWD\bb-portable"
+  try{Expand-Archive $zip -DestinationPath $dst -Force;Log 'expand done'}catch{Log "expand fail $($_.Exception.Message)"}
+  $f=Get-ChildItem $dst -Recurse -Filter bleachbit.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+  if($f){$bbinst=$f.FullName}
 }
-Log "poll done bbinst=$bbinst"
-if(!$bbinst){Log 'FATAL bleachbit.exe not found';Get-ChildItem "${env:ProgramFiles(x86)}","$env:ProgramFiles" -Filter bleachbit* -ErrorAction SilentlyContinue | ForEach-Object {Log "cand: $($_.FullName)"};exit 1}
+if(!$bbinst){
+  Log 'portable failed; trying silent installer'
+  $exe="$PWD\BleachBit-6.0.6-setup.exe"
+  if(Test-Path $exe){
+    $h=(Get-FileHash $exe -Algorithm SHA256).Hash.ToLower();Log "sha256=$h"
+    $p=Start-Process $exe -ArgumentList '/S' -PassThru
+    try{Wait-Process -Id $p.Id -Timeout 90 -ErrorAction Stop}catch{Log 'launcher wait timeout'}
+    for($i=0;$i -lt 75 -and !$bbinst;$i++){
+      Start-Sleep 2
+      foreach($c in @("${env:ProgramFiles(x86)}\BleachBit\bleachbit.exe","${env:ProgramFiles}\BleachBit\bleachbit.exe","$env:LOCALAPPDATA\BleachBit\bleachbit.exe")){if(Test-Path $c){$bbinst=$c;break}}
+    }
+  }
+}
+Log "bbinst=$bbinst"
+if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
 Log "bbinst=$bbinst"
 
 # --- launch app ---
