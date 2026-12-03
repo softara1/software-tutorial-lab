@@ -71,6 +71,15 @@ $xml=@'
 $cdirs=@("$env:APPDATA\BleachBit\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\cleaners","$PWD\bb-portable\BleachBit-Portable\Data\settings\cleaners")
 foreach($d in $cdirs){try{New-Item -ItemType Directory -Force $d|Out-Null;Set-Content "$d\ajunkdemo.xml" $xml -Encoding UTF8;Log "cleaner xml -> $d"}catch{Log "xml fail $d"}}
 
+$con=Join-Path (Split-Path $bbinst) 'bleachbit_console.exe'
+if(Test-Path $con){
+  $ver=& $con --version 2>&1 | Out-String;Log "version: $($ver.Trim())"
+  $lst=& $con --list-cleaners 2>&1 | Out-String
+  Log ("cleaners count=" + (($lst -split "`n").Count) + " ajunk=" + ($lst -match 'ajunk'))
+  $pv=& $con --preview ajunkdemo.tempfiles 2>&1 | Out-String
+  Log "console preview head: $(($pv -split "`n" | Select-Object -First 3) -join ' | ')"
+}else{Log 'no console exe'}
+
 # --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $bbinst
@@ -127,9 +136,9 @@ if($m1 -eq $m0){Log 'menu retry';ClickAt $c[0] $c[1];Start-Sleep 1;$m1=HashCrop 
 Log "menu opened=$($m1 -ne $m0)"
 Mouse;Shot 'a3-menu';Log 'a3-menu'
 
-# --- a4: Preferences (first menu item) ---
-[System.Windows.Forms.SendKeys]::SendWait('{DOWN}');Start-Sleep 1
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
+# --- a4: Preferences (menu item 7, direct click) ---
+$c=P 650 249;ClickAt $c[0] $c[1]
+Start-Sleep 3
 $ph=[IntPtr]::Zero;$t=0
 while($t -lt 12){$ph=ProcWin '*Preferences*';if($ph -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
 Log "pref win=$ph"
