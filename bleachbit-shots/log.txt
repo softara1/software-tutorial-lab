@@ -1,27 +1,30 @@
-2026-12-03T14:58:25 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T14:58:37 expand done
-2026-12-03T14:58:37 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T14:58:37 junk seeded
-2026-12-03T14:58:37 cleaner xml -> C:\Users\runneradmin\AppData\Roaming\BleachBit\cleaners
-2026-12-03T14:58:37 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\cleaners
-2026-12-03T14:58:37 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\settings\cleaners
-2026-12-03T14:58:38 version: BleachBit version 6.0.6
+2026-12-03T15:12:25 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T15:12:38 expand done
+2026-12-03T15:12:38 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T15:12:39 junk seeded
+2026-12-03T15:12:39 cleaner xml -> C:\Users\runneradmin\AppData\Roaming\BleachBit\cleaners
+2026-12-03T15:12:39 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\cleaners
+2026-12-03T15:12:39 cleaner xml -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\Data\settings\cleaners
+2026-12-03T15:12:40 version: BleachBit version 6.0.6
 Copyright (C) 2008-2026 Andrew Ziem.  All rights reserved.
 License GPLv3+: GNU GPL version 3 or later <https://www.gnu.org/licenses/gpl-3.0.html>.
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
-2026-12-03T14:58:39 cleaners count=290 ajunk=False
-2026-12-03T14:58:39 console preview head: bleachbit_console.exe : Failed to clean | At D:\a\software-tutorial-lab\software-tutorial-lab\bleachbit-capture.ps1:79 char:7 | +   $pv=& $con --preview ajunkdemo.tempfiles 2>&1 | Out-String
-2026-12-03T14:59:00 ini: D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\BleachBit.ini
-2026-12-03T14:59:00 xml2 -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\cleaners
-2026-12-03T14:59:00 recheck ajunk=True
-2026-12-03T14:59:05 bbwin True t=3
-2026-12-03T14:59:17 rect L=86 T=10 R=938 B=709
-2026-12-03T14:59:21 a0-main
-2026-12-03T14:59:26 tick retry
-2026-12-03T14:59:29 tick changed=False
-2026-12-03T14:59:31 a1-checked
-2026-12-03T14:59:33 preview clicked
-2026-12-03T14:59:49 preview done=True t=16
-2026-12-03T14:59:55 a2-preview
-2026-12-03T14:59:55 FATAL no window rect
+2026-12-03T15:12:40 cleaners count=291 ajunk=True
+2026-12-03T15:12:40 console preview head: Delete 262.1kB C:\Users\RUNNER~1\AppData\Local\Temp\bbjunk\temp0.tmp | Delete 262.1kB C:\Users\RUNNER~1\AppData\Local\Temp\bbjunk\temp1.tmp | Delete 262.1kB C:\Users\RUNNER~1\AppData\Local\Temp\bbjunk\temp10.tmp
+2026-12-03T15:13:01 ini: D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\BleachBit.ini
+2026-12-03T15:13:01 xml2 -> D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\cleaners
+2026-12-03T15:13:01 recheck ajunk=True
+2026-12-03T15:13:06 bbwin True t=3
+2026-12-03T15:13:18 rect L=86 T=10 R=938 B=709
+2026-12-03T15:13:22 security warning OK clicked
+2026-12-03T15:13:24 a0-main
+2026-12-03T15:13:29 tick changed=True
+2026-12-03T15:13:31 a1-checked
+2026-12-03T15:13:33 preview clicked
+2026-12-03T15:13:49 preview done=True t=16
+2026-12-03T15:13:55 a2-preview
+2026-12-03T15:13:56 menu opened=True
+2026-12-03T15:13:59 a3-menu
+2026-12-03T15:14:09 a4-prefs
+2026-12-03T15:14:10 finished
