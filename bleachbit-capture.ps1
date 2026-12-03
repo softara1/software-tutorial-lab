@@ -62,7 +62,7 @@ Start-Sleep 10
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Front $bh
 $r=RectOf $bh;Log "rect L=$($r.Left) T=$($r.Top) R=$($r.Right) B=$($r.Bottom)"
-function P($dx,$dy){$rr=RectOf $script:bh;if(!$rr){Log 'FATAL no window rect';exit 1};return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
+function P($dx,$dy){$rr=RectOf $script:bh;if(!$rr){Log 'FATAL no window rect';exit 1};return @([int]($rr.Left+25+$dx),[int]($rr.Top+21+$dy))}
 
 # dismiss first-run hint by clicking empty right pane
 $c=P 514 347;ClickAt $c[0] $c[1]
