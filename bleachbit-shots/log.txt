@@ -1,20 +1,20 @@
-2026-12-03T16:19:50 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
-2026-12-03T16:19:56 expand done
-2026-12-03T16:19:56 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
-2026-12-03T16:19:56 ini written: D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\BleachBit.ini
-2026-12-03T16:19:56 ini> [bleachbit]
-2026-12-03T16:19:56 ini> expert_mode = True
-2026-12-03T16:19:56 thumbs seeded
-2026-12-03T16:20:14 bbwin True t=15
-2026-12-03T16:20:28 rect L=86 T=10 R=938 B=709
-2026-12-03T16:20:32 security warning OK clicked
-2026-12-03T16:20:34 a0-main
-2026-12-03T16:20:39 tick changed=True
-2026-12-03T16:20:41 a1-checked
-2026-12-03T16:20:43 preview clicked
-2026-12-03T16:20:59 preview done=True t=16
-2026-12-03T16:21:05 a2-preview
-2026-12-03T16:21:07 menu opened=True
-2026-12-03T16:21:09 a3-menu
-2026-12-03T16:21:19 a4-prefs
-2026-12-03T16:21:21 finished
+2026-12-03T16:39:01 zip sha256=285a53c01f95cf859250c1b612f27c2ff1247c5af53eb8e8c6744b374f1ed19e
+2026-12-03T16:39:15 expand done
+2026-12-03T16:39:15 bbinst=D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\bleachbit.exe
+2026-12-03T16:39:15 ini written: D:\a\software-tutorial-lab\software-tutorial-lab\bb-portable\BleachBit-Portable\BleachBit.ini
+2026-12-03T16:39:15 ini> [bleachbit]
+2026-12-03T16:39:15 ini> expert_mode = True
+2026-12-03T16:39:15 thumbs seeded
+2026-12-03T16:39:26 bbwin True t=9
+2026-12-03T16:39:38 rect L=86 T=10 R=938 B=709
+2026-12-03T16:39:41 security warning OK clicked
+2026-12-03T16:39:43 a0-main
+2026-12-03T16:39:52 tick changed=True
+2026-12-03T16:39:54 a1-checked
+2026-12-03T16:39:56 preview clicked
+2026-12-03T16:40:12 preview done=True t=16
+2026-12-03T16:40:18 a2-preview
+2026-12-03T16:40:20 menu opened=True
+2026-12-03T16:40:22 a3-menu
+2026-12-03T16:40:32 a4-prefs
+2026-12-03T16:40:33 finished
