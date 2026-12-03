@@ -1,13 +1,4 @@
-2026-12-02T21:06:40 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
-2026-12-02T21:06:50 win: BleachBit-6.0.6-setup :: Installer Language
-2026-12-02T21:06:50 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-02T21:06:53 lang uia ok=False
-2026-12-02T21:06:55 lang enter sent
-2026-12-02T21:06:58 setup handle=524652 t=0
-2026-12-02T21:07:01 shot p1 rect=260,165,763,555
-2026-12-02T21:07:07 advanced n=0
-2026-12-02T21:07:10 shot p2 rect=260,165,763,555
-2026-12-02T21:07:17 click no-effect n=1 k=0
-2026-12-02T21:07:24 click no-effect n=1 k=1
-2026-12-02T21:07:27 license radio click at +29,+300
-2026-12-02T21:07:36 advanced n=1
+2026-12-03T12:39:16 sha256=a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4
+2026-12-03T12:39:16 silent install start
+2026-12-03T12:39:17 silent install done
+2026-12-03T12:39:17 FATAL bleachbit.exe not found
