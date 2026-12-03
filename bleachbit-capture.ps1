@@ -1,14 +1,14 @@
 $ErrorActionPreference='Continue'
-Add-Type -AssemblyName System.Windows.Forms,System.Drawing,UIAutomationClient,UIAutomationTypes
+Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 Add-Type @"
 using System;using System.Runtime.InteropServices;
 public class U32{
  [DllImport("user32.dll")]public static extern bool SetCursorPos(int x,int y);
  [DllImport("user32.dll")]public static extern void mouse_event(int f,int x,int y,int d,int e);
- [DllImport("user32.dll")]public static extern System.IntPtr GetForegroundWindow();
  [DllImport("user32.dll")]public static extern bool GetWindowRect(System.IntPtr h, out RECT r);
  [DllImport("user32.dll")]public static extern bool SetForegroundWindow(System.IntPtr h);
  [DllImport("user32.dll")]public static extern bool ShowWindow(System.IntPtr h, int c);
+ [DllImport("user32.dll")]public static extern bool SetWindowPos(System.IntPtr h, System.IntPtr after, int x,int y,int cx,int cy, uint f);
  public struct RECT{public int Left;public int Top;public int Right;public int Bottom;}
 }
 "@
@@ -17,38 +17,10 @@ $sh=New-Object -ComObject Shell.Application;$sh.MinimizeAll()
 function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$bmp.Save("$out\$n.png");$g.Dispose();$bmp.Dispose()}
 function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
 function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Point(1000,740)}
-function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 2}
+function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 1}
 function ProcWin($titlePat){$p=Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -like $titlePat} | Select-Object -First 1;if($p){return $p.MainWindowHandle};return [IntPtr]::Zero}
-function RectOf($h){$r=New-Object U32+RECT;$null=[U32]::GetWindowRect($h,[ref]$r);return $r}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
-function UiaInvoke($hwnd,$ctype,$namePat){
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
-    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-    foreach($e in $all){if($e.Current.ControlType -eq $ctype -and $e.Current.Name -like $namePat){
-      $p=$null
-      if($e.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern,[ref]$p)){$p.Invoke();return $true}
-    }}
-  }catch{Log "uia err $namePat $($_.Exception.Message)"}
-  return $false}
-function UiaToggle($hwnd,$namePat){
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
-    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-    foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::CheckBox -and $e.Current.Name -like $namePat){
-      $p=$null
-      if($e.TryGetCurrentPattern([Windows.Automation.TogglePattern]::Pattern,[ref]$p)){$p.Toggle();return $true}
-    }}
-  }catch{Log "uia tgl err"}
-  return $false}
-function UiaSelect($hwnd,$namePat){
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd)
-    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-    foreach($e in $all){if($e.Current.Name -like $namePat){
-      $p=$null
-      if($e.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$p)){$p.Select();return $true}
-    }}
-  }catch{Log "uia sel err"}
-  return $false}
-function UiaNames($hwnd){try{$root=[Windows.Automation.AutomationElement]::FromHandle($hwnd);$all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition);$i=0;foreach($e in $all){if($e.Current.Name -and $i -lt 60){Log "uia: $($e.Current.ControlType.ProgrammaticName) :: $($e.Current.Name)";$i++}}}catch{Log 'uia dump err'}}
+function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 
 # --- get BleachBit: portable zip first (no installer/UAC issues), installer fallback ---
 $bbinst=$null
@@ -76,9 +48,8 @@ if(!$bbinst){
 }
 Log "bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
-Log "bbinst=$bbinst"
 
-# --- launch app ---
+# --- launch app, normalize window position/size ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $bbinst
 $A=$false;$bh=[IntPtr]::Zero;$t=0
@@ -86,70 +57,66 @@ while($t -lt 180){$p=Get-Process bleachbit -ErrorAction SilentlyContinue | Selec
 Log "bbwin $A t=$t"
 if(!$A){Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"};exit 1}
 Start-Sleep 10
-# dismiss any first-run/update dialogs
-for($k=0;$k -lt 3;$k++){
-  $d=ProcWin '*BleachBit*'
-  $esc=[Windows.Automation.SendKeys]
-  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 2
-}
-Front $bh;Start-Sleep 2
+[System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
+Front $bh
+# window observed at (111,31) size 801x651 on the 1024x768 runner; pin it there
+$null=[U32]::SetWindowPos($bh,[IntPtr]::Zero,111,31,801,651,0x0040);Start-Sleep 2
+Front $bh
 
-# maximize for a clean full window
-$r0=RectOf $bh
-$null=[U32]::ShowWindow($bh,3);Start-Sleep 2;Front $bh
+# dismiss first-run hint by clicking empty right pane
+ClickAt 650 400
 Mouse;Shot 'a0-main';Log 'a0-main'
-UiaNames $bh
 
-# --- a1: tick a couple of safe items (Temporary files + Recycle bin) then PREVIEW ---
-$t1=UiaToggle $bh 'Temporary*';Log "tgl temp $t1"
-$t2=UiaToggle $bh 'Recycle*';Log "tgl recycle $t2"
-Start-Sleep 2;Mouse;Shot 'a1-checked';Log 'a1-checked'
-$pv=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) 'Preview'
-Log "preview btn $pv"
-if(!$pv){$r=RectOf $bh;ClickAt ([int]($r.Left+60)) ([int]($r.Top+40));Log 'preview fallback click'}
-# wait for scan to finish: poll until status text mentions 'Done' or timeout 240s
-$t=0;$done=$false
-while($t -lt 240){
-  try{$root=[Windows.Automation.AutomationElement]::FromHandle($bh)
-    $all=$root.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-    foreach($e in $all){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::Text -and ($e.Current.Name -like 'Done*' -or $e.Current.Name -like '*Disk space*')){$done=$true;break}}
-  }catch{}
-  if($done){break}
-  Start-Sleep 5;$t+=5
+# --- a1: select 'Temporary files' row (shows description), then tick its checkbox ---
+# layout at pinned position: row 'Temporary files' label (213,256), checkbox (343,256)
+$cb0=HashCrop 335 249 16 16
+ClickAt 213 256
+Start-Sleep 1
+ClickAt 343 256
+Start-Sleep 1
+$cb1=HashCrop 335 249 16 16
+if($cb1 -eq $cb0){Log 'tick retry';ClickAt 343 256;Start-Sleep 1;$cb1=HashCrop 335 249 16 16}
+Log "tick changed=$($cb1 -ne $cb0)"
+Mouse;Shot 'a1-checked';Log 'a1-checked'
+
+# --- a2: Preview ---
+$rp0=HashCrop 395 95 500 560
+ClickAt 158 56
+Log 'preview clicked'
+$prev='';$done=$false;$t=0
+while($t -lt 200){
+  Start-Sleep 8;$t+=8
+  $h=HashCrop 395 95 500 560
+  if($h -ne $rp0 -and $h -eq $prev){$done=$true;break}
+  $prev=$h
 }
 Log "preview done=$done t=$t"
-Start-Sleep 3;Front $bh;Mouse;Shot 'a2-preview';Log 'a2-preview'
+Start-Sleep 2
+[System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
+Front $bh
+Mouse;Shot 'a2-preview';Log 'a2-preview'
 
-# --- a3: Preferences (General tab) ---
-$mn=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) 'Menu'
-if(!$mn){$mn=UiaInvoke $bh ([Windows.Automation.ControlType]::Button) '*menu*'}
-Log "menu btn $mn"
-if(!$mn){$r=RectOf $bh;ClickAt ([int]($r.Left+18)) ([int]($r.Top+18));Log 'menu fallback click (top-left)'}
-Start-Sleep 2;Mouse;Shot 'a3-menu';Log 'a3-menu'
-$pf=$false
-try{$kids=[Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Descendants,[Windows.Automation.Condition]::TrueCondition)
-  foreach($e in $kids){if($e.Current.ControlType -eq [Windows.Automation.ControlType]::MenuItem -and $e.Current.Name -like 'Preferences*'){
-    $p=$null;if($e.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern,[ref]$p)){$p.Invoke();$pf=$true;break}
-    $p2=$null;if(!$pf -and $e.TryGetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern,[ref]$p2)){$p2.Select();$pf=$true;break}
-  }}}catch{Log "pref mi err"}
-Log "pref menuitem $pf"
-if(!$pf){[System.Windows.Forms.SendKeys]::SendWait('{DOWN}');Start-Sleep 1;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Log 'pref fallback keys'}
-Start-Sleep 5
-$ph=ProcWin '*Preferences*'
+# --- a3: app menu (hamburger at 760,55) ---
+$m0=HashCrop 700 70 300 300
+ClickAt 760 55
+$m1=HashCrop 700 70 300 300
+if($m1 -eq $m0){Log 'menu retry';ClickAt 760 55;$m1=HashCrop 700 70 300 300}
+Log "menu opened=$($m1 -ne $m0)"
+Mouse;Shot 'a3-menu';Log 'a3-menu'
+
+# --- a4: Preferences (first menu item) ---
+[System.Windows.Forms.SendKeys]::SendWait('{DOWN}');Start-Sleep 1
+[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
+$ph=[IntPtr]::Zero;$t=0
+while($t -lt 12){$ph=ProcWin '*Preferences*';if($ph -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
 Log "pref win=$ph"
-if($ph -eq [IntPtr]::Zero){Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win4: $($_.ProcessName) :: $($_.MainWindowTitle)"}}
 if($ph -ne [IntPtr]::Zero){
-  Front $ph;Mouse;Shot 'a4-prefs';Log 'a4-prefs'
-  # --- a5: Cookies tab ---
-  $ck=UiaSelect $ph 'Cookies*'
-  if(!$ck){$ck=UiaInvoke $ph ([Windows.Automation.ControlType]::TabItem) 'Cookies*'}
-  Log "cookies tab $ck"
-  if(!$ck){$rp=RectOf $ph;ClickAt ([int]($rp.Left+70)) ([int]($rp.Top+180));Log 'cookies fallback click'}
-  Start-Sleep 4;Mouse;Shot 'a5-cookies';Log 'a5-cookies'
-  # close prefs
-  UiaInvoke $ph ([Windows.Automation.ControlType]::Button) 'Close' | Out-Null
-  Start-Sleep 2
-  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+  Front $ph;Start-Sleep 1
+  Mouse;Shot 'a4-prefs';Log 'a4-prefs'
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
+}else{
+  Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win4: $($_.ProcessName) :: $($_.MainWindowTitle)"}
+  Shot 'a4-prefs-failed'
 }
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
