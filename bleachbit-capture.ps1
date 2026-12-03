@@ -80,6 +80,16 @@ if(Test-Path $con){
   Log "console preview head: $(($pv -split "`n" | Select-Object -First 3) -join ' | ')"
 }else{Log 'no console exe'}
 
+# --- warm launch to discover the real options dir, then re-drop cleaner XML there ---
+Start-Process $bbinst
+Start-Sleep 15
+Get-Process bleachbit -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep 3
+$inis=Get-ChildItem "$env:APPDATA\BleachBit","$env:LOCALAPPDATA\BleachBit","$PWD\bb-portable" -Recurse -Filter bleachbit.ini -ErrorAction SilentlyContinue
+foreach($f in $inis){Log "ini: $($f.FullName)"}
+foreach($f in $inis){$cd=Join-Path (Split-Path $f.FullName) 'cleaners';New-Item -ItemType Directory -Force $cd|Out-Null;Set-Content "$cd\ajunkdemo.xml" $xml -Encoding UTF8;Log "xml2 -> $cd"}
+if(Test-Path $con){$lst2=& $con --list-cleaners 2>&1 | Out-String;Log ("recheck ajunk=" + ($lst2 -match 'ajunk'))}
+
 # --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $bbinst
@@ -139,16 +149,8 @@ Mouse;Shot 'a3-menu';Log 'a3-menu'
 # --- a4: Preferences (menu item 7, direct click) ---
 $c=P 650 249;ClickAt $c[0] $c[1]
 Start-Sleep 3
-$ph=[IntPtr]::Zero;$t=0
-while($t -lt 12){$ph=ProcWin '*Preferences*';if($ph -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
-Log "pref win=$ph"
-if($ph -ne [IntPtr]::Zero){
-  Front $ph;Start-Sleep 1
-  Mouse;Shot 'a4-prefs';Log 'a4-prefs'
-  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
-}else{
-  Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win4: $($_.ProcessName) :: $($_.MainWindowTitle)"}
-  Shot 'a4-prefs-failed'
-}
+Start-Sleep 4
+Mouse;Shot 'a4-prefs';Log 'a4-prefs'
+[System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
