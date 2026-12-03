@@ -49,7 +49,7 @@ if(!$bbinst){
 Log "bbinst=$bbinst"
 if(!$bbinst){Log 'FATAL bleachbit.exe not found';exit 1}
 
-# --- launch app, normalize window position/size ---
+# --- launch app; all clicks computed from the live window rect (GTK re-centers itself) ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $bbinst
 $A=$false;$bh=[IntPtr]::Zero;$t=0
@@ -59,34 +59,34 @@ if(!$A){Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "w
 Start-Sleep 10
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Front $bh
-# window observed at (111,31) size 801x651 on the 1024x768 runner; pin it there
-$null=[U32]::SetWindowPos($bh,[IntPtr]::Zero,111,31,801,651,0x0040);Start-Sleep 2
-Front $bh
+$r=RectOf $bh;Log "rect L=$($r.Left) T=$($r.Top) R=$($r.Right) B=$($r.Bottom)"
+function P($dx,$dy){$rr=RectOf $script:bh;return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
 
 # dismiss first-run hint by clicking empty right pane
-ClickAt 650 400
+$c=P 514 347;ClickAt $c[0] $c[1]
 Mouse;Shot 'a0-main';Log 'a0-main'
 
-# --- a1: select 'Temporary files' row (shows description), then tick its checkbox ---
-# layout at pinned position: row 'Temporary files' label (213,256), checkbox (343,256)
-$cb0=HashCrop 335 249 16 16
-ClickAt 213 256
+# --- a1: select 'Temporary files' row (description pane), then tick its checkbox ---
+$c=P 77 220;ClickAt $c[0] $c[1]
 Start-Sleep 1
-ClickAt 343 256
+$c=P 232 220
+$cb0=HashCrop ($c[0]-8) ($c[1]-7) 16 16
+ClickAt $c[0] $c[1]
 Start-Sleep 1
-$cb1=HashCrop 335 249 16 16
-if($cb1 -eq $cb0){Log 'tick retry';ClickAt 343 256;Start-Sleep 1;$cb1=HashCrop 335 249 16 16}
+$cb1=HashCrop ($c[0]-8) ($c[1]-7) 16 16
+if($cb1 -eq $cb0){Log 'tick retry';ClickAt $c[0] $c[1];Start-Sleep 1;$cb1=HashCrop ($c[0]-8) ($c[1]-7) 16 16}
 Log "tick changed=$($cb1 -ne $cb0)"
 Mouse;Shot 'a1-checked';Log 'a1-checked'
 
 # --- a2: Preview ---
-$rp0=HashCrop 395 95 500 560
-ClickAt 158 56
+$c=P 259 42;$rpx=$c[0];$rpy=$c[1]
+$rp0=HashCrop $rpx $rpy 500 560
+$c=P 44 23;ClickAt $c[0] $c[1]
 Log 'preview clicked'
 $prev='';$done=$false;$t=0
 while($t -lt 200){
   Start-Sleep 8;$t+=8
-  $h=HashCrop 395 95 500 560
+  $h=HashCrop $rpx $rpy 500 560
   if($h -ne $rp0 -and $h -eq $prev){$done=$true;break}
   $prev=$h
 }
@@ -96,11 +96,12 @@ Start-Sleep 2
 Front $bh
 Mouse;Shot 'a2-preview';Log 'a2-preview'
 
-# --- a3: app menu (hamburger at 760,55) ---
-$m0=HashCrop 700 70 300 300
-ClickAt 760 55
-$m1=HashCrop 700 70 300 300
-if($m1 -eq $m0){Log 'menu retry';ClickAt 760 55;$m1=HashCrop 700 70 300 300}
+# --- a3: app menu (hamburger) ---
+$c=P 597 22
+$m0=HashCrop ($c[0]-60) ($c[1]+15) 300 300
+ClickAt $c[0] $c[1]
+$m1=HashCrop ($c[0]-60) ($c[1]+15) 300 300
+if($m1 -eq $m0){Log 'menu retry';ClickAt $c[0] $c[1];Start-Sleep 1;$m1=HashCrop ($c[0]-60) ($c[1]+15) 300 300}
 Log "menu opened=$($m1 -ne $m0)"
 Mouse;Shot 'a3-menu';Log 'a3-menu'
 
