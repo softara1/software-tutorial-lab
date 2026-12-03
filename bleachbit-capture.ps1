@@ -20,6 +20,7 @@ function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Poin
 function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 1}
 function ProcWin($titlePat){$p=Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -like $titlePat} | Select-Object -First 1;if($p){return $p.MainWindowHandle};return [IntPtr]::Zero}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
+function RectOf($h){$r=New-Object U32+RECT;$ok=[U32]::GetWindowRect($h,[ref]$r);if($ok -and $r.Right -gt $r.Left){return $r};return $null}
 function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 
 # --- get BleachBit: portable zip first (no installer/UAC issues), installer fallback ---
@@ -60,7 +61,7 @@ Start-Sleep 10
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Front $bh
 $r=RectOf $bh;Log "rect L=$($r.Left) T=$($r.Top) R=$($r.Right) B=$($r.Bottom)"
-function P($dx,$dy){$rr=RectOf $script:bh;return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
+function P($dx,$dy){$rr=RectOf $script:bh;if(!$rr){Log 'FATAL no window rect';exit 1};return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
 
 # dismiss first-run hint by clicking empty right pane
 $c=P 514 347;ClickAt $c[0] $c[1]
