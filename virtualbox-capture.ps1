@@ -70,17 +70,17 @@ Start-Sleep 8
 # wizard is centered on 1024x768: Next ~ (615,525). Dismiss paging-file popup by its OK button (670,481) if present
 Dismiss-Popups
 Front $wh
+ClickAt 670 481;Start-Sleep 1   # OK on paging-file popup (empty text area otherwise)
 Mouse;Shot 'p1-welcome';Log 'p1-welcome'
 $nx=615;$ny=525
-$p0=HashCrop 270 200 480 300
 ClickAt $nx $ny;Start-Sleep 2
-$p1=HashCrop 270 200 480 300
-Log "next1 changed=$($p1 -ne $p0)"
-Dismiss-Popups;Mouse;Shot 'p2-custom';Log 'p2-custom'
+Mouse;Shot 'p2-license';Log 'p2-license'
+ClickAt 313 450;Start-Sleep 1   # I accept the terms
+Mouse;Shot 'p3-license-accepted';Log 'p3-license-accepted'
 ClickAt $nx $ny;Start-Sleep 2
-$p2=HashCrop 270 200 480 300
-Log "next2 changed=$($p2 -ne $p1)"
-Dismiss-Popups;Mouse;Shot 'p3-options';Log 'p3-options'
+Mouse;Shot 'p4-custom';Log 'p4-custom'
+ClickAt $nx $ny;Start-Sleep 2
+Mouse;Shot 'p5-options';Log 'p5-options'
 # leave the wizard without installing
 Get-Process | Where-Object {$_.MainWindowTitle -like '*Oracle VirtualBox*Installer*'} | ForEach-Object {Log "closing wizard $($_.Id)";$_.CloseMainWindow()|Out-Null}
 Start-Sleep 3
@@ -92,7 +92,8 @@ Start-Sleep 10
 $p=Start-Process $exe -ArgumentList '--silent','--msiparams','REBOOT=ReallySuppress' -PassThru
 $vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe";$t=0
 while(!(Test-Path $vb) -and $t -lt 300){Dismiss-Popups;Start-Sleep 5;$t+=5}
-Start-Sleep 5
+$t2=0;while((Get-Process msiexec,VirtualBox-* -ErrorAction SilentlyContinue) -and $t2 -lt 90){Start-Sleep 3;$t2+=3}
+Start-Sleep 10
 $vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe"
 if(!(Test-Path $vb)){Log 'FATAL VirtualBox.exe not found after install';exit 1}
 Log 'installed'
@@ -106,20 +107,21 @@ while($t -lt 120){Dismiss-Popups;$mwh=WinByTitle '*VirtualBox Manager*';if($mwh 
 if($mwh -eq [IntPtr]::Zero){Log 'FATAL manager window not found';exit 1}
 Start-Sleep 6
 Dismiss-Popups
-$null=[U32]::ShowWindow($mwh,3)  # maximize
 Start-Sleep 2;Front $mwh
-$r=RectOf $mwh;Log "manager rect L=$($r.Left) T=$($r.Top) R=$($r.Right) B=$($r.Bottom)"
-function MP($dx,$dy){$rr=RectOf $script:mwh;if(!$rr){Log 'FATAL no manager rect';exit 1};return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
+ClickAt 628 463;Start-Sleep 1   # OK on any stray installer error box
+Front $mwh
 Mouse;Shot 'a0-manager';Log 'a0-manager'
 
 # --- 6. New VM wizard ---
-$c=MP 40 110;$h0=HashCrop 200 200 600 400
+$c=@(322,95);$h0=HashCrop 200 200 600 400
 ClickAt $c[0] $c[1];Start-Sleep 3
 $h1=HashCrop 200 200 600 400
 if($h1 -eq $h0){Log 'new retry';ClickAt $c[0] $c[1];Start-Sleep 3}
 $dwh=[IntPtr]::Zero;$t=0
 while($t -lt 30){$dwh=WinByTitle '*Create*';if($dwh -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
 Log "dialog found=$($dwh -ne [IntPtr]::Zero)"
+Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"}
+if($dwh -eq [IntPtr]::Zero){Mouse;Shot 'a1b-after-new-click'}
 if($dwh -ne [IntPtr]::Zero){
   Front $dwh
   $dr=RectOf $dwh;Log "dialog rect L=$($dr.Left) T=$($dr.Top) R=$($dr.Right) B=$($dr.Bottom)"
