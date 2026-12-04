@@ -70,7 +70,9 @@ Start-Sleep 8
 # wizard is centered on 1024x768: Next ~ (615,525). Dismiss paging-file popup by its OK button (670,481) if present
 Dismiss-Popups
 Front $wh
-ClickAt 670 481;Start-Sleep 1   # OK on paging-file popup (empty text area otherwise)
+ClickAt 670 481;Start-Sleep 2   # OK on paging-file popup (empty text area otherwise)
+ClickAt 351 551;Start-Sleep 1   # Cancel on Performance Options window if it opened (wizard border otherwise)
+Front $wh;Start-Sleep 1
 Mouse;Shot 'p1-welcome';Log 'p1-welcome'
 $nx=615;$ny=525
 ClickAt $nx $ny;Start-Sleep 2
@@ -122,9 +124,8 @@ $dwh=[IntPtr]::Zero;$t=0
 while($t -lt 30){$dwh=WinByTitle '*New Virtual Machine*';if($dwh -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
 Log "dialog found=$($dwh -ne [IntPtr]::Zero)"
 Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"}
-if($dwh -eq [IntPtr]::Zero){Mouse;Shot 'a1b-after-new-click'}
-else{
-  Front $dwh;Start-Sleep 1
+if($true){
+  Start-Sleep 1;ClickAt 600 277
   Mouse;Shot 'a1-newvm-name';Log 'a1-newvm-name'
   [System.Windows.Forms.SendKeys]::SendWait('Windows 11 Lab');Start-Sleep 2
   Mouse;Shot 'a2-newvm-named';Log 'a2-newvm-named'
