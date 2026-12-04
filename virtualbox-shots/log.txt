@@ -1,19 +1,19 @@
-2026-12-04T18:03:49 latest stable=7.2.22
-2026-12-04T18:03:49 file=VirtualBox-7.2.22-175245-Win.exe
-2026-12-04T18:06:24 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
-2026-12-04T18:06:25 sha256 matches official SHA256SUMS
-2026-12-04T18:06:28 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
-2026-12-04T18:06:53 p1-welcome
-2026-12-04T18:06:58 p2-license
-2026-12-04T18:07:02 p3-license-accepted
-2026-12-04T18:07:06 p4-custom
-2026-12-04T18:07:11 p5-options
-2026-12-04T18:07:25 dismissing popup: Program Compatibility Assistant
-2026-12-04T18:09:15 installed
-2026-12-04T18:09:31 a0-manager
-2026-12-04T18:10:05 dialog found=False
-2026-12-04T18:10:05 win: VirtualBox :: Oracle VirtualBox Manager
-2026-12-04T18:10:05 win: VirtualBox-7.2.22-175245-Win :: VirtualBox Installer
-2026-12-04T18:10:05 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-04T18:10:08 a4-manager-after
-2026-12-04T18:10:09 finished
+2026-12-04T18:16:53 latest stable=7.2.22
+2026-12-04T18:16:53 file=VirtualBox-7.2.22-175245-Win.exe
+2026-12-04T18:19:31 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
+2026-12-04T18:19:31 sha256 matches official SHA256SUMS
+2026-12-04T18:19:34 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
+2026-12-04T18:19:53 p1-welcome
+2026-12-04T18:19:58 p2-license
+2026-12-04T18:20:02 p3-license-accepted
+2026-12-04T18:20:06 p4-custom
+2026-12-04T18:20:11 p5-options
+2026-12-04T18:20:25 dismissing popup: Program Compatibility Assistant
+2026-12-04T18:22:15 installed
+2026-12-04T18:22:17 dismissing popup: Program Compatibility Assistant
+2026-12-04T18:22:38 a0-manager
+2026-12-04T18:23:13 dialog found=False
+2026-12-04T18:23:13 win: VirtualBox :: Oracle VirtualBox Manager
+2026-12-04T18:23:13 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-04T18:23:16 a4-manager-after
+2026-12-04T18:23:16 finished
