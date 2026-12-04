@@ -1,0 +1,18 @@
+2026-12-04T17:08:39 latest stable=7.2.22
+2026-12-04T17:08:39 file=VirtualBox-7.2.22-175245-Win.exe
+2026-12-04T17:11:08 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
+2026-12-04T17:11:09 sha256 matches official SHA256SUMS
+2026-12-04T17:11:11 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
+2026-12-04T17:11:20 installer rect L= T= R= B=
+2026-12-04T17:11:30 p1-welcome
+2026-12-04T17:11:30 no installer rect
+2026-12-04T17:11:37 p2-custom
+2026-12-04T17:11:43 p3-options
+2026-12-04T17:11:44 closing wizard 8512
+2026-12-04T17:12:31 installed
+2026-12-04T17:12:49 manager rect L=255 T=0 R=769 B=751
+2026-12-04T17:12:52 a0-manager
+2026-12-04T17:12:57 new retry
+2026-12-04T17:13:03 a1-newvm-name
+2026-12-04T17:13:06 a4-manager-after
+2026-12-04T17:13:06 finished
