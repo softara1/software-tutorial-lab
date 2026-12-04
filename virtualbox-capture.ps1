@@ -60,10 +60,10 @@ if($sig.SignerCertificate){
 # --- 3. installer wizard shots (no install clicks; silent install below) ---
 $proc=Start-Process $exe -PassThru
 $wh=[IntPtr]::Zero;$r=$null;$t=0
-while($t -lt 90){
+while($t -lt 120){
   Dismiss-Popups
-  $wh=WinByTitle '*VirtualBox*Installer*'
-  if($wh -ne [IntPtr]::Zero){$r=RectOf $wh;if($r){break}}
+  $wh=WinByTitle '*Oracle*VirtualBox*Setup*'
+  if($wh -ne [IntPtr]::Zero){$r=RectOf $wh;if($r -and ($r.Right-$r.Left) -gt 300){break}}
   Start-Sleep 2;$t+=2
 }
 if(!$r){Log 'FATAL no installer window/rect';Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"};exit 1}
@@ -85,15 +85,16 @@ $p2b=HashCrop ($r.Left+30) ($r.Top+50) 400 300
 Log "next2 changed=$($p2b -ne $p2a)"
 Dismiss-Popups;Front $wh;Mouse;Shot 'p3-options';Log 'p3-options'
 # leave the wizard without installing
-Get-Process | Where-Object {$_.MainWindowTitle -like '*VirtualBox*Installer*'} | ForEach-Object {Log "closing wizard $($_.Id)";$_.CloseMainWindow()|Out-Null}
+Get-Process | Where-Object {$_.MainWindowTitle -like '*Oracle*VirtualBox*Setup*'} | ForEach-Object {Log "closing wizard $($_.Id)";$_.CloseMainWindow()|Out-Null}
 Start-Sleep 3
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Dismiss-Popups
-Get-Process | Where-Object {$_.Name -like '*VirtualBox*' -and $_.MainWindowTitle} | Stop-Process -Force -ErrorAction SilentlyContinue
-
-# --- 4. silent install ---
-$p=Start-Process $exe -ArgumentList '-s','-l' -PassThru
-try{Wait-Process -Id $p.Id -Timeout 600 -ErrorAction Stop}catch{Log 'install wait timeout'}
+Stop-Process -Name msiexec -Force -ErrorAction SilentlyContinue
+Get-Process | Where-Object {$_.Name -like 'VirtualBox-*'} | Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep 10
+$p=Start-Process $exe -ArgumentList '--silent','--msiparams','REBOOT=ReallySuppress' -PassThru
+$vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe";$t=0
+while(!(Test-Path $vb) -and $t -lt 300){Dismiss-Popups;Start-Sleep 5;$t+=5}
 Start-Sleep 5
 $vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe"
 if(!(Test-Path $vb)){Log 'FATAL VirtualBox.exe not found after install';exit 1}
