@@ -1,13 +1,8 @@
-2026-12-04T17:22:23 latest stable=7.2.22
-2026-12-04T17:22:23 file=VirtualBox-7.2.22-175245-Win.exe
-2026-12-04T17:26:47 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
-2026-12-04T17:26:48 sha256 matches official SHA256SUMS
-2026-12-04T17:26:51 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
-2026-12-04T17:26:57 installer rect L= T= R= B=
-2026-12-04T17:26:59 p1-welcome
-2026-12-04T17:27:02 next1 changed=True
-2026-12-04T17:27:05 p2-custom
-2026-12-04T17:27:08 next2 changed=False
-2026-12-04T17:27:10 p3-options
-2026-12-04T17:27:10 closing wizard 1208
-2026-12-04T17:27:20 FATAL VirtualBox.exe not found after install
+2026-12-04T17:37:19 latest stable=7.2.22
+2026-12-04T17:37:19 file=VirtualBox-7.2.22-175245-Win.exe
+2026-12-04T17:41:38 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
+2026-12-04T17:41:38 sha256 matches official SHA256SUMS
+2026-12-04T17:41:41 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
+2026-12-04T17:43:42 FATAL no installer window/rect
+2026-12-04T17:43:42 win: VirtualBox-7.2.22-175245-Win :: Oracle VirtualBox 7.2.22 Installer
+2026-12-04T17:43:42 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
