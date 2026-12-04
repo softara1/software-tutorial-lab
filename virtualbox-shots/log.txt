@@ -1,19 +1,23 @@
-2026-12-04T18:16:53 latest stable=7.2.22
-2026-12-04T18:16:53 file=VirtualBox-7.2.22-175245-Win.exe
-2026-12-04T18:19:31 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
-2026-12-04T18:19:31 sha256 matches official SHA256SUMS
-2026-12-04T18:19:34 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
-2026-12-04T18:19:53 p1-welcome
-2026-12-04T18:19:58 p2-license
-2026-12-04T18:20:02 p3-license-accepted
-2026-12-04T18:20:06 p4-custom
-2026-12-04T18:20:11 p5-options
-2026-12-04T18:20:25 dismissing popup: Program Compatibility Assistant
-2026-12-04T18:22:15 installed
-2026-12-04T18:22:17 dismissing popup: Program Compatibility Assistant
-2026-12-04T18:22:38 a0-manager
-2026-12-04T18:23:13 dialog found=False
-2026-12-04T18:23:13 win: VirtualBox :: Oracle VirtualBox Manager
-2026-12-04T18:23:13 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
-2026-12-04T18:23:16 a4-manager-after
-2026-12-04T18:23:16 finished
+2026-12-04T18:30:52 latest stable=7.2.22
+2026-12-04T18:30:52 file=VirtualBox-7.2.22-175245-Win.exe
+2026-12-04T18:33:24 sha256=afd0ff1656cbe04ed88ce619594ae021419d97cce89fa9bdc443e9a963f1713f
+2026-12-04T18:33:25 sha256 matches official SHA256SUMS
+2026-12-04T18:33:27 cert trusted: CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
+2026-12-04T18:33:52 p1-welcome
+2026-12-04T18:33:56 p2-license
+2026-12-04T18:34:00 p3-license-accepted
+2026-12-04T18:34:04 p4-custom
+2026-12-04T18:34:09 p5-options
+2026-12-04T18:34:23 dismissing popup: Program Compatibility Assistant
+2026-12-04T18:36:13 installed
+2026-12-04T18:36:15 dismissing popup: Program Compatibility Assistant
+2026-12-04T18:36:36 a0-manager
+2026-12-04T18:37:11 dialog found=False
+2026-12-04T18:37:11 win: VirtualBox :: Oracle VirtualBox Manager
+2026-12-04T18:37:11 win: WindowsTerminal :: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-04T18:37:15 a1-newvm-name
+2026-12-04T18:37:18 a2-newvm-named
+2026-12-04T18:37:24 a3-newvm-hardware
+2026-12-04T18:37:29 a5-newvm-disk
+2026-12-04T18:37:33 a4-manager-after
+2026-12-04T18:37:34 finished
