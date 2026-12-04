@@ -26,7 +26,7 @@ function RectOf($h){$r=New-Object U32+RECT;$hr=[U32]::DwmGetWindowAttribute($h,9
 function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 function WinByTitle($pat){$p=Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -like $pat} | Select-Object -First 1;if($p){return $p.MainWindowHandle};return [IntPtr]::Zero}
 function Dismiss-Popups{
-  foreach($p in (Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -match 'System Properties|Program Compatibility'})){
+  foreach($p in (Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -match 'System Properties|Program Compatibility|Performance Options|Another installer'})){
     Log "dismissing popup: $($p.MainWindowTitle)"
     try{Front $p.MainWindowHandle;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 1;ClickAt 670 481}catch{}
     try{$p.CloseMainWindow()|Out-Null}catch{}
@@ -92,6 +92,7 @@ Start-Sleep 10
 $p=Start-Process $exe -ArgumentList '--silent','--msiparams','REBOOT=ReallySuppress' -PassThru
 $vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe";$t=0
 while(!(Test-Path $vb) -and $t -lt 300){Dismiss-Popups;Start-Sleep 5;$t+=5}
+Get-Process | Where-Object {$_.Name -like 'VirtualBox-*'} | Stop-Process -Force -ErrorAction SilentlyContinue
 $t2=0;while((Get-Process msiexec,VirtualBox-* -ErrorAction SilentlyContinue) -and $t2 -lt 90){Start-Sleep 3;$t2+=3}
 Start-Sleep 10
 $vb="$env:ProgramFiles\Oracle\VirtualBox\VirtualBox.exe"
@@ -118,23 +119,20 @@ ClickAt $c[0] $c[1];Start-Sleep 3
 $h1=HashCrop 200 200 600 400
 if($h1 -eq $h0){Log 'new retry';ClickAt $c[0] $c[1];Start-Sleep 3}
 $dwh=[IntPtr]::Zero;$t=0
-while($t -lt 30){$dwh=WinByTitle '*Create*';if($dwh -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
+while($t -lt 30){$dwh=WinByTitle '*New Virtual Machine*';if($dwh -ne [IntPtr]::Zero){break};Start-Sleep 2;$t+=2}
 Log "dialog found=$($dwh -ne [IntPtr]::Zero)"
 Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"}
 if($dwh -eq [IntPtr]::Zero){Mouse;Shot 'a1b-after-new-click'}
-if($dwh -ne [IntPtr]::Zero){
-  Front $dwh
-  $dr=RectOf $dwh;Log "dialog rect L=$($dr.Left) T=$($dr.Top) R=$($dr.Right) B=$($dr.Bottom)"
+else{
+  Front $dwh;Start-Sleep 1
   Mouse;Shot 'a1-newvm-name';Log 'a1-newvm-name'
-  $nx=[int]($dr.Right-70);$ny=[int]($dr.Bottom-40)
-  $q0=HashCrop ($dr.Left+30) ($dr.Top+50) 400 300
-  ClickAt $nx $ny;Start-Sleep 2
-  $q1=HashCrop ($dr.Left+30) ($dr.Top+50) 400 300
-  if($q1 -ne $q0){Mouse;Shot 'a2-newvm-hardware';Log 'a2-newvm-hardware'
-    ClickAt $nx $ny;Start-Sleep 2;Mouse;Shot 'a3-newvm-disk';Log 'a3-newvm-disk'
-  }else{Log 'next click did nothing'}
-  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
-  Dismiss-Popups
+  [System.Windows.Forms.SendKeys]::SendWait('Windows 11 Lab');Start-Sleep 2
+  Mouse;Shot 'a2-newvm-named';Log 'a2-newvm-named'
+  ClickAt 783 542;Start-Sleep 3
+  Mouse;Shot 'a3-newvm-hardware';Log 'a3-newvm-hardware'
+  ClickAt 783 542;Start-Sleep 3
+  Mouse;Shot 'a5-newvm-disk';Log 'a5-newvm-disk'
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 2
 }
 Front $mwh;Mouse;Shot 'a4-manager-after';Log 'a4-manager-after'
 
