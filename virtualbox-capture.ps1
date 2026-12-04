@@ -28,7 +28,7 @@ function WinByTitle($pat){$p=Get-Process -ErrorAction SilentlyContinue | Where-O
 function Dismiss-Popups{
   foreach($p in (Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -match 'System Properties|Program Compatibility'})){
     Log "dismissing popup: $($p.MainWindowTitle)"
-    try{Front $p.MainWindowHandle;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 1}catch{}
+    try{Front $p.MainWindowHandle;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 1;ClickAt 670 481}catch{}
     try{$p.CloseMainWindow()|Out-Null}catch{}
     Start-Sleep 1
   }
@@ -59,33 +59,30 @@ if($sig.SignerCertificate){
 
 # --- 3. installer wizard shots (no install clicks; silent install below) ---
 $proc=Start-Process $exe -PassThru
-$wh=[IntPtr]::Zero;$r=$null;$t=0
+$wh=[IntPtr]::Zero;$t=0
 while($t -lt 120){
-  Dismiss-Popups
-  $wh=WinByTitle '*Oracle*VirtualBox*Setup*'
-  if($wh -ne [IntPtr]::Zero){$r=RectOf $wh;if($r -and ($r.Right-$r.Left) -gt 300){break}}
+  $wh=WinByTitle '*Oracle VirtualBox*Installer*'
+  if($wh -ne [IntPtr]::Zero){break}
   Start-Sleep 2;$t+=2
 }
-if(!$r){Log 'FATAL no installer window/rect';Get-Process | Where-Object {$_.MainWindowTitle} | ForEach-Object {Log "win: $($_.ProcessName) :: $($_.MainWindowTitle)"};exit 1}
-Start-Sleep 3;Dismiss-Popups;Front $wh
-$r=RectOf $wh;Log "installer rect L=$($r.Left) T=$($r.Top) R=$($r.Right) B=$($r.Bottom)"
-function IP($dx,$dy){$rr=RectOf $script:wh;if(!$rr){return @(0,0)};return @([int]($rr.Left+$dx),[int]($rr.Top+$dy))}
+if($wh -eq [IntPtr]::Zero){Log 'FATAL no installer window';exit 1}
+Start-Sleep 8
+# wizard is centered on 1024x768: Next ~ (615,525). Dismiss paging-file popup by its OK button (670,481) if present
+Dismiss-Popups
+Front $wh
 Mouse;Shot 'p1-welcome';Log 'p1-welcome'
-# wizard is ~623 wide, Next button near bottom-right of client area
-$ww=$r.Right-$r.Left;$wh2=$r.Bottom-$r.Top
-$nx=$r.Left+$ww-70;$ny=$r.Top+$wh2-40
-$p0=HashCrop ($r.Left+30) ($r.Top+50) 400 300
+$nx=615;$ny=525
+$p0=HashCrop 270 200 480 300
 ClickAt $nx $ny;Start-Sleep 2
-$p1=HashCrop ($r.Left+30) ($r.Top+50) 400 300
+$p1=HashCrop 270 200 480 300
 Log "next1 changed=$($p1 -ne $p0)"
-Dismiss-Popups;Front $wh;Mouse;Shot 'p2-custom';Log 'p2-custom'
-$p2a=HashCrop ($r.Left+30) ($r.Top+50) 400 300
+Dismiss-Popups;Mouse;Shot 'p2-custom';Log 'p2-custom'
 ClickAt $nx $ny;Start-Sleep 2
-$p2b=HashCrop ($r.Left+30) ($r.Top+50) 400 300
-Log "next2 changed=$($p2b -ne $p2a)"
-Dismiss-Popups;Front $wh;Mouse;Shot 'p3-options';Log 'p3-options'
+$p2=HashCrop 270 200 480 300
+Log "next2 changed=$($p2 -ne $p1)"
+Dismiss-Popups;Mouse;Shot 'p3-options';Log 'p3-options'
 # leave the wizard without installing
-Get-Process | Where-Object {$_.MainWindowTitle -like '*Oracle*VirtualBox*Setup*'} | ForEach-Object {Log "closing wizard $($_.Id)";$_.CloseMainWindow()|Out-Null}
+Get-Process | Where-Object {$_.MainWindowTitle -like '*Oracle VirtualBox*Installer*'} | ForEach-Object {Log "closing wizard $($_.Id)";$_.CloseMainWindow()|Out-Null}
 Start-Sleep 3
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 1
 Dismiss-Popups
