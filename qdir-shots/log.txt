@@ -1,0 +1,14 @@
+2026-12-08T09:36:05 installer=D:\a\software-tutorial-lab\software-tutorial-lab\qdir\Q-Dir_Installer_x64.exe version=12.87.0.0
+2026-12-08T09:36:24 q01-download-page
+2026-12-08T09:36:37 q02-installer-file
+2026-12-08T09:36:43 setup window titles: qdir - File Explorer | Quick Install Q-Dir 12.87 | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+2026-12-08T09:36:48 q03-setup-1
+2026-12-08T09:36:51 q04-setup-accepted
+2026-12-08T09:36:55 q05-setup-2
+2026-12-08T09:36:59 q06-setup-3
+2026-12-08T09:37:08 q07-setup-4
+2026-12-08T09:37:17 q08-setup-5
+2026-12-08T09:37:26 q09-setup-6
+2026-12-08T09:37:26 starting installed app: C:\Program Files\Q-Dir\Q-Dir.exe
+2026-12-08T09:38:57 FATAL no Q-Dir window
+2026-12-08T09:38:57 titles: qdir - File Explorer | License-Agreement | License-Agreement | C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
