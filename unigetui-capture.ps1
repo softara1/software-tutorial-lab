@@ -65,7 +65,7 @@ Dismiss-Popups;Front $wh;Start-Sleep 60
 Mouse;Shot 'u2-main';Log 'u2-main'
 ClickAt 687 426;Start-Sleep 2
 ClickAt 640 417;Start-Sleep 1
-[System.Windows.Forms.SendKeys]::SendWait('password manager');Start-Sleep 15
+[System.Windows.Forms.SendKeys]::SendWait('password manager');Start-Sleep 60
 Dismiss-Popups;Front $wh;Start-Sleep 2
 Mouse;Shot 'u3-clean';Log 'u3-clean'
 
