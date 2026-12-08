@@ -60,8 +60,8 @@ $sh.MinimizeAll();Start-Sleep 2
 Start-Process $exe.FullName
 $wh=[IntPtr]::Zero;$t=0
 while($t -lt 120){Dismiss-Popups;$wh=WinByTitle '*Q-Dir*';if($wh -eq [IntPtr]::Zero){$wh=WinByTitle '*Setup*'};if($wh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
-if($wh -eq [IntPtr]::Zero){Log 'FATAL no setup window';Log ('titles: '+(Titles() -join ' | '));exit 1}
-Log ('setup window titles: '+(Titles() -join ' | '))
+if($wh -eq [IntPtr]::Zero){Log 'FATAL no setup window';$tt=Titles;Log ('titles: '+($tt -join ' | '));exit 1}
+$tt=Titles;Log ('setup window titles: '+($tt -join ' | '))
 Front $wh;Start-Sleep 3
 Mouse;Shot 'q03-setup-1';Log 'q03-setup-1'
 [System.Windows.Forms.SendKeys]::SendWait('%i');Start-Sleep 1
@@ -85,7 +85,7 @@ $qh=WinByTitle '*Q-Dir*'
 if($qh -eq [IntPtr]::Zero -and $app){Log "starting installed app: $app";Start-Process $app}
 $t=0
 while($t -lt 90){Dismiss-Popups;$qh=WinByTitle '*Q-Dir*';if($qh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
-if($qh -eq [IntPtr]::Zero){Log 'FATAL no Q-Dir window';Log ('titles: '+(Titles() -join ' | '));exit 1}
+if($qh -eq [IntPtr]::Zero){Log 'FATAL no Q-Dir window';$tt=Titles;Log ('titles: '+($tt -join ' | '));exit 1}
 Front $qh;Start-Sleep 5
 Mouse;Shot 'q10-first-run';Log 'q10-first-run'
 [System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
@@ -96,7 +96,7 @@ Mouse;Shot 'q12-after-tab-enter';Log 'q12-after-tab-enter'
 $qh2=WinByTitle '*Q-Dir*'
 if($qh2 -ne [IntPtr]::Zero){$null=[U32]::ShowWindow($qh2,3);Front $qh2;Start-Sleep 4}
 Mouse;Shot 'q13-main-window';Log 'q13-main-window'
-Log ('final titles: '+(Titles() -join ' | '))
+$tt=Titles;Log ('final titles: '+($tt -join ' | '))
 
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
