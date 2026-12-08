@@ -18,7 +18,6 @@ function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Poin
 function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 1}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
 function WinByTitle($pat){$p=Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -like $pat} | Select-Object -First 1;if($p){return $p.MainWindowHandle};return [IntPtr]::Zero}
-function Titles(){Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle} | ForEach-Object {$_.MainWindowTitle}}
 function Dismiss-Popups{
   foreach($p in (Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowTitle -match 'System Properties|Program Compatibility|Performance Options|Another installer'})){
     Log "dismissing popup: $($p.MainWindowTitle)"
@@ -39,12 +38,13 @@ $fv=$exe.VersionInfo.ProductVersion;Log "installer=$($exe.FullName) version=$fv"
 
 # --- 2. official download page in Edge (real browser shot) ---
 $sh.MinimizeAll();Start-Sleep 2
-$edge=@("$env:ProgramFiles (x86)\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe","${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") | Where-Object {Test-Path $_} | Select-Object -First 1
+$edge=@("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe","$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object {Test-Path $_} | Select-Object -First 1
 if(!$edge){$edge='msedge.exe'}
 Start-Process $edge -ArgumentList '--no-first-run','--no-default-browser-check','--start-maximized','https://www.softwareok.com/?seite=Freeware/Q-Dir'
 Start-Sleep 15;Dismiss-Popups
 $eh=WinByTitle '*Q-Dir*';if($eh -eq [IntPtr]::Zero){$eh=WinByTitle '*Edge*'}
 if($eh -ne [IntPtr]::Zero){$null=[U32]::ShowWindow($eh,3);Front $eh}
+ClickAt 733 653;Start-Sleep 2
 Mouse;Shot 'q01-download-page';Log 'q01-download-page'
 Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue;Start-Sleep 3
 
@@ -55,48 +55,35 @@ Start-Sleep 6;Dismiss-Popups
 $xh=WinByTitle '*qdir*';if($xh -ne [IntPtr]::Zero){$null=[U32]::ShowWindow($xh,3);Front $xh}
 Mouse;Shot 'q02-installer-file';Log 'q02-installer-file'
 
-# --- 4. run the installer interactively, capturing every wizard page ---
+# --- 4. run the installer: single Quick Install page, click Install ---
 $sh.MinimizeAll();Start-Sleep 2
 Start-Process $exe.FullName
 $wh=[IntPtr]::Zero;$t=0
-while($t -lt 120){Dismiss-Popups;$wh=WinByTitle '*Q-Dir*';if($wh -eq [IntPtr]::Zero){$wh=WinByTitle '*Setup*'};if($wh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
-if($wh -eq [IntPtr]::Zero){Log 'FATAL no setup window';$tt=Titles;Log ('titles: '+($tt -join ' | '));exit 1}
-$tt=Titles;Log ('setup window titles: '+($tt -join ' | '))
+while($t -lt 120){Dismiss-Popups;$wh=WinByTitle '*Quick Install*';if($wh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
+if($wh -eq [IntPtr]::Zero){Log 'FATAL no setup window';$tt=Get-Process -ErrorAction SilentlyContinue|Where-Object{$_.MainWindowTitle}|ForEach-Object{$_.MainWindowTitle};Log ('titles: '+($tt -join ' | '));exit 1}
 Front $wh;Start-Sleep 3
-Mouse;Shot 'q03-setup-1';Log 'q03-setup-1'
-[System.Windows.Forms.SendKeys]::SendWait('%i');Start-Sleep 1
-[System.Windows.Forms.SendKeys]::SendWait('%a');Start-Sleep 1
-Mouse;Shot 'q04-setup-accepted';Log 'q04-setup-accepted'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
-Mouse;Shot 'q05-setup-2';Log 'q05-setup-2'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
-Mouse;Shot 'q06-setup-3';Log 'q06-setup-3'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 8
-Mouse;Shot 'q07-setup-4';Log 'q07-setup-4'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 8
-Mouse;Shot 'q08-setup-5';Log 'q08-setup-5'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 8
-Mouse;Shot 'q09-setup-6';Log 'q09-setup-6'
+Mouse;Shot 'q03-quick-install';Log 'q03-quick-install'
+ClickAt 714 522;Start-Sleep 3
+Mouse;Shot 'q04-after-install-click';Log 'q04-after-install-click'
 
-# --- 5. first run of Q-Dir (launched by installer or start it) ---
-$app="$env:ProgramFiles\Q-Dir\Q-Dir.exe"
-if(!(Test-Path $app)){$app=Get-ChildItem "$env:ProgramFiles","${env:ProgramFiles(x86)}" -Recurse -Filter 'Q-Dir.exe' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName}
-$qh=WinByTitle '*Q-Dir*'
-if($qh -eq [IntPtr]::Zero -and $app){Log "starting installed app: $app";Start-Process $app}
-$t=0
+# --- 5. first-run License-Agreement: accept, then main window ---
+$lh=[IntPtr]::Zero;$t=0
+while($t -lt 120){Dismiss-Popups;$lh=WinByTitle '*License*';if($lh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
+if($lh -ne [IntPtr]::Zero){
+  Front $lh;Start-Sleep 3
+  Mouse;Shot 'q05-license';Log 'q05-license'
+  ClickAt 241 474;Start-Sleep 2
+  Mouse;Shot 'q06-license-accepted';Log 'q06-license-accepted'
+  ClickAt 810 467;Start-Sleep 5
+  Mouse;Shot 'q07-after-license-ok';Log 'q07-after-license-ok'
+}else{Log 'WARN no license window appeared'}
+$qh=[IntPtr]::Zero;$t=0
 while($t -lt 90){Dismiss-Popups;$qh=WinByTitle '*Q-Dir*';if($qh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
-if($qh -eq [IntPtr]::Zero){Log 'FATAL no Q-Dir window';$tt=Titles;Log ('titles: '+($tt -join ' | '));exit 1}
-Front $qh;Start-Sleep 5
-Mouse;Shot 'q10-first-run';Log 'q10-first-run'
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
-Mouse;Shot 'q11-after-enter';Log 'q11-after-enter'
-[System.Windows.Forms.SendKeys]::SendWait('{TAB}');Start-Sleep 1
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
-Mouse;Shot 'q12-after-tab-enter';Log 'q12-after-tab-enter'
-$qh2=WinByTitle '*Q-Dir*'
-if($qh2 -ne [IntPtr]::Zero){$null=[U32]::ShowWindow($qh2,3);Front $qh2;Start-Sleep 4}
-Mouse;Shot 'q13-main-window';Log 'q13-main-window'
-$tt=Titles;Log ('final titles: '+($tt -join ' | '))
-
+if($qh -eq [IntPtr]::Zero){Log 'FATAL no Q-Dir main window';$tt=Get-Process -ErrorAction SilentlyContinue|Where-Object{$_.MainWindowTitle}|ForEach-Object{$_.MainWindowTitle};Log ('titles: '+($tt -join ' | '))}else{
+  $null=[U32]::ShowWindow($qh,3);Front $qh;Start-Sleep 5
+  Mouse;Shot 'q08-main-window';Log 'q08-main-window'
+  Start-Sleep 10;Dismiss-Popups;Front $qh
+  Mouse;Shot 'q09-main-settled';Log 'q09-main-settled'
+}
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
