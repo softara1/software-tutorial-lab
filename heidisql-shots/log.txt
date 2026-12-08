@@ -1,0 +1,4 @@
+2026-12-08T06:45:39 installer product version=12.23.0.7453                                      
+2026-12-08T06:45:44 installed heidisql.exe version=
+2026-12-08T06:45:58 h1-session-manager
+2026-12-08T06:46:00 finished
