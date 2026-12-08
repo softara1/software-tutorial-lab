@@ -44,7 +44,7 @@ while(!$app -and $t -lt 600){foreach($c in $cands){if(Test-Path $c){$app=$c;brea
 if(!$app){Log 'FATAL UniGetUI.exe not found after install (600s)';try{Stop-Process -Id $ip.Id -Force -ErrorAction SilentlyContinue}catch{};exit 1}
 try{Stop-Process -Id $ip.Id -Force -ErrorAction SilentlyContinue}catch{}
 Get-Process | Where-Object {$_.Name -match 'UniGetUI.Installer'} | ForEach-Object {try{$_.Kill()}catch{}}
-Log "install done after ${t}s
+Log "install done after ${t}s"
 $av=(Get-Item $app).VersionInfo.ProductVersion;Log "installed UniGetUI.exe version=$av at $app"
 
 # --- 3. launch: first-run welcome may appear; capture it, then the main window ---
