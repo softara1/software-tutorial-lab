@@ -36,31 +36,36 @@ $exe="$PWD\UniGetUI.Installer.exe"
 Invoke-WebRequest $asset.browser_download_url -OutFile $exe -UseBasicParsing -TimeoutSec 900
 $fv=(Get-Item $exe).VersionInfo.ProductVersion;Log "installer product version=$fv"
 
-# --- 2. silent install (async: the installer wrapper never returns with -Wait) ---
+# --- 2. silent install (async; wait for exe AND natural installer exit, never kill) ---
 $ip=Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -PassThru
 $cands=@("$env:LOCALAPPDATA\Programs\UniGetUI\UniGetUI.exe","$env:ProgramFiles\UniGetUI\UniGetUI.exe")
 $app=$null;$t=0
-while(!$app -and $t -lt 600){foreach($c in $cands){if(Test-Path $c){$app=$c;break}};if(!$app){Dismiss-Popups;Start-Sleep 3;$t+=3}}
-if(!$app){Log 'FATAL UniGetUI.exe not found after install (600s)';try{Stop-Process -Id $ip.Id -Force -ErrorAction SilentlyContinue}catch{};exit 1}
-try{Stop-Process -Id $ip.Id -Force -ErrorAction SilentlyContinue}catch{}
-Get-Process | Where-Object {$_.Name -match 'UniGetUI.Installer'} | ForEach-Object {try{$_.Kill()}catch{}}
-Log "install done after ${t}s"
+while($t -lt 600){
+  foreach($c in $cands){if(Test-Path $c){$app=$c;break}}
+  if($app -and $ip.HasExited){break}
+  Dismiss-Popups;Start-Sleep 3;$t+=3
+}
+if(!$app){Log 'FATAL UniGetUI.exe not found after install (600s)';exit 1}
+if(!$ip.HasExited){Log "WARN installer still running after ${t}s, proceeding"}
 $av=(Get-Item $app).VersionInfo.ProductVersion;Log "installed UniGetUI.exe version=$av at $app"
 
-# --- 3. launch: first-run welcome may appear; capture it, then the main window ---
+# --- 3. launch (reuse the process if the installer already started it) ---
 $sh.MinimizeAll();Start-Sleep 2;Dismiss-Popups
-Start-Process $app
+if(!(Get-Process -Name UniGetUI -ErrorAction SilentlyContinue)){Start-Process $app}
 $wh=[IntPtr]::Zero;$t=0
 while($t -lt 150){Dismiss-Popups;$wh=WinByTitle '*UniGetUI*';if($wh -ne [IntPtr]::Zero){break};Start-Sleep 3;$t+=3}
 if($wh -eq [IntPtr]::Zero){Log 'FATAL no UniGetUI window';exit 1}
-Start-Sleep 8;Dismiss-Popups;Front $wh
+Start-Sleep 10;Dismiss-Popups;Front $wh
 Mouse;Shot 'u1-first-window';Log 'u1-first-window'
-# try to finish any welcome wizard: press ESC then ENTER
+
+# --- 4. dismiss dialogs, let packages load, capture clean main window ---
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 2
-[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3
-Dismiss-Popups;Front $wh
-$null=[U32]::ShowWindow($wh,3);Start-Sleep 2;Front $wh
+ClickAt 933 564;Start-Sleep 2
+Dismiss-Popups;Front $wh;Start-Sleep 18
 Mouse;Shot 'u2-main';Log 'u2-main'
+ClickAt 687 426;Start-Sleep 2
+Dismiss-Popups;Front $wh;Start-Sleep 3
+Mouse;Shot 'u3-clean';Log 'u3-clean'
 
 Get-ChildItem $out -Filter *.png | ForEach-Object {[Convert]::ToBase64String([IO.File]::ReadAllBytes($_.FullName))|Set-Content ($_.FullName+'.b64.txt') -NoNewline}
 Log 'finished'
