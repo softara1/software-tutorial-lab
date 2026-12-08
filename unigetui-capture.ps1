@@ -62,10 +62,13 @@ Mouse;Shot 'u1-first-window';Log 'u1-first-window'
 [System.Windows.Forms.SendKeys]::SendWait('{ESC}');Start-Sleep 2
 ClickAt 933 564;Start-Sleep 2
 Dismiss-Popups;Front $wh;Start-Sleep 60
-Mouse;Shot 'u2-main';Log 'u2-main'
 ClickAt 687 426;Start-Sleep 2
 ClickAt 640 417;Start-Sleep 1
-[System.Windows.Forms.SendKeys]::SendWait('password manager');Start-Sleep 60
+[System.Windows.Forms.SendKeys]::SendWait('password manager');Start-Sleep 3
+[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 30
+Dismiss-Popups;Front $wh;Start-Sleep 2
+Mouse;Shot 'u2-main';Log 'u2-main'
+ClickAt 82 168;Start-Sleep 25
 Dismiss-Popups;Front $wh;Start-Sleep 2
 Mouse;Shot 'u3-clean';Log 'u3-clean'
 
