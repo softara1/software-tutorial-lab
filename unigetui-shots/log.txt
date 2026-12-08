@@ -1,2 +1,7 @@
-2026-12-08T06:44:58 latest tag=v2026.3.6
-2026-12-08T06:45:34 installer product version=2026.3.6.0                                        
+2026-12-08T07:36:50 latest tag=v2026.3.6
+2026-12-08T07:37:32 installer product version=2026.3.6.0                                        
+2026-12-08T07:37:38 install done after 6s
+2026-12-08T07:37:38 installed UniGetUI.exe version=2026.3.6 at C:\Users\runneradmin\AppData\Local\Programs\UniGetUI\UniGetUI.exe
+2026-12-08T07:37:54 u1-first-window
+2026-12-08T07:38:04 u2-main
+2026-12-08T07:38:04 finished
