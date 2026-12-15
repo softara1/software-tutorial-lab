@@ -76,19 +76,18 @@ jobs:
           w.set_focus();time.sleep(.65)
           start=capture(w,'01-dialog');items=scan(start)
           (out/'dialog-ocr.json').write_text(json.dumps(items,indent=2))
-          headers=sorted(choose(items,'standard'),key=lambda x:(x['y']//8,x['x']))
-          assert len(headers)>=3,headers
-          first=min(headers,key=lambda x:x['x']);click(w,first['x']+first['w']//2,first['y']+first['h']//2)
-          time.sleep(.4); selected=capture(w,'02-selected'); sel=scan(selected)
-          label=min(choose(sel,'column'),key=lambda x:abs(x['y']-first['y']))
-          button_y=label['y']+label['h']//2
-          click(w,selected.width-26,button_y); ui.press('home');ui.press('down');ui.press('enter');time.sleep(.45)
-          now=capture(w,'03-column-as-text'); labels=scan(now)
-          (out/'selected-ocr.json').write_text(json.dumps(labels,indent=2))
-          assert any(abs(x['y']-first['y'])<16 and abs(x['x']-first['x'])<40 for x in choose(labels,'text')),labels
-          accept=next((x for x in reversed(choose(labels,'ok')) if x['y']>now.height*.80),None)
-          assert accept,labels
-          click(w,accept['x']+accept['w']//2,accept['y']+accept['h']//2)
+          assert 430<=start.width<=468 and 635<=start.height<=680,(start.width,start.height)
+          def point(x,y):
+              return round(x*start.width/448),round(y*start.height/659)
+          click(w,*point(64,416));time.sleep(.5)
+          selected=capture(w,'02-selected')
+          click(w,*point(178,389));ui.press('home');ui.press('down');ui.press('enter');time.sleep(.55)
+          now=capture(w,'03-column-as-text')
+          labels=scan(now); (out/'selected-ocr.json').write_text(json.dumps(labels,indent=2))
+          region=now.crop((*point(40,408),*point(92,424)))
+          label=ocr.image_to_string(region.resize((region.width*4,region.height*4)),config='--psm 7').strip().lower()
+          assert 'text' in label,(label,labels)
+          click(w,*point(301,630))
           calc=wait(lambda:find('LibreOffice Calc'),'Calc sheet did not open',100)
           calc.move_window(60,50,930,578);calc.set_focus();time.sleep(1);ui.hotkey('ctrl','home')
           capture(calc,'04-sheet-result')
@@ -97,7 +96,7 @@ jobs:
           try: visible=cb.GetClipboardData(cb.CF_UNICODETEXT)
           finally:cb.CloseClipboard()
           rows=visible.strip().splitlines();assert rows==['code\tname\tqty','00125\tNotebook\t3','00007\tPen\t2'],rows
-          (out/'qa.json').write_text(json.dumps({'columns':headers,'first_header':first,'clipboard_rows':rows},indent=2)); print(rows)
+          (out/'qa.json').write_text(json.dumps({'preview_column_type':label,'clipboard_rows':rows},indent=2)); print(rows)
           proc.terminate()
           '@ | Set-Content -Encoding utf8 capture.py
           python capture.py
