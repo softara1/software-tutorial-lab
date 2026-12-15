@@ -1,0 +1,168 @@
+name: VLC alternate audio track screenshot QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/vlc-audio-track-qa.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify the official portable VLC archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 95 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VideoLAN download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VideoLAN archive digest mismatch' }
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-program
+          choco install tesseract -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Tesseract setup failed' }
+          python -m pip install pyautogui pytesseract pillow imageio-ffmpeg
+      - name: Open a two-track video and capture the Windows Audio menu
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, os, re, socket, subprocess, time
+          from collections import defaultdict
+          from pathlib import Path
+          import imageio_ffmpeg
+          import pyautogui as ui
+          import pygetwindow as gw
+          import pytesseract as tess
+          from PIL import Image, ImageDraw, ImageFont, ImageGrab, ImageOps
+
+          ctypes.windll.user32.SetProcessDPIAware()
+          root = Path.cwd()
+          out = root / 'vlc-evidence'
+          out.mkdir(exist_ok=True)
+          tess.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+          ui.PAUSE = .18
+          ff = imageio_ffmpeg.get_ffmpeg_exe()
+          fixture = root / 'two-audio-tracks.mkv'
+          card = root / 'test-card.png'
+          im=Image.new('RGB',(960,540),'#192c46'); d=ImageDraw.Draw(im)
+          for n in range(0,960,48): d.line((n,0,n,540),fill='#213650',width=1)
+          for n in range(0,540,48): d.line((0,n,960,n),fill='#213650',width=1)
+          d.rounded_rectangle((112,133,848,404),30,fill='#132239',outline='#5f91a8',width=4)
+          f=ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf',58)
+          small=ImageFont.truetype(r'C:\Windows\Fonts\arial.ttf',31)
+          d.text((480,205),'Two audio tracks',font=f,fill='white',anchor='mm')
+          d.text((480,307),'Track A: low tone     |     Track B: high tone',font=small,fill='#95d9f3',anchor='mm')
+          im.save(card)
+          subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-loop','1','-framerate','12','-i',str(card),'-f','lavfi','-i','sine=frequency=440:sample_rate=48000','-f','lavfi','-i','sine=frequency=880:sample_rate=48000','-map','0:v','-map','1:a','-map','2:a','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast','-c:a','aac','-t','90','-metadata:s:a:0','title=Track A - Low tone','-metadata:s:a:1','title=Track B - High tone','-disposition:a:0','default','-disposition:a:1','0',str(fixture)],check=True)
+          info=subprocess.run([ff,'-hide_banner','-i',str(fixture)],capture_output=True,text=True).stderr
+          assert all(x in info for x in ('Track A - Low tone','Track B - High tone')) and info.count('Audio:')==2
+          vlc=next((root/'vlc-program').rglob('vlc.exe'))
+          logs = root/'vlc-ui-debug.log'
+          with socket.socket() as probe:
+              probe.bind(('127.0.0.1',0))
+              port=probe.getsockname()[1]
+          proc=subprocess.Popen([str(vlc),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-loop','--no-repeat','--extraintf=rc',f'--rc-host=127.0.0.1:{port}','--file-logging','--logfile='+str(logs),'-vv',str(fixture)])
+
+          def command(sock, name):
+              sock.sendall((name+'\n').encode('ascii'))
+              end=time.monotonic()+2
+              result=b''
+              while time.monotonic()<end:
+                  try:
+                      data=sock.recv(8192)
+                      if not data: break
+                      result += data
+                  except socket.timeout:
+                      if result: break
+              return result.decode('utf-8','replace')
+
+          def playback(sock, track):
+              state=command(sock,'atrack')
+              selected=[line for line in state.splitlines() if line.rstrip().endswith('*')]
+              assert len(selected)==1 and track in selected[0],state
+              t=command(sock,'get_time')
+              nums=re.findall(r'(?m)^\s*(?:>\s*)?(\d+)\s*$',t)
+              assert nums,t
+              return selected[0].strip(),int(nums[-1])
+
+          def window():
+              for _ in range(40):
+                  for x in gw.getAllWindows():
+                      if 'VLC media player' in x.title and x.width > 240:
+                          return x
+                  time.sleep(.5)
+              raise ValueError('VLC window did not open')
+
+          def bounds(w):
+              sw,sh=ui.size()
+              return max(w.left,0),max(w.top,0),min(w.right,sw),min(w.bottom,sh)
+
+          def snap(w,n):
+              ImageGrab.grab().crop(bounds(w)).save(out/(n+'.png'))
+
+          def lines(crop):
+              i=ImageGrab.grab().crop(crop)
+              i=ImageOps.autocontrast(ImageOps.grayscale(i)).resize((i.width*2,i.height*2))
+              r=tess.image_to_data(i,lang='eng',config='--psm 11',output_type=tess.Output.DICT)
+              groups=defaultdict(list)
+              for k,t in enumerate(r['text']):
+                  if t.strip(): groups[(r['block_num'][k],r['par_num'][k],r['line_num'][k])].append((t,r['left'][k],r['top'][k],r['width'][k],r['height'][k]))
+              for v in groups.values():
+                  l=min(x[1] for x in v);t=min(x[2] for x in v);r=max(x[1]+x[3] for x in v);b=max(x[2]+x[4] for x in v)
+                  yield ' '.join(x[0] for x in v),(crop[0]+(l+r)//4,crop[1]+(t+b)//4)
+
+          def seek(box, patt):
+              for _ in range(3):
+                  rows=list(lines(box))
+                  for t,xy in rows:
+                      if re.search(patt,t,re.I): return t,xy
+                  time.sleep(.3)
+              raise ValueError((patt,rows))
+
+          w=window(); sw,sh=ui.size();w.moveTo(28,35);w.resizeTo(min(1030,sw-75),min(682,sh-100));time.sleep(1.7)
+          ui.moveTo(w.left+w.width-50,w.top+120)
+          snap(w,'01-player')
+          for _ in range(20):
+              try:
+                  rc=socket.create_connection(('127.0.0.1',port),timeout=.5)
+                  break
+              except OSError:
+                  time.sleep(.3)
+          else:
+              raise ValueError('VLC playback state unavailable')
+          rc.settimeout(.3)
+          before,t0=playback(rc,'Track A')
+          a=bounds(w); title=(a[0],a[1]+20,a[0]+470,a[1]+75); menu=(a[0],a[1]+46,a[0]+430,a[1]+310)
+          try:
+              _,apos=seek(title,r'\bAudio\b');ui.click(*apos)
+          except ValueError:
+              ui.hotkey('alt','a')
+          time.sleep(.65);snap(w,'02-audio-menu')
+          _,track=seek(menu,r'Audio\s+Track');ui.moveTo(*track,duration=.12);time.sleep(.65)
+          snap(w,'03-track-menu')
+          sub=(track[0]+62,track[1]-20,min(a[2],track[0]+475),track[1]+115)
+          _,trackb=seek(sub,r'Track\s+B|High\s+tone');ui.click(*trackb);time.sleep(.65)
+          try:
+              _,apos=seek(title,r'\bAudio\b');ui.click(*apos)
+          except ValueError:
+              ui.hotkey('alt','a')
+          time.sleep(.45);_,track=seek(menu,r'Audio\s+Track');ui.moveTo(*track,duration=.12);time.sleep(.65)
+          snap(w,'04-track-switched')
+          seek(sub,r'Track\s+A|Low\s+tone');seek(sub,r'Track\s+B|High\s+tone')
+          after,t1=playback(rc,'Track B')
+          assert t1>t0,(t0,t1)
+          rc.close()
+          (out/'check.txt').write_text(f'VLC actual playback before: {before} at {t0}s. After menu selection: {after} at {t1}s.\n'+info+'\nVerified visible menu: selected Track B - High tone and reopened the two-track menu for the before/after selection screenshots.\n',encoding='utf-8')
+          proc.terminate()
+          '@ | Set-Content -Encoding utf8 windows-vlc.py
+          python -u windows-vlc.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-audio-switch-windows
+          path: vlc-evidence/
+          if-no-files-found: warn
+          retention-days: 1
