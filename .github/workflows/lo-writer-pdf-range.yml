@@ -39,6 +39,7 @@ jobs:
           import pytesseract as tess
           from docx import Document
           from docx.shared import Pt, RGBColor
+          from docx.enum.text import WD_ALIGN_PARAGRAPH
           from pypdf import PdfReader
 
           ctypes.windll.user32.SetProcessDPIAware()
@@ -52,12 +53,16 @@ jobs:
           for i, title in enumerate(words, 1):
               if i > 1: doc.add_page_break()
               p = doc.add_paragraph()
-              p.add_run('مستند تجريبي  |  تصدير صفحات إلى PDF')
+              p.add_run('مستند تجريبي لتصدير الصفحات')
+              p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
               q = doc.add_heading(title, level=1)
+              q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
               p = doc.add_paragraph(f'Original page {i}')
+              p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
               p.runs[0].font.size = Pt(24)
               p.runs[0].font.color.rgb = RGBColor.from_string('0B5B78')
-              doc.add_paragraph('يُستخدم هذا المستند لتجربة اختيار صفحات من الملف الأصلي دون تعديل محتواه.')
+              p = doc.add_paragraph('يُستخدم هذا المستند لتجربة اختيار صفحات من الملف الأصلي دون تعديل محتواه.')
+              p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
           a = root / 'sample-writer.docx'
           doc.save(a)
           b = root / 'selected-pages.pdf'
@@ -115,9 +120,9 @@ jobs:
               ui.hotkey('alt','f');time.sleep(.6)
               snap(w,'01-file-menu')
               x,y=center(seek(area,r'^.?Export As\s*[^a-z]*$'))
-              ui.moveTo(x,y,duration=.3);time.sleep(.8)
+              ui.click(x,y);time.sleep(.75)
               snap(w,'02-export-menu')
-              r=seek(area,r'^.?Export as PDF\b')
+              r=seek((area[0]+202,y-24,min(area[0]+530,area[2]),y+27),r'Export as PDF\b')
               ui.click(*center(r));time.sleep(.8)
 
           w=win('sample-writer'); w.maximize(); time.sleep(.8)
@@ -134,10 +139,10 @@ jobs:
               snap(w,'02b-command-search');ui.press('enter');time.sleep(.7)
           dlg=win('PDF Options'); area=bbox(dlg)
           snap(dlg,'03-range-before')
-          r=seek(area,r'\bPages\s*:?\s*$')
-          x,y=center(r)
-          ui.click(r[0]-9,y);time.sleep(.2)
-          ui.press('tab');ui.hotkey('ctrl','a'); ui.write('2-3;5',interval=.15)
+          # Coordinates measured on the native English Windows 26.8.3 dialog.
+          assert area[2]-area[0] == 826, area
+          ui.click(area[0]+191,area[1]+100);time.sleep(.35)
+          ui.click(area[0]+414,area[1]+100);ui.hotkey('ctrl','a');ui.write('2-3;5',interval=.15)
           ui.moveTo(area[0]+15,area[1]+15);time.sleep(.3)
           snap(dlg,'04-range-selected')
           try:
@@ -146,13 +151,15 @@ jobs:
           except ValueError:
               ui.press('enter')
           time.sleep(1.4)
-          ui.hotkey('ctrl','a');ui.write(str(b),interval=.025);time.sleep(.3)
+          ui.hotkey('ctrl','a');ui.write(b.name,interval=.025);time.sleep(.3)
           active=gw.getActiveWindow()
           if active: snap(active,'05-save-as')
           ui.press('enter');
           for _ in range(15):
               if b.is_file(): break
               time.sleep(.5)
+          if not b.is_file():
+              b = next((p / b.name for p in [Path.home() / "Documents", Path.home() / "Desktop"] if (p / b.name).is_file()), b)
           reader=PdfReader(b)
           pages = [re.search(r'Original page\s+(\d+)',p.extract_text()).group(1) for p in reader.pages]
           if pages != ['2','3','5']: raise ValueError(pages)
