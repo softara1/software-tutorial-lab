@@ -1,0 +1,116 @@
+name: Notepad++ CRLF and LF screenshot QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/npp-eol-qa.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download official Notepad++ portable and check digest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          curl.exe --fail --location --silent --show-error --max-time 60 -o npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Official asset hash mismatch' }
+          Expand-Archive npp.zip -DestinationPath app
+          if (!(Test-Path 'app/notepad++.exe')) { throw 'Portable executable missing' }
+          python -m pip install pywinauto==0.6.9 Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency install failed' }
+      - name: Convert synthetic CRLF fixture to LF and verify saved bytes
+        shell: pwsh
+        run: |
+          @'
+          import ctypes as ct
+          from ctypes import wintypes as wt
+          import json, re, subprocess, time
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          from pywinauto.keyboard import send_keys
+
+          u=ct.windll.user32
+          u.SetProcessDPIAware()
+          u.GetMenu.argtypes=[wt.HWND];u.GetMenu.restype=wt.HMENU
+          u.GetSubMenu.argtypes=[wt.HMENU,ct.c_int];u.GetSubMenu.restype=wt.HMENU
+          u.GetMenuItemCount.argtypes=[wt.HMENU];u.GetMenuItemCount.restype=ct.c_int
+          u.GetMenuItemID.argtypes=[wt.HMENU,ct.c_int];u.GetMenuItemID.restype=wt.UINT
+          u.GetMenuStringW.argtypes=[wt.HMENU,wt.UINT,wt.LPWSTR,ct.c_int,wt.UINT]
+          u.PostMessageW.argtypes=[wt.HWND,wt.UINT,wt.WPARAM,wt.LPARAM]
+          root=Path.cwd(); out=root/'eol-evidence';out.mkdir(exist_ok=True)
+          exe=(root/'app/notepad++.exe').resolve()
+          pdf=root/'EOL-demo.txt'
+          original=b'fruit=orange\r\nsize=medium\r\ncount=3\r\n'
+          pdf.write_bytes(original)
+          p=subprocess.Popen([str(exe),'-multiInst','-nosession','-noPlugin',str(pdf)],cwd=exe.parent)
+          D=Desktop(backend='win32')
+          for _ in range(100):
+              w=next((w for w in D.windows(process=p.pid,visible_only=True) if 'EOL-demo.txt' in w.window_text()),None)
+              if w: break
+              time.sleep(.2)
+          assert w, 'Notepad++ document window did not open'
+          w.move_window(75,55,920,535);w.set_focus(); time.sleep(.6)
+
+          h=u.GetMenu(w.handle); assert h
+
+          def menu_path(*names):
+              parent=h
+              for name in names:
+                  for i in range(u.GetMenuItemCount(parent)):
+                      b=ct.create_unicode_buffer(256);u.GetMenuStringW(parent,i,b,256,0x400)
+                      if b.value.split('\t')[0].replace('&','').strip()==name:
+                          ident=u.GetMenuItemID(parent,i)
+                          parent=u.GetSubMenu(parent,i)
+                          break
+                  else: raise AssertionError((name, names))
+              return ident
+
+          def submit(cmd):
+              assert 0<cmd<65535
+              assert u.PostMessageW(w.handle,0x0111,cmd,0)
+              time.sleep(.5)
+
+          def grab(name):
+              r=wt.RECT()
+              n=ct.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ct.byref(r),ct.sizeof(r))
+              q=w.rectangle() if n else r
+              ImageGrab.grab().crop((q.left,q.top,q.right,q.bottom)).save(out/(name+'.png'))
+
+          def status():
+              return w.child_window(class_name='msctls_statusbar32').wrapper_object().texts() if hasattr(w,'child_window') else next(x for x in w.descendants() if x.class_name()=='msctls_statusbar32').texts()
+
+          show=menu_path('View','Show Symbol','Show End of Line')
+          convert=menu_path('Edit','EOL Conversion','Unix (LF)')
+          submit(show)
+          before=status();assert any('CR LF' in s for s in before),before
+          grab('01-before-crlf')
+          send_keys('%e');time.sleep(.25);send_keys('e');time.sleep(.5)
+          def visible_popup_count():
+              return sum(z.class_name()=='#32768' for z in D.windows(process=p.pid,visible_only=True))
+          menu_count=visible_popup_count(); grab('02-conversion-menu')
+          send_keys('{ESC}{ESC}');time.sleep(.25)
+          submit(convert)
+          after=status();assert any(re.search(r'Unix\s*\(LF\)',s) for s in after),after
+          send_keys('^s');time.sleep(.75)
+          actual=pdf.read_bytes();assert actual==original.replace(b'\r\n',b'\n'),actual
+          grab('03-after-lf')
+          (out/'qa.json').write_text(json.dumps({'before_status':before,'after_status':after,'menus_visible':menu_count,'before_crlf':original.count(b'\r\n'),'after_cr':actual.count(b'\r'),'after_lf':actual.count(b'\n')},indent=2))
+          w.close();p.wait(timeout=15)
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ Windows capture failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notepad-eol-evidence
+          path: eol-evidence
+          if-no-files-found: warn
+          retention-days: 1
