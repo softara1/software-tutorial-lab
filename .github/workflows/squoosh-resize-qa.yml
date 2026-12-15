@@ -1,0 +1,76 @@
+name: Squoosh 50 percent browser QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/squoosh-resize-qa.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Windows browser capture libraries
+        run: python -m pip install playwright pillow
+      - name: Capture real Squoosh UI and open downloaded JPEG
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          from playwright.sync_api import sync_playwright, TimeoutError
+
+          out=Path('squoosh-evidence'); out.mkdir(exist_ok=True)
+          source=Path('squoosh-example.jpg')
+          im=Image.new('RGB',(1600,1000),'#d9f0f6');d=ImageDraw.Draw(im)
+          d.ellipse((1050,96,1280,326),fill='#ffd68a')
+          d.polygon([(0,735),(300,303),(560,663),(823,366),(1114,709),(1385,435),(1600,700),(1600,1000),(0,1000)],fill='#70abc0')
+          d.polygon([(0,828),(480,570),(794,784),(1200,582),(1600,767),(1600,1000),(0,1000)],fill='#3d809f')
+          d.polygon([(0,923),(370,776),(632,923),(943,801),(1280,885),(1600,821),(1600,1000),(0,1000)],fill='#275d7b')
+          im.save(source,quality=91,optimize=True)
+
+          def stable(page,path):
+              try: page.get_by_text('DISMISS', exact=True).click(timeout=1200)
+              except TimeoutError: pass
+              page.mouse.move(680,100)
+              page.screenshot(path=out/path,timeout=12000)
+
+          with sync_playwright() as p:
+              browser=p.chromium.launch(channel='chrome',headless=True,args=['--disable-gpu'])
+              page=browser.new_page(viewport={'width':1080,'height':840},accept_downloads=True,ignore_https_errors=False)
+              page.goto('https://squoosh.app/',wait_until='domcontentloaded',timeout=30000)
+              page.get_by_text('Drop OR',exact=False).wait_for(timeout=12000)
+              stable(page,'01-open.png')
+              page.locator('input[type=file]').set_input_files(source)
+              page.get_by_text('Resize', exact=True).wait_for(timeout=24000)
+              page.locator('a[title=Download]').last.wait_for(timeout=12000)
+              stable(page,'02-resize-off.png')
+              page.get_by_text('Resize',exact=True).click();
+              width=page.locator('label').filter(has_text='Width:').locator('input');height=page.locator('label').filter(has_text='Height:').locator('input')
+              assert (width.input_value(),height.input_value())==('1600','1000')
+              preset=page.locator('label').filter(has_text='Preset:').locator('select')
+              preset.select_option(label='50%')
+              assert (width.input_value(),height.input_value())==('800','500')
+              assert page.locator('label').filter(has_text='Maintain aspect ratio').locator('input').is_checked()
+              page.wait_for_timeout(1800)
+              stable(page,'03-resized.png')
+              with page.expect_download(timeout=12000) as download:
+                  page.locator('a[title=Download]').last.click()
+              downloaded=Path('verified-output.jpg');download.value.save_as(downloaded)
+              got=Image.open(downloaded)
+              assert (got.format,got.size)==('JPEG',(800,500)),(got.format,got.size)
+              (out/'check.txt').write_text(f'Chrome on Windows. Original JPEG {im.size}: {source.stat().st_size} bytes. Exported JPEG {got.size}: {downloaded.stat().st_size} bytes.\n')
+              browser.close()
+          '@ | Set-Content -Encoding utf8 windows-sq.py
+          python -u windows-sq.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: squoosh-resize-evidence
+          path: squoosh-evidence/
+          if-no-files-found: warn
+          retention-days: 1
