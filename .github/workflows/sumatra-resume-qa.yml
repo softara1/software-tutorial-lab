@@ -84,7 +84,7 @@ jobs:
 
           def find_main(proc):
               for w in D.windows(process=proc.pid, visible_only=True):
-                  if w.class_name() == 'SUMATRA_PDF_FRAME':
+                  if w.class_name().upper() == 'SUMATRA_PDF_FRAME':
                       return w
 
           def open_sumatra(args):
@@ -97,7 +97,6 @@ jobs:
                   qa['visible_windows'] = [
                       {'pid': w.process_id(), 'cls': w.class_name(), 'title': w.window_text()[:80]}
                       for w in D.windows(visible_only=True)][:40]
-                  ImageGrab.grab().save(out / 'debug-open.png')
                   (out / 'qa.json').write_text(json.dumps(qa, indent=2))
                   raise
               main.move_window(70, 45, 860, 620)
@@ -107,18 +106,29 @@ jobs:
           def remembered_page(path):
               if not settings.exists():
                   return None
-              text = settings.read_text(encoding='utf-8', errors='replace')
-              for block in re.findall(r'\[\n.*?\n\]', text, re.S):
-                  if str(path).lower() in block.lower():
-                      m = re.search(r'page\s*=\s*(\d+)', block)
-                      if m:
-                          return int(m.group(1))
+              text = settings.read_text(encoding='utf-8-sig', errors='replace')
+              for match in re.finditer(r'(?im)^([ \t]*)FilePath\s*=\s*([^\r\n]+)', text):
+                  if match[2].strip().lower() != str(path).lower():
+                      continue
+                  indent = match[1]
+                  rest = text[match.end():]
+                  block = rest.split('\n' + indent[:-1] + ']', 1)[0]
+                  page = re.search(r'(?im)^\s*PageNo\s*=\s*(\d+)', block)
+                  if page:
+                      return int(page[1])
               return None
+
+          def shown_page(main, expected):
+              def inspect():
+                  edits = [w.window_text().strip() for w in main.descendants(class_name='Edit')]
+                  return edits if str(expected) in edits else None
+              return wait_until(inspect, tries=36)
 
           qa = {'exe': str(exe)}
 
           # 1. Open the document and move to page 3, like a reader mid-way.
           proc, main = open_sumatra(['-page', '3', str(pdf)])
+          qa['before_close_page_field'] = shown_page(main, 3)
           capture(main, '01-opened-page3')
           main.close()
           proc.wait(timeout=15)
@@ -127,6 +137,7 @@ jobs:
 
           # 2. Reopen without a page argument: it resumes at page 3.
           proc, main = open_sumatra([str(pdf)])
+          qa['reopened_page_field'] = shown_page(main, 3)
           capture(main, '02-resumed')
           qa['reopen_title'] = main.window_text()
 
@@ -157,13 +168,13 @@ jobs:
           dlg.set_focus()
           qa['options_title'] = dlg.window_text()
           checks = {}
-          for cb in dlg.descendants(control_type='CheckBox'):
+          for cb in dlg.descendants(class_name='Button'):
               label = cb.window_text()
               if 'Remember' in label:
-                  checks[label] = cb.get_toggle_state()
+                  checks[label] = cb.get_check_state()
           qa['checkboxes'] = checks
-          assert any('opened files' in k and v for k, v in checks.items()), checks
-          assert any('settings for each document' in k and v for k, v in checks.items()), checks
+          assert any('opened files' in k.replace('&', '') and v for k, v in checks.items()), checks
+          assert any('settings for each document' in k.replace('&', '') and v for k, v in checks.items()), checks
           capture(dlg, '03-options')
           send_keys('{ESC}')
           time.sleep(.5)
@@ -180,11 +191,13 @@ jobs:
           qa['settings_file'] = settings.name
           (out / 'qa.json').write_text(json.dumps(qa, indent=2))
           print(json.dumps(qa, indent=2))
-          '@
+          '@ | Set-Content -Encoding utf8 evidence.py
+          python evidence.py
           if ($LASTEXITCODE -ne 0) { throw 'SumatraPDF capture failed' }
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: sumatra-resume-evidence
           path: sumatra-evidence
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 3
