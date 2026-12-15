@@ -60,7 +60,16 @@ jobs:
               w=find_main()
               if w:break
               time.sleep(1)
-          assert w,[(x.window_text(),str(x.rectangle())) for x in windows()]; w.restore();w.move_window(40,35,1120,710);w.set_focus();time.sleep(3)
+          assert w,[(x.window_text(),str(x.rectangle())) for x in windows()]; w.restore();w.move_window(40,35,980,630);w.set_focus();time.sleep(3)
+          for n in range(7):
+              wizard=next((a for a in windows() if a.window_text()=='Getting started'),None)
+              if not wizard:break
+              r=wizard.rectangle(); ui.click(r.right-76,r.bottom-23);time.sleep(1)
+          wizard=next((a for a in windows() if a.window_text()=='Getting started'),None)
+          if wizard:
+              r=wizard.rectangle();ImageGrab.grab().crop((r.left,r.top,r.right,r.bottom)).save(out/'00-setup.png')
+          assert wizard is None,'First-run setup has not closed'
+          w.set_focus();ui.hotkey('ctrl','f');time.sleep(1)
           def bbox():
               r=wintypes.RECT()
               if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)):r=w.rectangle()
@@ -78,7 +87,7 @@ jobs:
                   xs=[x for x in range(140,im.width-15) if accent(p[x,y])]
                   counts.append((len(xs),y,xs))
               n,y,xs=max(counts,key=lambda v:v[0]); assert n>210,(n,y);return y,min(xs),max(xs)
-          y,left,right=span(initial);l,t,_,_=bbox(); x1=round(left+(right-left)*.36); x2=round(left+(right-left)*.66)
+          y,left,right=216,304,initial.width-24;l,t,_,_=bbox(); x1=round(left+(right-left)*.36); x2=round(left+(right-left)*.66)
           ui.moveTo(l+x1,t+y);ui.dragTo(l+x2,t+y,duration=.8);time.sleep(.8); selected=snap('02-selected')
           ui.hotkey('ctrl','l');time.sleep(1.4); result=snap('03-silenced')
           # Screen evidence compares the selected range before and after while keeping outside unaffected.
