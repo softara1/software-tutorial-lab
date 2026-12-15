@@ -89,7 +89,17 @@ jobs:
 
           def open_sumatra(args):
               proc = subprocess.Popen([str(exe), *args])
-              main = wait_until(lambda: find_main(proc))
+              try:
+                  main = wait_until(lambda: find_main(proc), tries=120)
+              except RuntimeError:
+                  qa['failed_open_args'] = args
+                  qa['proc_exit'] = proc.poll()
+                  qa['visible_windows'] = [
+                      {'pid': w.process_id(), 'cls': w.class_name(), 'title': w.window_text()[:80]}
+                      for w in D.windows(visible_only=True)][:40]
+                  ImageGrab.grab().save(out / 'debug-open.png')
+                  (out / 'qa.json').write_text(json.dumps(qa, indent=2))
+                  raise
               main.move_window(70, 45, 860, 620)
               main.set_focus()
               return proc, main
