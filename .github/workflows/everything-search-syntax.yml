@@ -1,0 +1,119 @@
+name: Everything search syntax Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/everything-search-syntax.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Everything portable release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 100 --output everything.zip https://www.voidtools.com/Everything-1.4.1.1032.x64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Everything download failed' }
+          if ((Get-FileHash everything.zip -Algorithm SHA256).Hash.ToLower() -ne '698df475ec44e638f66f1b6a32d28fea613cec78d3b6310e6abe53431eeb940c') { throw 'Everything archive hash mismatch' }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x everything.zip -oeverything-app -y
+          if ($LASTEXITCODE -ne 0) { throw 'Everything extraction failed' }
+          Get-ChildItem everything-app -Filter *.exe -Recurse | ForEach-Object { Write-Output $_.FullName }
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Search fixture files with combined syntax
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, re, subprocess, time
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui
+
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True)
+          fx=Path('C:/fixtures/downloads'); fx.mkdir(parents=True, exist_ok=True)
+          (fx/'invoice-jan.pdf').write_bytes(b'%PDF-1.4 softara fixture jan\n')
+          (fx/'invoice-feb.pdf').write_bytes(b'%PDF-1.4 softara fixture feb\n')
+          (fx/'draft-invoice.pdf').write_bytes(b'%PDF-1.4 softara fixture draft\n')
+          (fx/'notes.txt').write_text('softara fixture notes\n')
+          (fx/'photo.png').write_bytes(b'\x89PNG\r\n\x1a\n softara fixture')
+          exe=next((base/'everything-app').rglob('Everything.exe'),None)
+          assert exe is not None,'Everything executable missing'
+          subprocess.Popen([str(exe)],cwd=str(exe.parent))
+          D=Desktop(backend='win32')
+          def find_main():
+              for w in D.windows(visible_only=True):
+                  try:
+                      if w.class_name()=='EVERYTHING': return w
+                  except Exception: pass
+              return None
+          w=None
+          for n in range(90):
+              w=find_main()
+              if w: break
+              time.sleep(1)
+          assert w,'Everything main window not found: '+str([x.window_text() for x in D.windows(visible_only=True)])
+          w.restore(); w.move_window(30,25,980,620); w.set_focus(); time.sleep(2)
+          def bbox():
+              r=wintypes.RECT()
+              if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
+              return r.left,r.top,r.right,r.bottom
+          def snap(name):
+              im=ImageGrab.grab().crop(bbox()).convert('RGB'); im.save(out/(name+'.png')); return im
+          edit=None
+          for n in range(30):
+              try:
+                  edit=w.child_window(class_name='Edit').wrapper_object(); break
+              except Exception: time.sleep(1)
+          assert edit is not None,'search box not found'
+          def counts():
+              found={}
+              try:
+                  sb=w.child_window(class_name='msctls_statusbar32').window_text(); found['status']=sb
+                  m=re.search(r'([\d,]+)\s+(objects|items)',sb)
+                  if m: found['objects']=int(m.group(1).replace(',',''))
+              except Exception as e: found['status_err']=str(e)
+              try:
+                  lv=w.child_window(class_name='SysListView32').wrapper_object(); found['items']=lv.item_count()
+              except Exception as e: found['items_err']=str(e)
+              return found
+          def query(q):
+              edit.set_focus(); edit.set_edit_text(q); time.sleep(1.2)
+          def wait_count(pred,limit):
+              c={}
+              for n in range(limit):
+                  c=counts()
+                  v=c.get('objects', c.get('items', 0))
+                  if pred(v): return c,v
+                  time.sleep(1)
+              return c,c.get('objects', c.get('items', 0))
+          query('invoice')
+          c1,n1=wait_count(lambda v: v>=3, 240)
+          s1=snap('01-window')
+          query('\\downloads invoice *.pdf')
+          c2,n2=wait_count(lambda v: v==3, 40)
+          s2=snap('02-refined')
+          query('\\downloads invoice *.pdf !draft')
+          c3,n3=wait_count(lambda v: v==2, 40)
+          s3=snap('03-excluded')
+          d={'title':w.window_text(),'q1':'invoice','n1':n1,'q2':'\\downloads invoice *.pdf','n2':n2,'q3':'\\downloads invoice *.pdf !draft','n3':n3,'c1':c1,'c2':c2,'c3':c3,'size':s3.size}
+          (out/'qa.json').write_text(json.dumps(d,indent=2)); print(d)
+          assert n1>=3 and n2==3 and n3==2, d
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Capture check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everything-search-evidence
+          path: everything-evidence
+          if-no-files-found: warn
+          retention-days: 1
