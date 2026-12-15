@@ -101,7 +101,9 @@ jobs:
               return max(w.left,0),max(w.top,0),min(w.right,sw),min(w.bottom,sh)
 
           def snap(w,n):
-              ImageGrab.grab().crop(bounds(w)).save(out/(n+'.png'))
+              a=bounds(w)
+              # Trim the 8px DWM shadow around the actual window.
+              ImageGrab.grab().crop((a[0]+8,a[1]+1,a[2]-8,a[3]-8)).save(out/(n+'.png'))
 
           def lines(crop):
               i=ImageGrab.grab().crop(crop)
@@ -136,19 +138,15 @@ jobs:
           rc.settimeout(.3)
           before,t0=playback(rc,'Track A')
           a=bounds(w); title=(a[0],a[1]+20,a[0]+470,a[1]+75); menu=(a[0],a[1]+46,a[0]+430,a[1]+310)
-          try:
-              _,apos=seek(title,r'\bAudio\b');ui.click(*apos)
-          except ValueError:
-              ui.hotkey('alt','a')
+          # Measured from the first genuine Windows screenshot of this app/version.
+          ui.click(a[0]+144,a[1]+41)
           time.sleep(.65);snap(w,'02-audio-menu')
           _,track=seek(menu,r'Audio\s+Track');ui.moveTo(*track,duration=.12);time.sleep(.65)
           snap(w,'03-track-menu')
-          sub=(track[0]+62,track[1]-20,min(a[2],track[0]+475),track[1]+115)
+          sub=(track[0]+62,max(a[1],track[1]-35),min(a[2],track[0]+530),track[1]+155)
           _,trackb=seek(sub,r'Track\s+B|High\s+tone');ui.click(*trackb);time.sleep(.65)
-          try:
-              _,apos=seek(title,r'\bAudio\b');ui.click(*apos)
-          except ValueError:
-              ui.hotkey('alt','a')
+          # Measured from the first genuine Windows screenshot of this app/version.
+          ui.click(a[0]+144,a[1]+41)
           time.sleep(.45);_,track=seek(menu,r'Audio\s+Track');ui.moveTo(*track,duration=.12);time.sleep(.65)
           snap(w,'04-track-switched')
           seek(sub,r'Track\s+A|Low\s+tone');seek(sub,r'Track\s+B|High\s+tone')
