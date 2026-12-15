@@ -1,0 +1,180 @@
+name: SumatraPDF resume reading screenshot QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sumatra-resume-qa.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify official SumatraPDF portable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 60 --output sumatra.zip 'https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'SumatraPDF portable download failed' }
+          if ((Get-FileHash sumatra.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '98b33a518d42986856d225064b0cd2d3643ecf78cbf84ab873d26cc51877a544') { throw 'SumatraPDF zip digest did not match the official download' }
+          Expand-Archive -LiteralPath sumatra.zip -DestinationPath sumatra-portable
+          if (!(Test-Path 'sumatra-portable\SumatraPDF-3.6.1-64.exe')) { throw 'Portable exe missing after extraction' }
+          python -m pip install 'pywinauto==0.6.9' Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Verify resume-reading behavior and capture GUI
+        shell: pwsh
+        run: |
+          @'
+          import ctypes as ct
+          from ctypes import wintypes as wt
+          import json
+          import re
+          import subprocess
+          import time
+          from pathlib import Path
+
+          from PIL import Image, ImageDraw, ImageGrab
+          from pywinauto import Desktop
+          from pywinauto.keyboard import send_keys
+
+          ct.windll.user32.SetProcessDPIAware()
+          root = Path.cwd()
+          out = root / 'sumatra-evidence'
+          out.mkdir(exist_ok=True)
+          exe = (root / 'sumatra-portable' / 'SumatraPDF-3.6.1-64.exe').resolve()
+          settings = exe.parent / 'SumatraPDF-settings.txt'
+          pdf = (root / 'sumatra-portable' / 'Reading-Demo.pdf').resolve()
+
+          pages = []
+          for n in range(1, 6):
+              img = Image.new('RGB', (900, 1250), (248, 250, 252))
+              d = ImageDraw.Draw(img)
+              d.rectangle([60, 60, 840, 1190], outline=(120, 130, 150), width=6)
+              d.text((330, 520), str(n), fill=(30, 60, 120))
+              pages.append(img)
+          pages[0].save(pdf, 'PDF', save_all=True, append_images=pages[1:], resolution=100.0)
+          assert pdf.exists() and pdf.stat().st_size > 1000
+
+          D = Desktop(backend='win32')
+
+          def wait_until(fn, tries=60):
+              for _ in range(tries):
+                  result = fn()
+                  if result is not None:
+                      return result
+                  time.sleep(.25)
+              raise RuntimeError('Expected SumatraPDF window or dialog did not appear')
+
+          def bounds(w):
+              rect = wt.RECT()
+              n = ct.windll.dwmapi.DwmGetWindowAttribute(w.handle, 9, ct.byref(rect), ct.sizeof(rect))
+              if n:
+                  q = w.rectangle()
+                  return q.left, q.top, q.right, q.bottom
+              return rect.left, rect.top, rect.right, rect.bottom
+
+          def capture(w, key):
+              box = bounds(w)
+              ImageGrab.grab().crop(box).save(out / (key + '.png'))
+              return box
+
+          def find_main(proc):
+              for w in D.windows(process=proc.pid, visible_only=True):
+                  if w.class_name() == 'SUMATRA_PDF_FRAME':
+                      return w
+
+          def open_sumatra(args):
+              proc = subprocess.Popen([str(exe), *args])
+              main = wait_until(lambda: find_main(proc))
+              main.move_window(70, 45, 860, 620)
+              main.set_focus()
+              return proc, main
+
+          def remembered_page(path):
+              if not settings.exists():
+                  return None
+              text = settings.read_text(encoding='utf-8', errors='replace')
+              for block in re.findall(r'\[\n.*?\n\]', text, re.S):
+                  if str(path).lower() in block.lower():
+                      m = re.search(r'page\s*=\s*(\d+)', block)
+                      if m:
+                          return int(m.group(1))
+              return None
+
+          qa = {'exe': str(exe)}
+
+          # 1. Open the document and move to page 3, like a reader mid-way.
+          proc, main = open_sumatra(['-page', '3', str(pdf)])
+          capture(main, '01-opened-page3')
+          main.close()
+          proc.wait(timeout=15)
+          qa['remembered_after_close'] = remembered_page(pdf)
+          assert qa['remembered_after_close'] == 3, qa
+
+          # 2. Reopen without a page argument: it resumes at page 3.
+          proc, main = open_sumatra([str(pdf)])
+          capture(main, '02-resumed')
+          qa['reopen_title'] = main.window_text()
+
+          # 3. Show the Options dialog: Alt shows the classic menubar, Alt+S opens Settings, O opens Options.
+          dlg = None
+          try:
+              send_keys('{VK_MENU}')
+              time.sleep(.4)
+              send_keys('%s')
+              time.sleep(.5)
+              send_keys('o')
+              def find_dlg():
+                  for w in D.windows(process=proc.pid, visible_only=True):
+                      if w.class_name() == '#32770' and 'Options' in w.window_text():
+                          return w
+              dlg = wait_until(find_dlg, tries=16)
+          except Exception:
+              dlg = None
+          if dlg is None:
+              send_keys('{VK_MENU}')
+              time.sleep(.4)
+              main.menu_select('Settings->Options...')
+              def find_dlg2():
+                  for w in D.windows(process=proc.pid, visible_only=True):
+                      if w.class_name() == '#32770' and 'Options' in w.window_text():
+                          return w
+              dlg = wait_until(find_dlg2, tries=16)
+          dlg.set_focus()
+          qa['options_title'] = dlg.window_text()
+          checks = {}
+          for cb in dlg.descendants(control_type='CheckBox'):
+              label = cb.window_text()
+              if 'Remember' in label:
+                  checks[label] = cb.get_toggle_state()
+          qa['checkboxes'] = checks
+          assert any('opened files' in k and v for k, v in checks.items()), checks
+          assert any('settings for each document' in k and v for k, v in checks.items()), checks
+          capture(dlg, '03-options')
+          send_keys('{ESC}')
+          time.sleep(.5)
+          main.close()
+          proc.wait(timeout=15)
+
+          # 4. Launch with no file: the start page lists Frequently read items.
+          proc, main = open_sumatra([])
+          capture(main, '04-frequently-read')
+          qa['start_title'] = main.window_text()
+          main.close()
+          proc.wait(timeout=15)
+
+          qa['settings_file'] = settings.name
+          (out / 'qa.json').write_text(json.dumps(qa, indent=2))
+          print(json.dumps(qa, indent=2))
+          '@
+          if ($LASTEXITCODE -ne 0) { throw 'SumatraPDF capture failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sumatra-resume-evidence
+          path: sumatra-evidence
+          if-no-files-found: error
+          retention-days: 3
