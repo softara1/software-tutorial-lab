@@ -44,9 +44,9 @@ jobs:
           with wave.open(str(fx),'wb') as f:
               f.setparams((1,2,sr,0,'NONE','not compressed'))
               f.writeframes(array('h',(round(13000*(.75+.25*math.sin(i/sr*math.tau))*math.sin(i/sr*440*math.tau)) for i in range(sr*8))).tobytes())
-          exe=next((base/'audacity-app').rglob('Audacity.exe'),None)
+          exe=next((base/'audacity-app').rglob('Audacity4.exe'),None)
           assert exe is not None,'Audacity executable missing'
-          subprocess.Popen([str(exe),str(fx)])
+          subprocess.Popen([str(exe),str(fx)],cwd=str(exe.parent))
           D=Desktop(backend='win32')
           def windows():
               return [w for w in D.windows(visible_only=True) if w.window_text()]
