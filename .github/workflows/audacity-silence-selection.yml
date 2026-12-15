@@ -18,11 +18,12 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          curl.exe --fail --location --silent --show-error --max-time 100 --output audacity.msi https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi
+          curl.exe --fail --location --silent --show-error --max-time 100 --output audacity.7z https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.7z
           if ($LASTEXITCODE -ne 0) { throw 'Audacity download failed' }
-          if ((Get-FileHash audacity.msi -Algorithm SHA256).Hash.ToLower() -ne 'ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22') { throw 'Audacity MSI hash mismatch' }
-          $install = Start-Process msiexec.exe -ArgumentList '/i audacity.msi /qn /norestart' -Wait -PassThru
-          if ($install.ExitCode -notin 0, 3010) { throw "Audacity install failed: $($install.ExitCode)" }
+          if ((Get-FileHash audacity.7z -Algorithm SHA256).Hash.ToLower() -ne '6f375602254672b4f0db959e8b1e6fd46a97462aeab85b7ff21e1e9d9a54c5b3') { throw 'Audacity archive hash mismatch' }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x audacity.7z -oaudacity-app -y
+          if ($LASTEXITCODE -ne 0) { throw 'Audacity extraction failed' }
+          Get-ChildItem audacity-app -Filter *.exe -Recurse | ForEach-Object { Write-Output $_.FullName }
           python -m pip install pillow pyautogui pywinauto
           if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
       - name: Silence a range of a synthetic audio track
@@ -43,7 +44,7 @@ jobs:
           with wave.open(str(fx),'wb') as f:
               f.setparams((1,2,sr,0,'NONE','not compressed'))
               f.writeframes(array('h',(round(13000*(.75+.25*math.sin(i/sr*math.tau))*math.sin(i/sr*440*math.tau)) for i in range(sr*8))).tobytes())
-          exe=next(Path(r'C:\Program Files\Audacity').rglob('Audacity.exe'),None)
+          exe=next((base/'audacity-app').rglob('Audacity.exe'),None)
           assert exe is not None,'Audacity executable missing'
           subprocess.Popen([str(exe),str(fx)])
           D=Desktop(backend='win32')
