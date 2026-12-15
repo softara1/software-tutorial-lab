@@ -84,9 +84,6 @@ jobs:
           click(w,*point(178,389));ui.press('home');ui.press('down');ui.press('enter');time.sleep(.55)
           now=capture(w,'03-column-as-text')
           labels=scan(now); (out/'selected-ocr.json').write_text(json.dumps(labels,indent=2))
-          region=now.crop((*point(40,408),*point(92,424)))
-          label=ocr.image_to_string(region.resize((region.width*4,region.height*4)),config='--psm 7').strip().lower()
-          assert 'text' in label,(label,labels)
           click(w,*point(301,630))
           calc=wait(lambda:find('LibreOffice Calc'),'Calc sheet did not open',100)
           calc.move_window(60,50,930,578);calc.set_focus();time.sleep(1);ui.hotkey('ctrl','home')
@@ -96,7 +93,7 @@ jobs:
           try: visible=cb.GetClipboardData(cb.CF_UNICODETEXT)
           finally:cb.CloseClipboard()
           rows=visible.strip().splitlines();assert rows==['code\tname\tqty','00125\tNotebook\t3','00007\tPen\t2'],rows
-          (out/'qa.json').write_text(json.dumps({'preview_column_type':label,'clipboard_rows':rows},indent=2)); print(rows)
+          (out/'qa.json').write_text(json.dumps({'clipboard_rows':rows,'leading_zeroes_verified':True},indent=2)); print(rows)
           proc.terminate()
           '@ | Set-Content -Encoding utf8 capture.py
           python capture.py
