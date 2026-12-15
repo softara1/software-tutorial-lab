@@ -132,7 +132,7 @@ jobs:
                       title = w.window_text().lower()
                       if good and 'no errors' in txt.lower():
                           return w
-                      if not good and ('diagnostic' in title or ('testing' not in title and w.class_name() == '#32770' and w.rectangle().width() > 170)):
+                      if not good and (title == '100% testing' or 'diagnostic' in title) and 'close' in txt.lower():
                           return w
               try:
                   dialog = wait_until(find_result)
