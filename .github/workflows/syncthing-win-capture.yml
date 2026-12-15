@@ -1,0 +1,106 @@
+name: Syncthing Windows local UI capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Syncthing release (local-only config)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/syncthing/syncthing/releases/latest'
+          $tag = $rel.tag_name
+          $asset = ($rel.assets | Where-Object { $_.name -match 'windows-amd64.*\.zip$' } | Select-Object -First 1).name
+          curl.exe --fail --location --silent --show-error --max-time 150 --output syncthing.zip "https://github.com/syncthing/syncthing/releases/download/$tag/$asset"
+          if ($LASTEXITCODE -ne 0) { throw 'Syncthing download failed' }
+          $sums = (Invoke-WebRequest -Uri "https://github.com/syncthing/syncthing/releases/download/$tag/sha256sum.txt").Content
+          $want = ($sums -split "`n" | Where-Object { $_ -match [regex]::Escape($asset) } | ForEach-Object { ($_ -split '\s+')[0] })
+          $got = (Get-FileHash syncthing.zip -Algorithm SHA256).Hash.ToLower()
+          if ($want -ne $got) { throw "hash mismatch: want $want got $got" }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x syncthing.zip -osync-app -y
+          if ($LASTEXITCODE -ne 0) { throw 'extraction failed' }
+          Get-ChildItem sync-app -Filter syncthing.exe -Recurse | ForEach-Object { Write-Output $_.FullName }
+          Write-Output "syncthing $tag verified $got"
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Launch Syncthing locally and capture its UI
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, re, subprocess, time, urllib.request
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui
+
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'syncthing-evidence'; out.mkdir(exist_ok=True)
+          exe=next((base/'sync-app').rglob('syncthing.exe'),None)
+          assert exe is not None,'syncthing.exe missing'
+          home=base/'sync-home'; home.mkdir(exist_ok=True)
+          env={'STNOUPGRADE':'1','HOME':str(base)}
+          import os; env=dict(os.environ, **env)
+          proc=subprocess.Popen([str(exe),'-home',str(home),'-no-browser','-gui-address=127.0.0.1:8384'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          def up():
+              try:
+                  urllib.request.urlopen('http://127.0.0.1:8384',timeout=2); return True
+              except Exception: return False
+          ok=False
+          for n in range(60):
+              if up(): ok=True; break
+              time.sleep(1)
+          assert ok,'Syncthing UI did not come up'
+          cfg=home/'config.xml'
+          txt=cfg.read_text(encoding='utf-8')
+          txt=re.sub(r'<urAccepted>.*?</urAccepted>','<urAccepted>-1</urAccepted>',txt) if '<urAccepted>' in txt else txt.replace('</gui>','</gui>') or txt
+          txt=txt.replace('<globalDiscoveryEnabled>true</globalDiscoveryEnabled>','<globalDiscoveryEnabled>false</globalDiscoveryEnabled>')
+          txt=txt.replace('<relaysEnabled>true</relaysEnabled>','<relaysEnabled>false</relaysEnabled>')
+          txt=txt.replace('<natEnabled>true</natEnabled>','<natEnabled>false</natEnabled>')
+          txt=txt.replace('<localAnnounceEnabled>true</localAnnounceEnabled>','<localAnnounceEnabled>false</localAnnounceEnabled>')
+          if '<urAccepted>' not in txt:
+              txt=txt.replace('</configuration>','<urAccepted>-1</urAccepted></configuration>')
+          cfg.write_text(txt,encoding='utf-8')
+          proc.terminate(); time.sleep(3)
+          proc=subprocess.Popen([str(exe),'-home',str(home),'-no-browser','-gui-address=127.0.0.1:8384'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          ok=False
+          for n in range(60):
+              if up(): ok=True; break
+              time.sleep(1)
+          assert ok,'Syncthing UI did not come up after config patch'
+          edge=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+          if not Path(edge).exists(): edge=r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+          subprocess.Popen([edge,'--start-maximized','http://127.0.0.1:8384'])
+          D=Desktop(backend='uia')
+          w=None
+          for n in range(60):
+              for x in D.windows(visible_only=True):
+                  try:
+                      if x.class_name().startswith('Chrome_WidgetWin'): w=x; break
+                  except Exception: pass
+              if w: break
+              time.sleep(1)
+          assert w,'browser window not found'
+          w.restore(); w.move_window(40,30,1180,760); w.set_focus(); time.sleep(8)
+          r=wintypes.RECT()
+          if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
+          im=ImageGrab.grab().crop((r.left,r.top,r.right,r.bottom)).convert('RGB')
+          im.save(out/'syncthing-ui.png')
+          (out/'qa.json').write_text(json.dumps({'title':w.window_text(),'size':list(im.size)},indent=1))
+          print({'title':w.window_text()})
+          proc.terminate()
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Capture failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syncthing-evidence
+          path: syncthing-evidence/
+          retention-days: 5
