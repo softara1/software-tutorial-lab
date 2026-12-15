@@ -1,0 +1,111 @@
+name: LibreOffice Calc CSV leading-zero import QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/lo-calc-csv-leadingzeros.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up official Windows release and capture dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 150 --output writer.msi 'https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi'
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          $signature = Get-AuthenticodeSignature (Resolve-Path writer.msi)
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'The Document Foundation') { throw 'Unexpected MSI signature' }
+          $install = Start-Process msiexec.exe -ArgumentList '/i writer.msi /qn /norestart' -Wait -PassThru
+          if ($install.ExitCode -notin 0, 3010) { throw "LibreOffice install returned $($install.ExitCode)" }
+          choco install tesseract -y --no-progress
+          python -m pip install pyautogui pytesseract pillow pywinauto pywin32
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Import a synthetic CSV as text and check Calc cell contents
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, subprocess, time
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui
+          import pytesseract as ocr
+          import win32clipboard as cb
+
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.18
+          ocr.pytesseract.tesseract_cmd=r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+          root=Path.cwd();out=root/'calc-evidence';out.mkdir(exist_ok=True)
+          fixture=root/'Product-codes.csv';fixture.write_text('code,name,qty\n00125,Notebook,3\n00007,Pen,2\n',encoding='utf-8-sig')
+          app=Path(r'C:\Program Files\LibreOffice\program\soffice.exe')
+          proc=subprocess.Popen([str(app),'-env:UserInstallation='+str((root/'profile').as_uri()),'--nologo','--norestore','--calc',str(fixture)])
+          D=Desktop(backend='win32')
+          def wait(f,purpose,tries=50):
+              for _ in range(tries):
+                  r=f()
+                  if r: return r
+                  time.sleep(.25)
+              raise RuntimeError(purpose)
+          def find(text):
+              return next((x for x in D.windows(visible_only=True) if text.lower() in x.window_text().lower()),None)
+          def box(w):
+              r=wintypes.RECT()
+              if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)):
+                  r=w.rectangle()
+              return r.left,r.top,r.right,r.bottom
+          def capture(w,name):
+              im=ImageGrab.grab().crop(box(w));im.save(out/(name+'.png'));return im
+
+          def scan(im):
+              scale=2
+              data=ocr.image_to_data(im.resize((im.width*scale,im.height*scale)),config='--psm 11',output_type=ocr.Output.DICT)
+              return [{'t':t.lower().strip(' :.,'), 'x':data['left'][i]//scale,'y':data['top'][i]//scale,'w':data['width'][i]//scale,'h':data['height'][i]//scale} for i,t in enumerate(data['text']) if t.strip()]
+          def choose(xs,text):
+              return [x for x in xs if x['t']==text]
+          def click(w,x,y):
+              l,t,_,_=box(w);ui.click(l+x,t+y)
+
+          w=wait(lambda:find('Text Import'),'Text Import dialog not found',100)
+          w.set_focus();time.sleep(.65)
+          start=capture(w,'01-dialog');items=scan(start)
+          (out/'dialog-ocr.json').write_text(json.dumps(items,indent=2))
+          headers=sorted(choose(items,'standard'),key=lambda x:(x['y']//8,x['x']))
+          assert len(headers)>=3,headers
+          first=min(headers,key=lambda x:x['x']);click(w,first['x']+first['w']//2,first['y']+first['h']//2)
+          time.sleep(.4); selected=capture(w,'02-selected'); sel=scan(selected)
+          label=min(choose(sel,'column'),key=lambda x:abs(x['y']-first['y']))
+          button_y=label['y']+label['h']//2
+          click(w,selected.width-26,button_y); ui.press('home');ui.press('down');ui.press('enter');time.sleep(.45)
+          now=capture(w,'03-column-as-text'); labels=scan(now)
+          (out/'selected-ocr.json').write_text(json.dumps(labels,indent=2))
+          assert any(abs(x['y']-first['y'])<16 and abs(x['x']-first['x'])<40 for x in choose(labels,'text')),labels
+          accept=next((x for x in reversed(choose(labels,'ok')) if x['y']>now.height*.80),None)
+          assert accept,labels
+          click(w,accept['x']+accept['w']//2,accept['y']+accept['h']//2)
+          calc=wait(lambda:find('LibreOffice Calc'),'Calc sheet did not open',100)
+          calc.move_window(60,50,930,578);calc.set_focus();time.sleep(1);ui.hotkey('ctrl','home')
+          capture(calc,'04-sheet-result')
+          ui.keyDown('shift');ui.press('right',presses=2);ui.press('down',presses=2);ui.keyUp('shift');ui.hotkey('ctrl','c');time.sleep(.5)
+          cb.OpenClipboard()
+          try: visible=cb.GetClipboardData(cb.CF_UNICODETEXT)
+          finally:cb.CloseClipboard()
+          rows=visible.strip().splitlines();assert rows==['code\tname\tqty','00125\tNotebook\t3','00007\tPen\t2'],rows
+          (out/'qa.json').write_text(json.dumps({'columns':headers,'first_header':first,'clipboard_rows':rows},indent=2)); print(rows)
+          proc.terminate()
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Calc CSV capture failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calc-csv-evidence
+          path: calc-evidence
+          if-no-files-found: warn
+          retention-days: 1
