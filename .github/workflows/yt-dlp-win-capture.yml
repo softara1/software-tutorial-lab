@@ -1,0 +1,74 @@
+name: yt-dlp Windows console capture
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official yt-dlp release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest'
+          $tag = $rel.tag_name
+          curl.exe --fail --location --silent --show-error --max-time 120 --output yt-dlp.exe "https://github.com/yt-dlp/yt-dlp/releases/download/$tag/yt-dlp.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'yt-dlp download failed' }
+          $sums = (Invoke-WebRequest -Uri "https://github.com/yt-dlp/yt-dlp/releases/download/$tag/SHA2-256SUMS").Content
+          $want = ($sums -split "`n" | Where-Object { $_ -match 'yt-dlp\.exe$' } | ForEach-Object { ($_ -split '\s+')[0] })
+          $got = (Get-FileHash yt-dlp.exe -Algorithm SHA256).Hash.ToLower()
+          if ($want -ne $got) { throw "hash mismatch: want $want got $got" }
+          Write-Output "yt-dlp $tag verified $got"
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Run yt-dlp in a real console and capture it
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, subprocess, time
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui
+
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'ytdlp-evidence'; out.mkdir(exist_ok=True)
+          exe=base/'yt-dlp.exe'
+          demo_url='https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4'
+          cmd=f'"{exe}" --version && "{exe}" --no-part --no-playlist -o "BigBuckBunny.%%(ext)s" "{demo_url}"'
+          p=subprocess.Popen(['cmd.exe','/k',cmd], creationflags=subprocess.CREATE_NEW_CONSOLE)
+          D=Desktop(backend='win32')
+          w=None
+          for n in range(60):
+              wins=[x for x in D.windows(visible_only=True) if x.class_name()=='ConsoleWindowClass']
+              if wins: w=wins[0]; break
+              time.sleep(1)
+          assert w,'console window not found'
+          w.restore(); w.move_window(60,40,980,600); w.set_focus(); time.sleep(2)
+          done=False
+          for n in range(120):
+              if list(base.glob('BigBuckBunny.*')): done=True; break
+              if p.poll() is not None: break
+              time.sleep(1)
+          time.sleep(2)
+          r=wintypes.RECT()
+          if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
+          im=ImageGrab.grab().crop((r.left,r.top,r.right,r.bottom)).convert('RGB')
+          im.save(out/'ytdlp-console.png')
+          files=[f.name for f in base.glob('BigBuckBunny.*')]
+          (out/'qa.json').write_text(json.dumps({'title':w.window_text(),'downloaded':files,'finished':done,'size':list(im.size)},indent=1))
+          print({'downloaded':files,'finished':done})
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Capture failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ytdlp-evidence
+          path: ytdlp-evidence/
+          retention-days: 5
