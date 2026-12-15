@@ -1,0 +1,82 @@
+name: VLC subtitle delay Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/vlc-subtitle-delay.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify the official portable VLC archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 95 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VideoLAN download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VideoLAN archive digest mismatch' }
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-program
+          choco install tesseract -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Tesseract setup failed' }
+          python -m pip install pyautogui pytesseract pillow imageio-ffmpeg pygetwindow
+      - name: Measure subtitle timing hotkeys in VLC on Windows
+        shell: pwsh
+        run: |
+          @'
+          import ctypes,json,re,subprocess,time
+          from pathlib import Path
+          import imageio_ffmpeg,pyautogui as ui,pygetwindow as gw,pytesseract as ts
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab,ImageOps
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.12
+          ts.pytesseract.tesseract_cmd=r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+          root=Path.cwd(); out=root/'subtitle-evidence';out.mkdir(exist_ok=True)
+          card=root/'demo-card.png'; movie=root/'vlc-subtitle-demo.mp4'; subs=root/'vlc-subtitle-demo.srt'
+          im=Image.new('RGB',(960,540),'#172843');d=ImageDraw.Draw(im)
+          for x in range(0,960,48):d.line((x,0,x,540),fill='#213854')
+          for y in range(0,540,48):d.line((0,y,960,y),fill='#213854')
+          d.rounded_rectangle((106,168,854,355),34,fill='#102139',outline='#55789a',width=3)
+          d.text((480,245),'Subtitle timing demo',font=ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf',54),fill='white',anchor='mm')
+          d.text((480,307),'Synthetic clip for a local playback test',font=ImageFont.truetype(r'C:\Windows\Fonts\arial.ttf',26),fill='#bed8ee',anchor='mm')
+          im.save(card)
+          subs.write_text('1\n00:00:00,250 --> 00:01:25,000\nDemo subtitle track\n',encoding='utf-8')
+          subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-hide_banner','-loglevel','error','-y','-loop','1','-framerate','10','-i',str(card),'-t','90','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast',str(movie)],check=True)
+          vlc=next((root/'vlc-program').rglob('vlc.exe'))
+          p=subprocess.Popen([str(vlc),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance','--no-loop','--no-repeat',f'--sub-file={subs}',str(movie)])
+          try:
+           for _ in range(45):
+            hit=[w for w in gw.getAllWindows() if 'VLC media player' in w.title and w.width>=300]
+            if hit:w=hit[0];break
+            time.sleep(.5)
+           else:raise RuntimeError('VLC window not found')
+           sw,sh=ui.size();w.moveTo(38,35);w.resizeTo(min(sw-90,1028),min(sh-104,660));time.sleep(1.1)
+           ui.click(w.left+int(w.width*.6),w.top+int(w.height*.65));ui.moveTo(w.left+w.width-35,w.top+90);time.sleep(1.2)
+           def snap(name):
+            r=(max(w.left,0),max(w.top,0),min(w.right,sw),min(w.bottom,sh));im=ImageGrab.grab().crop(r).convert('RGB');im.save(out/(name+'.png'));return im
+           def ocr(im):
+            a=ImageOps.autocontrast(ImageOps.grayscale(im));a=a.resize((a.width*2,a.height*2));return ts.image_to_string(a,config='--psm 11')
+           first=snap('01-player');t0=ocr(first)
+           ui.press('h',presses=5,interval=.16);time.sleep(.16);pos=snap('02-h-positive')
+           ui.press('g',presses=10,interval=.16);time.sleep(.16);neg=snap('03-g-negative')
+           tp,tn=ocr(pos),ocr(neg)
+           print({'player':t0,'h':tp,'g':tn})
+           (out/'check.json').write_text(json.dumps({'player':t0,'h':tp,'g':tn},indent=2),encoding='utf-8')
+           assert re.search(r'Demo subtitle track',t0,re.I),t0
+           assert re.search(r'(?<![-\d])250\s*ms',tp,re.I) and re.search(r'delay',tp,re.I),tp
+           assert re.search(r'[-−]\s*250\s*ms',tn,re.I) and re.search(r'delay',tn,re.I),tn
+          finally:p.terminate()
+          '@ | Set-Content -Encoding utf8 windows-vlc-delay.py
+          python -u windows-vlc-delay.py
+          if ($LASTEXITCODE -ne 0) { throw 'VLC subtitle check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-subtitle-delay-windows
+          path: subtitle-evidence/
+          if-no-files-found: warn
+          retention-days: 1
