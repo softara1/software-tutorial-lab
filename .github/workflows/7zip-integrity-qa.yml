@@ -1,0 +1,150 @@
+name: 7-Zip archive test screenshot QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/7zip-integrity-qa.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and verify official 7-Zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 60 --output 7zip.exe 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe'
+          if ($LASTEXITCODE -ne 0) { throw '7-Zip installer download failed' }
+          if ((Get-FileHash 7zip.exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne '9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec') { throw '7-Zip installer digest did not match GitHub release asset' }
+          $setup = Start-Process '.\7zip.exe' -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0 -or !(Test-Path 'C:\Program Files\7-Zip\7zFM.exe')) { throw '7-Zip setup failed' }
+          python -m pip install 'pywinauto==0.6.9' Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Verify archive integrity and capture both outcomes
+        shell: pwsh
+        run: |
+          @'
+          import ctypes as ct
+          from ctypes import wintypes as wt
+          import json
+          from pathlib import Path
+          import struct
+          import subprocess
+          import tempfile
+          import time
+          import zipfile
+          
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          from pywinauto import mouse
+          
+          ct.windll.user32.SetProcessDPIAware()
+          root = Path.cwd()
+          out = root / 'archive-evidence'
+          out.mkdir(exist_ok=True)
+          fixtures = Path(tempfile.mkdtemp(prefix='ArchiveTest-'))
+          app = Path(r'C:\Program Files\7-Zip')
+          passed = fixtures / 'Demo-good.zip'
+          failed = fixtures / 'Demo-crc.zip'
+          with zipfile.ZipFile(passed, 'w', compression=zipfile.ZIP_STORED) as z:
+              z.writestr('readme.txt', 'Sample for testing archive integrity.\n')
+              z.writestr('notes.txt', 'These are synthetic files.\n')
+          raw = bytearray(passed.read_bytes())
+          name_len, extra_len = struct.unpack_from('<HH', raw, 26)
+          payload = 30 + name_len + extra_len
+          assert raw[payload:payload+6] == b'Sample'
+          raw[payload] = ord('X')
+          failed.write_bytes(raw)
+          assert len(raw) == passed.stat().st_size
+          baseline = sorted(p.name for p in fixtures.iterdir())
+          
+          def test(case):
+              result = subprocess.run([str(app/'7z.exe'), 't', str(case)], text=True, capture_output=True, timeout=10)
+              return {'exit': result.returncode, 'output': result.stdout + result.stderr}
+          
+          proof = {'clean': test(passed), 'bad_crc': test(failed)}
+          assert proof['clean']['exit'] == 0 and 'Everything is Ok' in proof['clean']['output'], proof
+          assert proof['bad_crc']['exit'] != 0 and 'CRC Failed' in proof['bad_crc']['output'], proof
+          (out/'qa.json').write_text(json.dumps(proof, indent=2))
+          
+          def wait_until(fn):
+              for _ in range(50):
+                  result = fn()
+                  if result is not None:
+                      return result
+                  time.sleep(.2)
+              raise RuntimeError('Expected 7-Zip window or dialog did not appear')
+          
+          def bounds(w):
+              rect = wt.RECT()
+              n = ct.windll.dwmapi.DwmGetWindowAttribute(w.handle, 9, ct.byref(rect), ct.sizeof(rect))
+              if n:
+                  q = w.rectangle()
+                  return q.left,q.top,q.right,q.bottom
+              return rect.left,rect.top,rect.right,rect.bottom
+          
+          def capture(w, key):
+              box = bounds(w)
+              ImageGrab.grab().crop(box).save(out/(key+'.png'))
+              return box
+          
+          D = Desktop(backend='win32')
+          for good, case in [(True, passed), (False, failed)]:
+              proc = subprocess.Popen([str(app/'7zFM.exe'),str(case)])
+              def find_main():
+                  for w in D.windows(process=proc.pid,visible_only=True):
+                      if w.class_name() != '#32770' and case.name in w.window_text():
+                          return w
+              main = wait_until(find_main)
+              main.move_window(65,50,820,575)
+              main.set_focus()
+              if good:
+                  capture(main, '01-opened')
+              toolbars = main.descendants(class_name='ToolbarWindow32')
+              buttons = [(x, x.texts()) for x in toolbars]
+              tb = next((x for x, labels in buttons if 'Test' in labels), None)
+              assert tb is not None, [labels for _, labels in buttons]
+              # The accessible text addresses the actual 7-Zip Test button.
+              b = tb.button('Test')
+              r = b.rectangle()
+              t = tb.rectangle()
+              # Toolbar button coordinates from TB_GETRECT are client relative.
+              pt = (t.left + (r.left+r.right)//2, t.top + (r.top+r.bottom)//2)
+              left,top,right,bottom = bounds(main)
+              assert left <= pt[0] < right and top <= pt[1] < bottom, (pt, bounds(main))
+              if good:
+                  proof['test_button_on_01'] = [pt[0]-left,pt[1]-top]
+              mouse.click(coords=pt)
+              def find_result():
+                  for w in D.windows(process=proc.pid, visible_only=True):
+                      txt = ' '.join(x.window_text() for x in w.descendants() if x.window_text())
+                      if w.handle == main.handle: continue
+                      if 'Diagnostic' in w.window_text() or 'no errors' in txt.lower():
+                          return w
+              dialog = wait_until(find_result)
+              time.sleep(.3)
+              key = '02-test-ok' if good else '03-test-crc'
+              proof[key] = {'dialog':dialog.window_text(), 'texts':[x.window_text() for x in dialog.descendants() if x.window_text()]}
+              proof[key]['dialog_relative_bbox'] = [x - [left,top,left,top][i] for i,x in enumerate(bounds(dialog))]
+              capture(main, key)
+              capture(dialog, key+'-detail')
+              assert sorted(p.name for p in fixtures.iterdir()) == baseline, 'Test unexpectedly wrote output files'
+              proc.terminate()
+              proc.wait(timeout=10)
+              (out/'qa.json').write_text(json.dumps(proof, indent=2))
+          '@ | Set-Content -Encoding utf8 check.py
+          python check.py
+          if ($LASTEXITCODE -ne 0) { throw '7-Zip GUI proof did not complete' }
+      - name: Upload actual 7-Zip window captures and verification transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seven-zip-integrity-evidence
+          path: archive-evidence
+          if-no-files-found: error
+          retention-days: 3
