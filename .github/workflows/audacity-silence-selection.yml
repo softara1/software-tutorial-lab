@@ -1,0 +1,99 @@
+name: Audacity silence selection Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/audacity-silence-selection.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Audacity Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 100 --output audacity.msi https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi
+          if ($LASTEXITCODE -ne 0) { throw 'Audacity download failed' }
+          if ((Get-FileHash audacity.msi -Algorithm SHA256).Hash.ToLower() -ne 'ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22') { throw 'Audacity MSI hash mismatch' }
+          $install = Start-Process msiexec.exe -ArgumentList '/i audacity.msi /qn /norestart' -Wait -PassThru
+          if ($install.ExitCode -notin 0, 3010) { throw "Audacity install failed: $($install.ExitCode)" }
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Silence a range of a synthetic audio track
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, math, struct, subprocess, time, wave
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab,ImageChops
+          from pywinauto import Desktop
+          import pyautogui as ui
+          from array import array
+          
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'audacity-evidence'; out.mkdir(exist_ok=True)
+          fx=base/'Audio timing sample.wav'; sr=16000
+          with wave.open(str(fx),'wb') as f:
+              f.setparams((1,2,sr,0,'NONE','not compressed'))
+              f.writeframes(array('h',(round(13000*(.75+.25*math.sin(i/sr*math.tau))*math.sin(i/sr*440*math.tau)) for i in range(sr*8))).tobytes())
+          exe=next(Path(r'C:\Program Files\Audacity').rglob('Audacity.exe'),None)
+          assert exe is not None,'Audacity executable missing'
+          subprocess.Popen([str(exe),str(fx)])
+          D=Desktop(backend='win32')
+          def windows():
+              return [w for w in D.windows(visible_only=True) if w.window_text()]
+          def find_main():
+              xs=[]
+              for w in windows():
+                  title=w.window_text().lower(); r=w.rectangle()
+                  if ('audio timing sample' in title or 'audacity' in title) and r.width()>600 and r.height()>400: xs.append(w)
+              return next((w for w in xs if 'audio timing sample' in w.window_text().lower()),xs[0] if xs else None)
+          for n in range(45):
+              w=find_main()
+              if w:break
+              time.sleep(1)
+          assert w,[(x.window_text(),str(x.rectangle())) for x in windows()]; w.restore();w.move_window(40,35,1120,710);w.set_focus();time.sleep(3)
+          def bbox():
+              r=wintypes.RECT()
+              if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)):r=w.rectangle()
+              return r.left,r.top,r.right,r.bottom
+          def snap(name):
+              im=ImageGrab.grab().crop(bbox()).convert('RGB');im.save(out/(name+'.png'));return im
+          initial=snap('01-window'); (out/'initial.json').write_text(json.dumps({'title':w.window_text(),'size':initial.size,'windows':[x.window_text() for x in windows()]}))
+          # Waveform uses a saturated accent; find the widest band of its midline in the upper workspace.
+          def accent(z):
+              r,g,b=z
+              return max(z)-min(z)>62 and b>r+25 and (g>r+15 or b>g+38)
+          def span(im):
+              p=im.load(); counts=[]
+              for y in range(102,min(im.height-140,460)):
+                  xs=[x for x in range(140,im.width-15) if accent(p[x,y])]
+                  counts.append((len(xs),y,xs))
+              n,y,xs=max(counts,key=lambda v:v[0]); assert n>210,(n,y);return y,min(xs),max(xs)
+          y,left,right=span(initial);l,t,_,_=bbox(); x1=round(left+(right-left)*.36); x2=round(left+(right-left)*.66)
+          ui.moveTo(l+x1,t+y);ui.dragTo(l+x2,t+y,duration=.8);time.sleep(.8); selected=snap('02-selected')
+          ui.hotkey('ctrl','l');time.sleep(1.4); result=snap('03-silenced')
+          # Screen evidence compares the selected range before and after while keeping outside unaffected.
+          box=(x1+12,max(85,y-35),x2-12,y+35); outer=(left+15,max(85,y-35),x1-18,y+35)
+          def amount(im,part):return sum(accent(p) for p in im.crop(part).getdata())
+          def contrast(a,b,part):return sum(max(px)>20 for px in ImageChops.difference(a.crop(part),b.crop(part)).getdata())
+          d={'title':w.window_text(),'center_y':y,'selection_x':[x1,x2],'inside_color_before':amount(selected,box),'inside_color_after':amount(result,box),'pixels_changed_inside':contrast(selected,result,box),'pixels_changed_left':contrast(selected,result,outer),'fixture_seconds':8,'size':result.size}
+          (out/'qa.json').write_text(json.dumps(d,indent=2)); print(d)
+          assert d['pixels_changed_inside']>400 and d['pixels_changed_left']<d['pixels_changed_inside']*.2, d
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Capture check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audacity-silence-evidence
+          path: audacity-evidence
+          if-no-files-found: warn
+          retention-days: 1
