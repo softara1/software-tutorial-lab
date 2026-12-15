@@ -1,106 +1,106 @@
-name: Syncthing Windows local UI capture
+name: Syncthing Windows loopback capture
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/syncthing-win-capture.yml
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install official Syncthing release (local-only config)
+      - name: Install pinned official release
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/syncthing/syncthing/releases/latest'
-          $tag = $rel.tag_name
-          $asset = ($rel.assets | Where-Object { $_.name -match 'windows-amd64.*\.zip$' } | Select-Object -First 1).name
-          curl.exe --fail --location --silent --show-error --max-time 150 --output syncthing.zip "https://github.com/syncthing/syncthing/releases/download/$tag/$asset"
-          if ($LASTEXITCODE -ne 0) { throw 'Syncthing download failed' }
-          $sums = (Invoke-WebRequest -Uri "https://github.com/syncthing/syncthing/releases/download/$tag/sha256sum.txt").Content
-          $want = ($sums -split "`n" | Where-Object { $_ -match [regex]::Escape($asset) } | ForEach-Object { ($_ -split '\s+')[0] })
-          $got = (Get-FileHash syncthing.zip -Algorithm SHA256).Hash.ToLower()
-          if ($want -ne $got) { throw "hash mismatch: want $want got $got" }
-          & "$env:ProgramFiles\7-Zip\7z.exe" x syncthing.zip -osync-app -y
-          if ($LASTEXITCODE -ne 0) { throw 'extraction failed' }
-          Get-ChildItem sync-app -Filter syncthing.exe -Recurse | ForEach-Object { Write-Output $_.FullName }
-          Write-Output "syncthing $tag verified $got"
-          python -m pip install pillow pyautogui pywinauto
+          curl.exe --fail --location --silent --show-error --max-time 100 --output syncthing.zip 'https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-windows-amd64-v2.2.0.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Official release download failed' }
+          if ((Get-FileHash syncthing.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'b1d231de3656f3f0160f0cac88c6652da8e568827971a7b418b2c07de3184315') { throw 'Official release digest mismatch' }
+          Expand-Archive -Path syncthing.zip -DestinationPath sync-app
+          python -m pip install playwright
           if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
-      - name: Launch Syncthing locally and capture its UI
+      - name: Capture and verify isolated Windows demo
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = (Get-ChildItem sync-app -Filter syncthing.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $exe) { throw 'Syncthing binary missing' }
+          New-NetFirewallRule -DisplayName 'Syncthing isolated capture outbound block' -Direction Outbound -Program $exe -Action Block -Profile Any | Out-Null
           @'
-          import ctypes, json, re, subprocess, time, urllib.request
-          from ctypes import wintypes
+          import json,os,subprocess,time,re,urllib.request,xml.etree.ElementTree as ET
           from pathlib import Path
-          from PIL import ImageGrab
-          from pywinauto import Desktop
-          import pyautogui as ui
-
-          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
-          base=Path.cwd(); out=base/'syncthing-evidence'; out.mkdir(exist_ok=True)
-          exe=next((base/'sync-app').rglob('syncthing.exe'),None)
-          assert exe is not None,'syncthing.exe missing'
-          home=base/'sync-home'; home.mkdir(exist_ok=True)
-          env={'STNOUPGRADE':'1','HOME':str(base)}
-          import os; env=dict(os.environ, **env)
-          proc=subprocess.Popen([str(exe),'-home',str(home),'-no-browser','-gui-address=127.0.0.1:8384'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-          def up():
-              try:
-                  urllib.request.urlopen('http://127.0.0.1:8384',timeout=2); return True
-              except Exception: return False
-          ok=False
-          for n in range(60):
-              if up(): ok=True; break
-              time.sleep(1)
-          assert ok,'Syncthing UI did not come up'
-          cfg=home/'config.xml'
-          txt=cfg.read_text(encoding='utf-8')
-          txt=re.sub(r'<urAccepted>.*?</urAccepted>','<urAccepted>-1</urAccepted>',txt) if '<urAccepted>' in txt else txt.replace('</gui>','</gui>') or txt
-          txt=txt.replace('<globalDiscoveryEnabled>true</globalDiscoveryEnabled>','<globalDiscoveryEnabled>false</globalDiscoveryEnabled>')
-          txt=txt.replace('<relaysEnabled>true</relaysEnabled>','<relaysEnabled>false</relaysEnabled>')
-          txt=txt.replace('<natEnabled>true</natEnabled>','<natEnabled>false</natEnabled>')
-          txt=txt.replace('<localAnnounceEnabled>true</localAnnounceEnabled>','<localAnnounceEnabled>false</localAnnounceEnabled>')
-          if '<urAccepted>' not in txt:
-              txt=txt.replace('</configuration>','<urAccepted>-1</urAccepted></configuration>')
-          cfg.write_text(txt,encoding='utf-8')
-          proc.terminate(); time.sleep(3)
-          proc=subprocess.Popen([str(exe),'-home',str(home),'-no-browser','-gui-address=127.0.0.1:8384'], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-          ok=False
-          for n in range(60):
-              if up(): ok=True; break
-              time.sleep(1)
-          assert ok,'Syncthing UI did not come up after config patch'
-          edge=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
-          if not Path(edge).exists(): edge=r'C:\Program Files\Google\Chrome\Application\chrome.exe'
-          subprocess.Popen([edge,'--start-maximized','http://127.0.0.1:8384'])
-          D=Desktop(backend='uia')
-          w=None
-          for n in range(60):
-              for x in D.windows(visible_only=True):
-                  try:
-                      if x.class_name().startswith('Chrome_WidgetWin'): w=x; break
-                  except Exception: pass
-              if w: break
-              time.sleep(1)
-          assert w,'browser window not found'
-          w.restore(); w.move_window(40,30,1180,760); w.set_focus(); time.sleep(8)
-          r=wintypes.RECT()
-          if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
-          im=ImageGrab.grab().crop((r.left,r.top,r.right,r.bottom)).convert('RGB')
-          im.save(out/'syncthing-ui.png')
-          (out/'qa.json').write_text(json.dumps({'title':w.window_text(),'size':list(im.size)},indent=1))
-          print({'title':w.window_text()})
-          proc.terminate()
+          from playwright.sync_api import sync_playwright
+          root=Path.cwd();out=root/'syncthing-evidence';out.mkdir(exist_ok=True)
+          exe=next((root/'sync-app').rglob('syncthing.exe'));home=root/'sync-home';home.mkdir(exist_ok=True)
+          address='127.0.0.1:8384';origin=f'http://{address}'
+          version=subprocess.run([str(exe),'--version'],check=True,capture_output=True,text=True).stdout
+          assert 'v2.2.0' in version,'Unexpected Syncthing version'
+          seed=subprocess.run([str(exe),'generate',f'--home={home}','--no-port-probing'],capture_output=True,timeout=20)
+          assert seed.returncode==0,'Local configuration generation failed'
+          pth=home/'config.xml';tree=ET.parse(pth);cfg=tree.getroot();options=cfg.find('options');gui=cfg.find('gui');assert options is not None and gui is not None
+          mydev=cfg.findall('device');assert len(mydev)==1,'No remote devices should be configured'
+          myid=mydev[0].get('id');assert myid and len(myid)>30;mydev[0].set('name','Demo Windows PC')
+          for folder in cfg.findall('folder'):cfg.remove(folder)
+          Path(r'C:\SyncthingDemo').mkdir(exist_ok=True)
+          folder=ET.Element('folder',{'id':'local-demo','label':'Demo Folder','path':r'C:\SyncthingDemo','type':'sendreceive','rescanIntervalS':'3600','paused':'true'});ET.SubElement(folder,'device',{'id':myid});cfg.insert(0,folder)
+          for key,val in {'globalAnnounceEnabled':'false','localAnnounceEnabled':'false','relaysEnabled':'false','natEnabled':'false','urAccepted':'-1','autoUpgradeIntervalH':'0','crashReportingEnabled':'false','startBrowser':'false'}.items():
+           xs=options.findall(key);assert len(xs)<=1
+           if xs:xs[0].text=val
+           else:ET.SubElement(options,key).text=val
+          for old in options.findall('listenAddress'):options.remove(old)
+          ET.SubElement(options,'listenAddress').text='tcp://127.0.0.1:22000'
+          gui.set('tls','false');gui.set('enabled','true');addr=gui.find('address');assert addr is not None;addr.text=address
+          tree.write(pth,encoding='utf-8',xml_declaration=True)
+          assert [x.get('id') for x in cfg.findall('device')]==[myid] and folder.get('paused')=='true'
+          assert all(options.findtext(k)=='false' for k in ('globalAnnounceEnabled','localAnnounceEnabled','relaysEnabled','natEnabled','crashReportingEnabled'))
+          p=subprocess.Popen([str(exe),'serve',f'--home={home}','--no-browser','--no-upgrade','--no-port-probing','--paused',f'--gui-address={address}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+          try:
+           for _ in range(60):
+            if p.poll() is not None:raise RuntimeError('Local Syncthing server stopped')
+            try:
+             with urllib.request.urlopen(origin,timeout=1) as r:
+              if r.status==200:break
+            except Exception:pass
+            time.sleep(.4)
+           else:raise RuntimeError('The Syncthing loopback UI did not start')
+           with sync_playwright() as pw:
+            edge=Path(r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+            chrome=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+            b=pw.chromium.launch(executable_path=str(edge if edge.is_file() else chrome),headless=True,args=['--disable-background-networking','--no-first-run','--disable-sync'])
+            page=b.new_page(viewport={'width':1152,'height':760},device_scale_factor=1)
+            def route_handler(route):
+             if route.request.url.startswith(origin+'/'):route.continue_()
+             else:route.abort()
+            page.route('**/*',route_handler)
+            page.goto(origin+'/',wait_until='domcontentloaded',timeout=18000)
+            page.get_by_text('Demo Folder',exact=True).first.wait_for(state='visible',timeout=14000)
+            page.wait_for_timeout(1600)
+            text=page.locator('body').inner_text()
+            assert 'Folders' in text and 'Demo Folder' in text,'Unexpected dashboard view'
+            assert page.locator('.modal.in,.modal.show,[role=dialog]:visible').count()==0,'An onboarding dialog covers the dashboard'
+            label=page.get_by_text('Demo Folder',exact=True).first
+            pane=label.evaluate("el=>{const p=el.closest('.panel');if(!p)return null;const r=p.getBoundingClientRect();return {left:r.left,right:r.right,bottom:r.bottom};}")
+            assert pane and 340 <= pane['right'] <= 730,'Could not safely isolate the folders pane'
+            clip={'x':max(0,int(pane['left'])-18),'y':0,'width':int(pane['right'])-max(0,int(pane['left'])-18)+12,'height':min(600,max(310,int(pane['bottom'])+32))}
+            cropped=page.evaluate("""clip=>{const sel=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const arr=[];let n;while(n=sel.nextNode()){if(!n.data.trim())continue;const rg=new Range();rg.selectNodeContents(n);const r=rg.getBoundingClientRect();const css=getComputedStyle(n.parentElement);if(css.visibility==='visible'&&r.width&&r.height&&r.left<clip.x+clip.width&&r.right>clip.x&&r.top<clip.y+clip.height&&r.bottom>clip.y)arr.push(n.data.trim());}return arr.join(' ');} """,clip)
+            assert 'Demo Folder' in cropped,'Crop missed the genuine folder panel'
+            assert myid.split('-')[0] not in cropped and not re.search(r'\b[A-Z2-7]{7}(?:-[A-Z2-7]{7}){2,}\b',cropped),'Device ID present in screenshot region'
+            assert not any(x.lower() in cropped.lower() for x in ('runneradmin','github_workspace','C:\\Users\\','Show Device ID:')),'Personal or runner-related text present'
+            page.screenshot(path=str(out/'syncthing-ui.png'),animations='disabled',clip=clip)
+            b.close()
+           (out/'check.json').write_text(json.dumps({'version':'v2.2.0','loopback_only':True,'peer_count':0,'folder_paused':True,'device_id_visible':False},indent=2),encoding='utf-8')
+          finally:p.terminate()
           '@ | Set-Content -Encoding utf8 capture.py
-          python capture.py
-          if ($LASTEXITCODE -ne 0) { throw 'Capture failed' }
+          python -u capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Windows capture failed safety or output checks' }
       - uses: actions/upload-artifact@v4
         with:
           name: syncthing-evidence
           path: syncthing-evidence/
-          retention-days: 5
+          if-no-files-found: error
+          retention-days: 1

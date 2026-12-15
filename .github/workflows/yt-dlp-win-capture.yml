@@ -1,74 +1,82 @@
 name: yt-dlp Windows console capture
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/yt-dlp-win-capture.yml
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install official yt-dlp release
+      - name: Install pinned official release
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $rel = Invoke-RestMethod -Uri 'https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest'
-          $tag = $rel.tag_name
-          curl.exe --fail --location --silent --show-error --max-time 120 --output yt-dlp.exe "https://github.com/yt-dlp/yt-dlp/releases/download/$tag/yt-dlp.exe"
-          if ($LASTEXITCODE -ne 0) { throw 'yt-dlp download failed' }
-          $sums = (Invoke-WebRequest -Uri "https://github.com/yt-dlp/yt-dlp/releases/download/$tag/SHA2-256SUMS").Content
-          $want = ($sums -split "`n" | Where-Object { $_ -match 'yt-dlp\.exe$' } | ForEach-Object { ($_ -split '\s+')[0] })
-          $got = (Get-FileHash yt-dlp.exe -Algorithm SHA256).Hash.ToLower()
-          if ($want -ne $got) { throw "hash mismatch: want $want got $got" }
-          Write-Output "yt-dlp $tag verified $got"
-          python -m pip install pillow pyautogui pywinauto
+          curl.exe --fail --location --silent --show-error --max-time 100 --output yt-dlp.exe 'https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe'
+          if ($LASTEXITCODE -ne 0) { throw 'Official release download failed' }
+          if ((Get-FileHash yt-dlp.exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6') { throw 'Official release digest mismatch' }
+          python -m pip install pillow pywinauto
           if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
-      - name: Run yt-dlp in a real console and capture it
+      - name: Capture and verify isolated Windows demo
         shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           @'
-          import ctypes, json, subprocess, time
+          import ctypes,json,subprocess,time,os
           from ctypes import wintypes
           from pathlib import Path
           from PIL import ImageGrab
           from pywinauto import Desktop
-          import pyautogui as ui
-
-          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
-          base=Path.cwd(); out=base/'ytdlp-evidence'; out.mkdir(exist_ok=True)
-          exe=base/'yt-dlp.exe'
-          demo_url='https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4'
-          cmd=f'"{exe}" --version && "{exe}" --no-part --no-playlist -o "BigBuckBunny.%%(ext)s" "{demo_url}"'
-          p=subprocess.Popen(['cmd.exe','/k',cmd], creationflags=subprocess.CREATE_NEW_CONSOLE)
-          D=Desktop(backend='win32')
-          w=None
-          for n in range(60):
-              wins=[x for x in D.windows(visible_only=True) if x.class_name()=='ConsoleWindowClass']
-              if wins: w=wins[0]; break
-              time.sleep(1)
-          assert w,'console window not found'
-          w.restore(); w.move_window(60,40,980,600); w.set_focus(); time.sleep(2)
-          done=False
-          for n in range(120):
-              if list(base.glob('BigBuckBunny.*')): done=True; break
-              if p.poll() is not None: break
-              time.sleep(1)
-          time.sleep(2)
-          r=wintypes.RECT()
-          if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
-          im=ImageGrab.grab().crop((r.left,r.top,r.right,r.bottom)).convert('RGB')
-          im.save(out/'ytdlp-console.png')
-          files=[f.name for f in base.glob('BigBuckBunny.*')]
-          (out/'qa.json').write_text(json.dumps({'title':w.window_text(),'downloaded':files,'finished':done,'size':list(im.size)},indent=1))
-          print({'downloaded':files,'finished':done})
+          ctypes.windll.user32.SetProcessDPIAware()
+          root=Path.cwd();out=root/'ytdlp-evidence';out.mkdir(exist_ok=True)
+          exe=root/'yt-dlp.exe'
+          version=subprocess.check_output([str(exe),'--ignore-config','--version'],text=True).strip()
+          assert version=='2026.12.12','Unexpected yt-dlp version'
+          helptext=subprocess.check_output([str(exe),'--ignore-config','--help'],text=True,encoding='utf-8',errors='replace')
+          assert 'Usage:' in helptext and '--list-formats' in helptext
+          batch=root/'yt-show.cmd'
+          batch.write_text(r'''@echo off
+          title yt-dlp - Windows console demo
+          color 07
+          mode con: cols=96 lines=26 >nul
+          cls
+          echo ^> yt-dlp --version
+          "%~dp0yt-dlp.exe" --ignore-config --version
+          echo.
+          echo ^> yt-dlp --help
+          "%~dp0yt-dlp.exe" --ignore-config --help | findstr /C:"Usage:" /C:"--version" /C:"--simulate" /C:"--list-formats" /C:"--no-playlist" /C:"--output TEMPLATE"
+          echo.
+          pause >nul
+          ''',encoding='ascii')
+          p=subprocess.Popen(['cmd.exe','/d','/k',batch.name],cwd=root,creationflags=subprocess.CREATE_NEW_CONSOLE)
+          try:
+           desktop=Desktop(backend='win32')
+           for _ in range(45):
+            wins=[w for w in desktop.windows(visible_only=True) if 'yt-dlp - Windows console demo' in w.window_text() and w.class_name()=='ConsoleWindowClass']
+            if wins: w=wins[0];break
+            time.sleep(.5)
+           else: raise RuntimeError('The dedicated demo console did not appear')
+           w.restore();w.move_window(25,30,835,485);w.set_focus();time.sleep(3)
+           rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
+           if code:rect=w.rectangle()
+           screen=ImageGrab.grab();l=max(1,rect.left+1);t=max(1,rect.top+1);r=min(screen.width,rect.right-1);b=min(screen.height,rect.bottom-1)
+           assert r-l>=580 and b-t>=260,'Console crop unexpectedly small'
+           screen.crop((l,t,r,b)).convert('RGB').save(out/'ytdlp-console.png')
+           (out/'check.json').write_text(json.dumps({'version':version,'genuine_window':True,'network_used_in_console':False,'crop':[r-l,b-t]},indent=2),encoding='utf-8')
+          finally:
+           p.terminate()
           '@ | Set-Content -Encoding utf8 capture.py
-          python capture.py
-          if ($LASTEXITCODE -ne 0) { throw 'Capture failed' }
+          python -u capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Windows capture failed safety or output checks' }
       - uses: actions/upload-artifact@v4
         with:
           name: ytdlp-evidence
           path: ytdlp-evidence/
-          retention-days: 5
+          if-no-files-found: error
+          retention-days: 1
