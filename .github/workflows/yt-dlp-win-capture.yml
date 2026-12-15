@@ -54,15 +54,16 @@ jobs:
           echo.
           pause >nul
           ''',encoding='ascii')
-          p=subprocess.Popen(['cmd.exe','/d','/k',batch.name],cwd=root,creationflags=subprocess.CREATE_NEW_CONSOLE)
+          p=subprocess.Popen([str(Path(os.environ['WINDIR'])/'System32/conhost.exe'),str(Path(os.environ['WINDIR'])/'System32/cmd.exe'),'/d','/k',batch.name],cwd=root,creationflags=subprocess.CREATE_NEW_CONSOLE)
           try:
            desktop=Desktop(backend='win32')
            for _ in range(45):
-            wins=[w for w in desktop.windows(visible_only=True) if 'yt-dlp - Windows console demo' in w.window_text() and w.class_name()=='ConsoleWindowClass']
+            wins=[w for w in desktop.windows(visible_only=True) if 'yt-dlp - Windows console demo' in w.window_text() and w.class_name() in ('ConsoleWindowClass','CASCADIA_HOSTING_WINDOW_CLASS')]
             if wins: w=wins[0];break
             time.sleep(.5)
-           else: raise RuntimeError('The dedicated demo console did not appear')
-           w.restore();w.move_window(25,30,835,485);w.set_focus();time.sleep(3)
+           else:
+            print('Visible console classes:',sorted({w.class_name() for w in desktop.windows(visible_only=True)}));raise RuntimeError('The dedicated demo console did not appear')
+           w.restore();w.set_focus();time.sleep(3)
            rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
            if code:rect=w.rectangle()
            screen=ImageGrab.grab();l=max(1,rect.left+1);t=max(1,rect.top+1);r=min(screen.width,rect.right-1);b=min(screen.height,rect.bottom-1)

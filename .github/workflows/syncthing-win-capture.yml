@@ -79,7 +79,10 @@ jobs:
             page.route('**/*',route_handler)
             page.goto(origin+'/',wait_until='domcontentloaded',timeout=18000)
             page.get_by_text('Demo Folder',exact=True).first.wait_for(state='visible',timeout=14000)
-            page.wait_for_timeout(1600)
+            page.wait_for_timeout(900)
+            ok=page.get_by_role('button',name='OK',exact=True).first
+            if ok.is_visible():ok.click(timeout=2500)
+            page.wait_for_timeout(400)
             text=page.locator('body').inner_text()
             assert 'Folders' in text and 'Demo Folder' in text,'Unexpected dashboard view'
             assert page.locator('.modal.in,.modal.show,[role=dialog]:visible').count()==0,'An onboarding dialog covers the dashboard'
@@ -88,6 +91,7 @@ jobs:
             assert pane and 340 <= pane['right'] <= 730,'Could not safely isolate the folders pane'
             clip={'x':max(0,int(pane['left'])-18),'y':0,'width':int(pane['right'])-max(0,int(pane['left'])-18)+12,'height':min(600,max(310,int(pane['bottom'])+32))}
             cropped=page.evaluate("""clip=>{const sel=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const arr=[];let n;while(n=sel.nextNode()){if(!n.data.trim())continue;const rg=new Range();rg.selectNodeContents(n);const r=rg.getBoundingClientRect();const css=getComputedStyle(n.parentElement);if(css.visibility==='visible'&&r.width&&r.height&&r.left<clip.x+clip.width&&r.right>clip.x&&r.top<clip.y+clip.height&&r.bottom>clip.y)arr.push(n.data.trim());}return arr.join(' ');} """,clip)
+            assert 'GUI Authentication' not in cropped,'Setup banner still in crop'
             assert 'Demo Folder' in cropped,'Crop missed the genuine folder panel'
             assert myid.split('-')[0] not in cropped and not re.search(r'\b[A-Z2-7]{7}(?:-[A-Z2-7]{7}){2,}\b',cropped),'Device ID present in screenshot region'
             assert not any(x.lower() in cropped.lower() for x in ('runneradmin','github_workspace','C:\\Users\\','Show Device ID:')),'Personal or runner-related text present'
