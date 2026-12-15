@@ -120,13 +120,25 @@ jobs:
               if good:
                   proof['test_button_on_01'] = [pt[0]-left,pt[1]-top]
               mouse.click(coords=pt)
+              if not good:
+                  capture(main, '03-before-crc-test')
+              time.sleep(1.0)
               def find_result():
-                  for w in D.windows(process=proc.pid, visible_only=True):
+                  visible = [w for w in D.windows(process=proc.pid, visible_only=True) if w.handle != main.handle]
+                  proof['visible_result_windows'] = [{'name':w.window_text(),'class':w.class_name()} for w in visible]
+                  (out/'qa.json').write_text(json.dumps(proof, indent=2))
+                  for w in visible:
                       txt = ' '.join(x.window_text() for x in w.descendants() if x.window_text())
-                      if w.handle == main.handle: continue
-                      if 'Diagnostic' in w.window_text() or 'no errors' in txt.lower():
+                      title = w.window_text().lower()
+                      if good and 'no errors' in txt.lower():
                           return w
-              dialog = wait_until(find_result)
+                      if not good and ('diagnostic' in title or ('testing' not in title and w.class_name() == '#32770' and w.rectangle().width() > 170)):
+                          return w
+              try:
+                  dialog = wait_until(find_result)
+              except RuntimeError:
+                  capture(main,'unexpected-'+case.stem)
+                  raise
               time.sleep(.3)
               key = '02-test-ok' if good else '03-test-crc'
               proof[key] = {'dialog':dialog.window_text(), 'texts':[x.window_text() for x in dialog.descendants() if x.window_text()]}
