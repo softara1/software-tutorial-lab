@@ -68,11 +68,19 @@ jobs:
               return r.left,r.top,r.right,r.bottom
           def snap(name):
               im=ImageGrab.grab().crop(bbox()).convert('RGB'); im.save(out/(name+'.png')); return im
-          edit=None
-          for n in range(30):
+          (out/'progress.json').write_text(json.dumps({'stage':'window-found','title':w.window_text(),'wins':[x.window_text() for x in D.windows(visible_only=True)]}))
+          edit=None; struct=[]
+          for n in range(60):
               try:
-                  edit=w.child_window(class_name='Edit').wrapper_object(); break
-              except Exception: time.sleep(1)
+                  struct=[(c.class_name(),c.friendly_class_name()) for c in w.descendants()]
+                  hits=[c for c in w.descendants() if c.class_name()=='Edit']
+                  if hits: edit=hits[0]; break
+              except Exception: pass
+              if n==20:
+                  ImageGrab.grab().save(out/'debug-nosearch.png')
+                  (out/'debug-structure.json').write_text(json.dumps(struct,indent=1))
+              time.sleep(1)
+          (out/'progress.json').write_text(json.dumps({'stage':'edit-search','found':edit is not None,'struct':struct[:60]}))
           assert edit is not None,'search box not found'
           def counts():
               found={}
