@@ -1,0 +1,54 @@
+name: Chrome download prompt Windows proof
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Capture real Chrome Downloads settings
+        shell: pwsh
+        run: |
+          python -m pip install playwright
+          @'
+          import json, platform, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, expect
+          assert platform.system() == 'Windows'
+          output = Path('chrome-download-proof')
+          output.mkdir()
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel='chrome', headless=False, args=['--disable-sync', '--disable-default-apps', '--no-first-run'])
+              ctx = browser.new_context(viewport={'width': 1180,'height': 680}, locale='en-US', color_scheme='light')
+              page = ctx.new_page()
+              page.goto('chrome://settings/')
+              item = page.locator('settings-menu').get_by_text('Downloads', exact=True)
+              expect(item).to_be_visible(timeout=15000)
+              page.screenshot(path=output/'01-settings.png',animations='disabled')
+              item.click()
+              expect(page).to_have_url('chrome://settings/downloads')
+              switch = page.locator('settings-toggle-button').filter(has_text='Ask where to save each file before downloading').locator('cr-toggle')
+              expect(switch).to_be_visible(timeout=15000)
+              assert not switch.evaluate('(el) => el.checked'), 'Expected off in clean profile'
+              page.screenshot(path=output/'02-toggle-off.png',animations='disabled')
+              switch.click()
+              assert switch.evaluate('(el) => el.checked'), 'Toggle did not turn on'
+              page.screenshot(path=output/'03-toggle-on.png',animations='disabled')
+              page.reload()
+              expect(switch).to_be_visible(timeout=15000)
+              assert switch.evaluate('(el) => el.checked'), 'Toggle did not persist'
+              page.screenshot(path=output/'04-after-reload.png',animations='disabled')
+              (output/'proof.json').write_text(json.dumps({'os':platform.system(),'chrome':browser.version,'url':page.url,'setting_persisted_after_reload':True}),encoding='utf-8')
+              browser.close()
+          '@ | Set-Content -Encoding utf8 capture.py
+          python -u capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-download-proof
+          path: chrome-download-proof
+          if-no-files-found: error
+          retention-days: 1
