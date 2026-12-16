@@ -1,0 +1,68 @@
+name: Notepad++ clone view Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/npp-clone.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download verified portable Notepad++
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Notepad++ digest mismatch' }
+          Expand-Archive -Path npp.zip -DestinationPath npp
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
+      - name: Verify the same document is visible in both views
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Application, keyboard, clipboard, mouse
+          import json,time
+          import ctypes
+          ctypes.windll.user32.SetProcessDPIAware()
+          p=Path('Meeting-notes.txt').resolve();original=('Meeting notes\r\nDate: 16 December\r\n\r\nSection 1: Agenda\r\n- Check last notes\r\n- Review this week\r\n\r\nSection 2: Actions\r\n- Share summary\r\n- Set next meeting\r\n').encode();p.write_bytes(original)
+          out=Path('proof');out.mkdir()
+          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
+          main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
+          sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
+          time.sleep(.5)
+          def shot(name):
+              r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          def views():
+              return [c for c in main.descendants() if c.class_name()=='Scintilla' and c.is_visible()]
+          assert len(views())==1
+          shot('01-single.png')
+          submenu=main.menu_item('View->Move/Clone Current Document')
+          submenu.click_input();time.sleep(.5);shot('02-menu.png')
+          keyboard.send_keys('{ESC}{ESC}');time.sleep(.25)
+          main.menu_item('View->Move/Clone Current Document->Clone to Other View').click_input();time.sleep(.6)
+          editors=views();assert len(editors)==2,len(editors)
+          u=ctypes.windll.user32.SendMessageW;u.restype=ctypes.c_ssize_t;u.argtypes=(ctypes.c_void_p,ctypes.c_uint,ctypes.c_size_t,ctypes.c_ssize_t)
+          docs=[u(c.handle,2357,0,0) for c in editors];assert docs[0]!=0 and docs[0]==docs[1]
+          shot('03-cloned.png')
+          assert p.read_bytes()==original
+          (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','visible_views':len(editors),'both_share_same_document':True,'file_bytes_unchanged':True}),encoding='utf-8')
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Clone view verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npp-clone-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
