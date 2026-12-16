@@ -1,0 +1,102 @@
+name: 7-Zip split volumes Windows proof
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install source-verified 7-Zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output 7zip.exe 'https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe'
+          if ($LASTEXITCODE -ne 0) { throw '7-Zip download failed' }
+          if ((Get-FileHash 7zip.exe -Algorithm SHA256).Hash -ne '9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec') { throw '7-Zip digest mismatch' }
+          $setup=Start-Process '.\7zip.exe' -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0 -or !(Test-Path 'C:\Program Files\7-Zip\7zFM.exe')) { throw 'Installation could not be verified' }
+          python -m pip install 'pywinauto==0.6.9' Pillow
+      - name: Exercise actual Add to Archive volume field
+        shell: pwsh
+        run: |
+          @'
+          import ctypes as ct, json, random, subprocess, time, hashlib
+          from ctypes import wintypes as wt
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop, mouse
+          ct.windll.user32.SetProcessDPIAware()
+          out = Path.cwd()/'seven-zip-split-proof'
+          out.mkdir()
+          app=Path(r'C:\Program Files\7-Zip')
+          sample=Path(r'C:\SoftaraLab')
+          sample.mkdir()
+          data=random.Random(777).randbytes(2*1024*1024+338654)
+          (sample/'Demo.bin').write_bytes(data)
+          D=Desktop(backend='win32')
+          def wait(f, caption):
+              for _ in range(80):
+                  result=f()
+                  if result is not None:return result
+                  time.sleep(.25)
+              raise RuntimeError(caption)
+          def bounds(w):
+              r=wt.RECT()
+              if ct.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ct.byref(r),ct.sizeof(r)):
+                  r=w.rectangle()
+              return (r.left,r.top,r.right,r.bottom)
+          def shot(w,name):
+              w.set_focus();time.sleep(.3)
+              box=bounds(w); im=ImageGrab.grab()
+              assert 0<=box[0]<box[2]<=im.width and 0<=box[1]<box[3]<=im.height,box
+              im.crop(box).save(out/f'{name}.png')
+              return box
+          def rel(r, box):
+              return [r.left-box[0],r.top-box[1],r.right-box[0],r.bottom-box[1]]
+          proc=subprocess.Popen([str(app/'7zFM.exe'),str(sample)+'\\'])
+          def get_main():
+              return next((w for w in D.windows(process=proc.pid,visible_only=True) if w.class_name()!='#32770' and 'SoftaraLab' in w.window_text()),None)
+          main=wait(get_main,'Demo folder did not open in 7-Zip')
+          main.move_window(50,45,850,555); main.set_focus()
+          lv=next(x for x in main.descendants(class_name='SysListView32') if x.is_visible())
+          lv.get_item('Demo.bin').select()
+          tb=next(x for x in main.descendants(class_name='ToolbarWindow32') if 'Add' in x.texts())
+          btn=tb.button('Add').rectangle(); t=tb.rectangle(); x=t.left+(btn.left+btn.right)//2;y=t.top+(btn.top+btn.bottom)//2
+          first=shot(main,'01-selected')
+          mouse.click(coords=(x,y))
+          dlg=wait(lambda: next((w for w in D.windows(visible_only=True) if w.class_name()=='#32770' and w.window_text().strip().lower()=='add to archive'),None),'Add to Archive dialog not found')
+          vol=next((p for p in dlg.descendants(class_name='ComboBox') if p.control_id()==105),None)
+          assert vol is not None,'Volume field was not found'
+          ed=next((e for e in vol.descendants(class_name='Edit') if e.is_visible()),None)
+          assert ed is not None,'Volume field is not editable'
+          ed.set_edit_text('1M'); assert '1M' in ed.window_text()
+          second=shot(dlg,'02-volume-size')
+          field_box=rel(vol.rectangle(),second)
+          ok=next(w for w in dlg.descendants(class_name='Button') if w.control_id()==1)
+          ok.click()
+          parts=wait(lambda: (q if len(q:=sorted(sample.glob('*.001')))==1 else None),'No first volume was produced')
+          first_vol=parts[0]
+          check=subprocess.run([str(app/'7z.exe'),'t',str(first_vol)],capture_output=True,text=True,timeout=20)
+          assert check.returncode==0 and 'Everything is Ok' in check.stdout,check.stdout+check.stderr
+          volume_files=sorted(sample.glob(first_vol.name[:-3]+'0*'))
+          assert len(volume_files)==3 and [x.stat().st_size for x in volume_files[:2]]==[1048576,1048576],[(x.name,x.stat().st_size) for x in volume_files]
+          dest=Path.cwd()/'split-extracted'
+          subprocess.run([str(app/'7z.exe'),'x',str(first_vol),f'-o{dest}','-y'],capture_output=True,check=True,timeout=20)
+          assert hashlib.sha256((dest/'Demo.bin').read_bytes()).digest()==hashlib.sha256(data).digest()
+          main.set_focus();main.type_keys('{F5}');time.sleep(.6)
+          assert any(first_vol.name in z for z in lv.texts()),lv.texts()
+          shot(main,'03-volumes')
+          (out/'proof.json').write_text(json.dumps({'edition':'7-Zip 26.06 x64 on Windows','add':[x-first[0],y-first[1]],'field':field_box,'volumes':[[p.name,p.stat().st_size] for p in volume_files],'integrity_ok':True,'extraction_sha256_matches':True}),encoding='utf-8')
+          proc.terminate()
+          '@ | Set-Content -Encoding utf8 capture.py
+          python -u capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-zip-split-proof
+          path: seven-zip-split-proof/
+          if-no-files-found: error
+          retention-days: 1
