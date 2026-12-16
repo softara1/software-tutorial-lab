@@ -79,14 +79,14 @@ jobs:
            time.sleep(1.6);shot('02-forced')
            ui.hotkey('alt','v');time.sleep(.55)
            l,t,r,b=rect(w);ui.moveTo(l+240,t+192,duration=.2);time.sleep(.8);shot('03-menu')
-           ui.press('right');time.sleep(.3);ui.press('home');ui.press('enter');time.sleep(1.6)
+           ui.moveTo(l+373,t+196,duration=.18);ui.click();time.sleep(1.6)
            restored=shape(shot('04-restored'))
            assert restored and 0.91<restored<1.09,restored
            (out/'proof.json').write_text(json.dumps({'edition':'VLC 3.0.24 x64 on Windows','initial_circle_ratio':normal,'forced_4_3_circle_ratio':actual,'restored_circle_ratio':restored}),encoding='utf-8')
           finally:p.terminate()
           '@ | Set-Content -Encoding utf8 vlc-aspect.py
           python -u vlc-aspect.py
-          if ($LASTEXITCODE -ne 0) { throw 'VLC snapshot verification failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'VLC aspect ratio verification failed' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
