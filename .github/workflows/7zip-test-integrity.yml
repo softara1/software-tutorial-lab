@@ -1,0 +1,93 @@
+name: 7-Zip archive integrity Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/7zip-test-integrity.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up official 7-Zip 26.06
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          curl.exe -fLsS --max-time 100 -o zip-release.exe https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash zip-release.exe -Algorithm SHA256).Hash.ToLower() -ne '9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec') { throw 'Installer hash mismatch' }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x zip-release.exe -oofficial -y
+          if ($LASTEXITCODE -ne 0) { throw 'Extraction failed' }
+          python -m pip install pillow pywinauto
+      - name: Test valid and damaged synthetic ZIP archives in 7-Zip File Manager
+        shell: pwsh
+        run: |
+          @'
+          import base64, ctypes, hashlib, json, subprocess, time, zipfile
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop, mouse
+          ctypes.windll.user32.SetProcessDPIAware()
+          root=Path.cwd()
+          fx=Path('C:/fixtures/zip-test'); fx.mkdir(parents=True,exist_ok=True)
+          out=root/'proof'; out.mkdir(exist_ok=True)
+          payload=b'Synthetic monthly report, example only.\n'*20
+          good=fx/'Reports.zip'; bad=fx/'Reports-damaged.zip'
+          with zipfile.ZipFile(good,'w',compression=zipfile.ZIP_STORED) as z: z.writestr('report.txt',payload)
+          binary=good.read_bytes(); altered=binary.replace(payload,payload[:2]+b'X'+payload[3:],1); assert altered!=binary
+          bad.write_bytes(altered)
+          exe=next((root/'official').rglob('7zFM.exe'))
+          cli=next((root/'official').rglob('7z.exe'))
+          hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (good,bad)}
+          assert subprocess.run([str(cli),'t',str(good)],capture_output=True).returncode==0
+          cr=subprocess.run([str(cli),'t',str(bad)],capture_output=True,text=True); assert cr.returncode==2 and 'CRC Failed' in cr.stderr,(cr.stdout,cr.stderr)
+          D=Desktop(backend='win32')
+          def wait(fn, label):
+              for _ in range(95):
+                  q=fn()
+                  if q: return q
+                  time.sleep(.2)
+              raise AssertionError(label+': '+str([(w.class_name(),w.window_text()) for w in D.windows(visible_only=True)]))
+          def shot(w,name):
+              b=w.rectangle(); im=ImageGrab.grab((b.left,b.top,b.right,b.bottom)).convert('RGB')
+              im.save(out/(name+'.png')); print('B64PNG:'+name+':'+base64.b64encode((out/(name+'.png')).read_bytes()).decode(),flush=True)
+          def do(p,key):
+              proc=subprocess.Popen([str(exe),str(p)],cwd=str(exe.parent))
+              w=wait(lambda:next((x for x in D.windows(visible_only=True) if x.process_id()==proc.pid and p.name in x.window_text()),None),'archive window')
+              w.move_window(20,20,780,520); w.set_focus();time.sleep(.55)
+              tool=wait(lambda:next((x for x in w.descendants() if x.class_name()=='ToolbarWindow32' and 'Test' in x.texts()),None),'Test toolbar')
+              btn=tool.button('Test'); print('Test toolbar found:',p.name,flush=True)
+              if key=='good': shot(w,'01-test')
+              b=btn.rectangle(); c=tool.rectangle()
+              mouse.click(coords=(c.left+(b.left+b.right)//2,c.top+(b.top+b.bottom)//2))
+              def result():
+                  for x in D.windows(visible_only=True):
+                      if x.handle==w.handle or x.class_name()!='#32770': continue
+                      try: labels=[c.window_text() for c in x.descendants() if c.window_text()]
+                      except Exception: continue
+                      s=' | '.join([x.window_text()]+labels)
+                      if any(t.lower() in s.lower() for t in ('No errors','CRC Failed','Data Error','Everything is Ok','There are no errors','Errors:')):
+                          return x,s
+                  return None
+              d,s=wait(result,'Test result'); print('RESULT-'+key+': '+s,flush=True)
+              if key=='good': assert ('no errors' in s.lower() or 'everything is ok' in s.lower()) and 'crc failed' not in s.lower(),s
+              else: assert 'crc failed' in s.lower() or 'data error' in s.lower(),s
+              shot(d,'02-passed' if key=='good' else '03-failed'); d.close(); w.close(); time.sleep(.35)
+              return s
+          good_text=do(good,'good'); bad_text=do(bad,'bad')
+          assert hashes=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (good,bad)}
+          assert sorted(x.name for x in fx.iterdir())==['Reports-damaged.zip','Reports.zip']
+          evidence=dict(version='26.06 x64',good=good_text,bad=bad_text,archive_hashes_unchanged=True,no_files_extracted=True)
+          print('PROOF:'+json.dumps(evidence),flush=True)
+          (out/'proof.json').write_text(json.dumps(evidence),encoding='utf-8')
+          '@ | Set-Content -Encoding utf8 proof.py
+          python proof.py
+          if ($LASTEXITCODE -ne 0) { throw '7-Zip proof failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 7zip-integrity-evidence
+          path: proof/
