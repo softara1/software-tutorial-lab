@@ -29,13 +29,13 @@ jobs:
           @'
           from pathlib import Path
           from PIL import ImageGrab
-          from pywinauto import Application, keyboard, clipboard
+          from pywinauto import Application, keyboard, clipboard, mouse
           import json,time
           import ctypes
           ctypes.windll.user32.SetProcessDPIAware()
           before=['peach','apple','pear','peach','banana','apple','banana']
           expected=['peach','apple','pear','banana']
-          p=Path('Fruit-list.txt').resolve();p.write_bytes(('\r\n'.join(before)).encode())
+          p=Path('Fruit-list.txt').resolve();p.write_bytes(('\r\n'.join(before)+'\r\n').encode())
           out=Path('proof');out.mkdir()
           exe=next(Path('npp').rglob('notepad++.exe')).resolve()
           app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
@@ -51,11 +51,10 @@ jobs:
           line=main.menu_item('Edit->Line Operations')
           line.click_input();time.sleep(.7)
           shot('02-menu.png')
-          keyboard.send_keys('{ESC}{ESC}');time.sleep(.3)
-          main.menu_select('Edit->Line Operations->Remove Duplicate Lines')
-          time.sleep(.7)
-          after=copied();assert after==expected,(expected,after)
+          r=main.rectangle();mouse.click(coords=(r.left+554,r.top+170));time.sleep(.65)
           shot('03-after.png')
+          keyboard.send_keys('^s');time.sleep(.45)
+          after=p.read_text().splitlines();assert after==expected,(expected,after)
           (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','before':before,'after':after,'first_occurrence_order_preserved':True}),encoding='utf-8')
           '@ | Set-Content -Path action.py -Encoding utf8
           python action.py
