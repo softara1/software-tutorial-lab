@@ -70,12 +70,17 @@ jobs:
                       try: labels=[c.window_text() for c in x.descendants() if c.window_text()]
                       except Exception: continue
                       s=' | '.join([x.window_text()]+labels)
-                      if any(t.lower() in s.lower() for t in ('No errors','CRC Failed','Data Error','Everything is Ok','There are no errors','Errors:')):
-                          return x,s
+                      if key=='bad' and 'Errors:' in s and '100%' in x.window_text():
+                          rows=[]
+                          for c in x.descendants(class_name='SysListView32'):
+                              try: rows.extend(c.texts())
+                              except Exception: pass
+                          return x,s+' | list='+repr(rows)
+                      if key=='good' and ('no errors' in s.lower() or 'everything is ok' in s.lower()): return x,s
                   return None
               d,s=wait(result,'Test result'); print('RESULT-'+key+': '+s,flush=True)
               if key=='good': assert ('no errors' in s.lower() or 'everything is ok' in s.lower()) and 'crc failed' not in s.lower(),s
-              else: assert 'crc failed' in s.lower() or 'data error' in s.lower(),s
+              else: assert 'Errors:' in s and ('report.txt' in s or 'crc failed' in s.lower()),s
               shot(d,'02-passed' if key=='good' else '03-failed'); d.close(); w.close(); time.sleep(.35)
               return s
           good_text=do(good,'good'); bad_text=do(bad,'bad')
