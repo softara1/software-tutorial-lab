@@ -65,11 +65,15 @@ jobs:
            first=snap(w);r,g,b=first.getpixel((int(first.width*.25),int(first.height*.40)));assert b>g+30 and b>r+35,(r,g,b)
            ui.hotkey('ctrl','t')
            dlg=wait(lambda:next((a for a in gw.getAllWindows() if a.title.strip().lower()=='go to time'),None))
-           # Click the seconds pair in the native HH:MM:SS field.
-           l,t,r,b=rect(dlg);ui.click(int(l+(r-l)*.644),int(t+(b-t)*.50));ui.write('35',interval=.2);time.sleep(.3)
+           l,t,r,b=rect(dlg)
+           def click(rx,ry):ui.click(round(l+(r-l)*rx),round(t+(b-t)*ry))
+           click(.874,.51)  # reset to zero in the verified native dialog
+           click(.613,.50)  # seconds digits in the Windows dialog
+           ui.press('up',presses=35,interval=.035);time.sleep(.35)
            ui.moveTo(dlg.right+14,dlg.top+12);snap(dlg,'01-go-to-time')
-           l,t,r,b=rect(dlg);ui.click(int(l+(r-l)*.34),int(t+(b-t)*.81))
-           wait(lambda:is_green(snap(w)));time.sleep(.3);snap(w,'02-seek-result')
+           click(.341,.78)
+           try:wait(lambda:is_green(snap(w)))
+           finally:snap(w,'02-seek-result')
            (out/'proof.json').write_text(json.dumps({'edition':'VLC 3.0.24 x64 on Windows','shortcut':'Ctrl+T','blue_before_jump':True,'green_after_jump':True,'clip_boundary_seconds':30,'requested_seconds':35}),encoding='utf-8')
           finally:p.terminate()
           '@ | Set-Content -Encoding utf8 vlc-jump.py
