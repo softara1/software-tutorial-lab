@@ -1,0 +1,120 @@
+name: VLC segment A-B loop Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/vlc-segment-loop.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify VideoLAN VLC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VLC download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VLC digest mismatch' }
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-program
+          python -m pip install pyautogui pillow imageio-ffmpeg pygetwindow
+      - name: Measure VLC A-B repeat and clear in the native GUI
+        shell: pwsh
+        run: |
+          @'
+          import base64,ctypes,json,subprocess,time
+          from pathlib import Path
+          from ctypes import wintypes
+          import imageio_ffmpeg,pyautogui as ui,pygetwindow as gw
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab,ImageChops
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.11
+          root=Path.cwd();out=root/'vlc-loop-proof';out.mkdir(exist_ok=True)
+          movie=root/'loop-demo.mp4'; palette=[(31+7*n,82,154+5*(n%3)) for n in range(28)]
+          font=ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf',42)
+          small=ImageFont.truetype(r'C:\Windows\Fonts\arial.ttf',23)
+          for n,col in enumerate(palette):
+           im=Image.new('RGB',(640,360),col);d=ImageDraw.Draw(im)
+           d.text((320,125),'Loop demo',font=small,anchor='mm',fill='white');d.text((320,185),f'00:{n:02}',font=font,anchor='mm',fill='white');d.text((320,248),'Synthetic video',font=small,anchor='mm',fill='white');im.save(root/f'card-{n:02}.png')
+          subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-loglevel','error','-y','-framerate','1','-i','card-%02d.png','-r','20','-g','20','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast',str(movie)],check=True)
+          vlc=next((root/'vlc-program').rglob('vlc.exe'))
+          p=subprocess.Popen([str(vlc),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance','--no-loop','--no-repeat',str(movie)])
+          def wait(f,secs=12):
+           end=time.monotonic()+secs
+           while time.monotonic()<end:
+            v=f()
+            if v is not None and v is not False:return v
+            time.sleep(.16)
+           raise RuntimeError('Timed out waiting for playback or window')
+          def rect(w):
+           r=wintypes.RECT()
+           if ctypes.windll.dwmapi.DwmGetWindowAttribute(w._hWnd,9,ctypes.byref(r),ctypes.sizeof(r)):return (w.left,w.top,w.right,w.bottom)
+           return (r.left,r.top,r.right,r.bottom)
+          shots=[]
+          try:
+           w=wait(lambda:next((q for q in gw.getAllWindows() if 'loop-demo' in q.title.lower() and 'VLC' in q.title),None));sw,sh=ui.size();w.moveTo(42,39);w.resizeTo(min(sw-90,825),min(sh-95,525));w.activate();time.sleep(.6)
+           def shot(name=None):
+            im=ImageGrab.grab().crop(rect(w)).convert('RGB')
+            if name:
+             path=out/(name+'.png');im.save(path);shots.append((name,path))
+            return im
+           def decode(im):
+            c=im.getpixel((round(im.width*.25),round(im.height*.45)))
+            ds=[sum((a-b)**2 for a,b in zip(c,q)) for q in palette];m=min(ds)
+            return ds.index(m) if m<190 else None
+           def clock():return decode(shot())
+           wait(lambda:(n if (n:=clock()) is not None else None))
+           ui.press('space');time.sleep(.24)
+           ui.hotkey('alt','v');time.sleep(.48);shot('01-menu');ui.press('a');time.sleep(.5)
+           if shot().getpixel((10,100)) is None:raise AssertionError('No menu capture')
+           l,t,r,b=rect(w);ui.moveTo(r-12,t+53);time.sleep(.35);idle=shot('02-controls')
+           ui.hotkey('shift','l');time.sleep(.4);armed=shot('02-kb-diagnostic');diff=ImageChops.difference(idle,armed)
+           candidates=[]
+           for yy in range(idle.height-124,idle.height-34):
+            for xx in range(47,109):
+             if sum(diff.getpixel((xx,yy)))>92:candidates.append((xx,yy))
+           print('native button pixels',len(candidates),flush=True)
+           assert len(candidates)>=6,candidates
+           xs,ys=zip(*candidates);bx=(min(xs)+max(xs))//2;by=(min(ys)+max(ys))//2
+           assert 52<=bx<=99 and idle.height-115<=by<=idle.height-42,(bx,by)
+           print('native button center',bx,by,'window',idle.size,flush=True)
+           ui.hotkey('shift','l');time.sleep(.2);ui.hotkey('shift','l');time.sleep(.2)
+           ui.press('s');time.sleep(.55);ui.press('space');wait(lambda:(n if (n:=clock()) is not None and n<=2 else None));
+           def click_ab():
+            l,t,r,b=rect(w);ui.click(l+bx,t+by);ui.moveTo(r-12,t+53)
+           def reach(n):
+            return wait(lambda:(v if (v:=clock()) is not None and n<=v<=n+1 else None),9)
+           a=reach(3);click_ab();time.sleep(.28);shot('03-set-a')
+           b=reach(7);click_ab();time.sleep(.28);shot('04-set-b')
+           def sample(seconds):
+            end=time.monotonic()+seconds;values=[]
+            while time.monotonic()<end:
+             n=clock()
+             if n is not None and (not values or n!=values[-1]):values.append(n)
+             time.sleep(.16)
+            return values
+           repeated=sample(9.5); wraps=[(a,b) for a,b in zip(repeated,repeated[1:]) if a-b>=2]
+           print('loop readings',repeated,'wraps',wraps,flush=True)
+           assert len(wraps)>=2 and max(repeated)<=b+1,(a,b,repeated)
+           shot('05-looping');click_ab();time.sleep(.28);shot('06-clear');cleared=sample(11)
+           print('cleared readings',cleared,flush=True)
+           assert cleared and max(cleared)>=b+3 and all(x<=y for x,y in zip(cleared,cleared[1:])),cleared
+           proof={'version':'VLC 3.0.24 x64','os':'Windows','synthetic':True,'menu':'View > Advanced Controls','clicked_ab_x_y':[bx,by],'a_sample':a,'b_sample':b,'loop_readings':repeated,'wraps':wraps,'cleared_readings':cleared}
+           (out/'proof.json').write_text(json.dumps(proof),encoding='utf-8');print('LOOP_PROOF:'+json.dumps(proof),flush=True)
+          finally:
+           for name,path in shots:
+            if name!='02-kb-diagnostic':print('B64PNG:'+name+':'+base64.b64encode(path.read_bytes()).decode(),flush=True)
+           p.terminate()
+          '@ | Set-Content -Encoding utf8 loop-proof.py
+          python -u loop-proof.py
+          if ($LASTEXITCODE -ne 0) { throw 'VLC loop verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-loop-proof
+          path: vlc-loop-proof/
+          if-no-files-found: warn
+          retention-days: 1
