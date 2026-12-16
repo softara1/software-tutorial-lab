@@ -121,6 +121,10 @@ jobs:
           query(q3); c3,n3=wait_count(lambda v:v==2,20); names3=names(); snap('03-range')
           d=dict(title=W.window_text(),version='1.4.1.1032 x64',q1=q1,q2=q2,q3=q3,counts=[n1,n2,n3],names=[names1,names2,names3])
           (out/'qa.json').write_text(json.dumps(d,indent=2)); print(d)
+          import base64
+          for png in ['01-all','02-today','03-range']:
+              b=(out/(png+'.png')).read_bytes()
+              print('B64PNG:'+png+':'+base64.b64encode(b).decode())
           assert [n1,n2,n3]==[3,1,2] and names1==['fresh-today.bin','old-2025.bin','three-days.bin'] and names2==['fresh-today.bin'] and names3==['fresh-today.bin','three-days.bin'], d
           '@ | Set-Content -Encoding utf8 capture.py
           python capture.py
