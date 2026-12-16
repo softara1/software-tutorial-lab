@@ -1,0 +1,69 @@
+name: Notepad++ Word Wrap Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/npp-wrap.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download verified portable Notepad++
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Notepad++ digest mismatch' }
+          Expand-Archive -Path npp.zip -DestinationPath npp
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
+      - name: Verify toggling Word Wrap leaves the file unchanged
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Application, keyboard, clipboard, mouse
+          import json,time
+          import ctypes
+          ctypes.windll.user32.SetProcessDPIAware()
+          sample=('One long line that you can read without dragging the horizontal scrollbar. '*4).strip()
+          p=Path('Wrap-test.txt').resolve();original=(sample+'\r\nSecond line.\r\n').encode();p.write_bytes(original)
+          out=Path('proof');out.mkdir()
+          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
+          main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
+          sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
+          time.sleep(.5)
+          def shot(name):
+              r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          sci=next(c for c in main.descendants() if c.class_name()=='Scintilla' and c.is_visible())
+          get=lambda n:ctypes.windll.user32.SendMessageW(sci.handle,n,0,0)
+          item=main.menu_item('View->Word Wrap')
+          if get(2269): item.click_input();time.sleep(.4)
+          assert get(2269)==0
+          shot('01-before.png')
+          main.menu_item('View').click_input();time.sleep(.4);shot('02-menu.png')
+          keyboard.send_keys('{ESC}');time.sleep(.2)
+          item.click_input();time.sleep(.6)
+          assert get(2269)!=0 and get(2154)==3,(get(2269),get(2154))
+          shot('03-after.png')
+          keyboard.send_keys('^s');time.sleep(.35)
+          assert p.read_bytes()==original
+          (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','wrap_mode':get(2269),'physical_editor_lines':get(2154),'file_bytes_unchanged':True}),encoding='utf-8')
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Word Wrap verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npp-wrap-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
