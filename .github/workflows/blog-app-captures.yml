@@ -31,11 +31,13 @@ jobs:
             Expand-Archive -Path app.zip -DestinationPath app
           } elseif ('${{ matrix.app }}' -eq 'autohotkey') {
             curl.exe --fail --location --silent --show-error --max-time 180 --output app.zip 'https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.19/AutoHotkey_2.0.19.zip'
+            if ((Get-FileHash app.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '4e0d0e65655066a646a210951320feaef0729a3597177131adaec4066bef5869') { throw 'AutoHotkey official digest mismatch' }
             Expand-Archive -Path app.zip -DestinationPath app
           } elseif ('${{ matrix.app }}' -eq 'signal') {
-            curl.exe --fail --location --silent --show-error --max-time 300 --output signal.exe 'https://updates.signal.org/desktop/signal-desktop-win-7.0.0.exe'
+            curl.exe --fail --location --silent --show-error --max-time 300 --output signal.exe 'https://updates.signal.org/desktop/signal-desktop-win-8.38.0.exe'
           } else {
-            curl.exe --fail --location --silent --show-error --max-time 300 --output reader.exe 'https://ardownload2.adobe.com/pub/adobe/reader/win/AcrobatDC/2500121049/AcroRdrDC2500121049_en_US.exe'
+            curl.exe --fail --location --silent --show-error --max-time 500 --output reader.exe 'https://ardownload3.adobe.com/pub/adobe/acrobat/win/AcrobatDC/2600322210/AcroRdrDCx642600322210_MUI.exe'
+            if ((Get-FileHash reader.exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne '0e2c062df26adb292878e1718cf184a42e4bd04f5d7921f6fdbf4d0d29144e00') { throw 'Adobe Reader official digest mismatch' }
             curl.exe --fail --location --silent --show-error --max-time 100 --output sample.pdf 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
           }
       - name: Capture isolated app window
@@ -76,7 +78,7 @@ jobs:
           if app=='xnview':
            exe=next(root.rglob('XnViewMP.exe'),None);assert exe,'XnView executable missing'
            sample_images(root/'sample-images')
-           p=subprocess.Popen([str(exe),str(root/'sample-images')])
+           p=subprocess.Popen([str(exe)])
            im,meta=grab(r'XnView')
            p.terminate()
           elif app=='autohotkey':
@@ -87,16 +89,17 @@ jobs:
            im,meta=grab(r'AutoHotkey|Dash')
            p.terminate()
           elif app=='signal':
-           p=subprocess.Popen(['msiexec','/i',str(root/'signal.exe'),'/qn'],shell=False)
-           p.wait(timeout=300)
+           p=subprocess.Popen([str(root/'signal.exe'),'/S'])
+           p.wait(timeout=600)
            exe=Path(os.environ.get('LOCALAPPDATA',''))/'Programs'/'signal-desktop'/'Signal.exe'
            assert exe.is_file(),'Signal executable missing after quiet install'
            p=subprocess.Popen([str(exe),'--no-sandbox'])
            im,meta=grab(r'Signal')
            p.terminate()
           else:
-           p=subprocess.Popen(['msiexec','/i',str(root/'reader.exe'),'/qn'],shell=False);p.wait(timeout=420)
-           candidates=[Path(r'C:\Program Files\Adobe\Acrobat DC\Acrobat\Acrobat.exe'),Path(r'C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe')]
+           p=subprocess.Popen([str(root/'reader.exe'),'-sfx_nu','/sAll','/rs','/msi'])
+           p.wait(timeout=900)
+           candidates=list(Path(r'C:\Program Files\Adobe').rglob('Acrobat.exe'))+list(Path(r'C:\Program Files (x86)\Adobe').rglob('AcroRd32.exe'))
            exe=next((x for x in candidates if x.is_file()),None);assert exe,'Acrobat Reader executable missing after quiet install'
            p=subprocess.Popen([str(exe),str(root/'sample.pdf')])
            im,meta=grab(r'Adobe Acrobat Reader|dummy.pdf')
