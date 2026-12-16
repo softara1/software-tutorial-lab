@@ -68,8 +68,7 @@ jobs:
            def clock():return decode(shot())
            wait(lambda:(n if (n:=clock()) is not None else None))
            ui.press('space');time.sleep(.24)
-           ui.hotkey('alt','v');time.sleep(.48);shot('01-menu');ui.press('a');time.sleep(.5)
-           if shot().getpixel((10,100)) is None:raise AssertionError('No menu capture')
+           l,t,r,b=rect(w);ui.click(l+327,t+41);time.sleep(.48);shot('01-menu');ui.press('a');time.sleep(.5)
            l,t,r,b=rect(w);ui.moveTo(r-12,t+53);time.sleep(.35);idle=shot('02-controls')
            ui.hotkey('shift','l');time.sleep(.4);armed=shot('02-kb-diagnostic');diff=ImageChops.difference(idle,armed)
            candidates=[]
@@ -82,7 +81,7 @@ jobs:
            assert 52<=bx<=99 and idle.height-115<=by<=idle.height-42,(bx,by)
            print('native button center',bx,by,'window',idle.size,flush=True)
            ui.hotkey('shift','l');time.sleep(.2);ui.hotkey('shift','l');time.sleep(.2)
-           ui.press('s');time.sleep(.55);ui.press('space');wait(lambda:(n if (n:=clock()) is not None and n<=2 else None));
+           ui.press('space');wait(lambda:(n if (n:=clock()) is not None and n<=2 else None));
            def click_ab():
             l,t,r,b=rect(w);ui.click(l+bx,t+by);ui.moveTo(r-12,t+53)
            def reach(n):
@@ -106,7 +105,7 @@ jobs:
            (out/'proof.json').write_text(json.dumps(proof),encoding='utf-8');print('LOOP_PROOF:'+json.dumps(proof),flush=True)
           finally:
            for name,path in shots:
-            if name!='02-kb-diagnostic':print('B64PNG:'+name+':'+base64.b64encode(path.read_bytes()).decode(),flush=True)
+            print('B64PNG:'+name+':'+base64.b64encode(path.read_bytes()).decode(),flush=True)
            p.terminate()
           '@ | Set-Content -Encoding utf8 loop-proof.py
           python -u loop-proof.py
