@@ -1,0 +1,124 @@
+name: Everything content search Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/everything-content-search.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Everything portable release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 100 --output everything.zip https://www.voidtools.com/Everything-1.4.1.1032.x64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Everything download failed' }
+          if ((Get-FileHash everything.zip -Algorithm SHA256).Hash.ToLower() -ne '698df475ec44e638f66f1b6a32d28fea613cec78d3b6310e6abe53431eeb940c') { throw 'Everything archive hash mismatch' }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x everything.zip -oeverything-app -y
+          if ($LASTEXITCODE -ne 0) { throw 'Everything extraction failed' }
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Find text inside files with the content function
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, re, subprocess, time
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui
+
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True)
+          fx=Path('C:/fixtures/docs'); fx.mkdir(parents=True, exist_ok=True)
+          (fx/'meeting-notes.txt').write_text('quarterly falcon plan review\nsoftara fixture\n')
+          (fx/'budget-2024.txt').write_text('softara fixture budget numbers\n')
+          (fx/'shopping-list.txt').write_text('softara fixture groceries\n')
+          exe=next((base/'everything-app').rglob('Everything.exe'),None)
+          assert exe is not None,'Everything executable missing'
+          subprocess.Popen([str(exe)],cwd=str(exe.parent))
+          D=Desktop(backend='win32')
+          def find_main():
+              for w in D.windows(visible_only=True):
+                  try:
+                      if w.class_name()=='EVERYTHING': return w
+                  except Exception: pass
+              return None
+          w=None
+          for n in range(90):
+              w=find_main()
+              if w: break
+              time.sleep(1)
+          assert w,'Everything main window not found: '+str([x.window_text() for x in D.windows(visible_only=True)])
+          w.restore(); w.move_window(30,25,980,620); w.set_focus(); time.sleep(2)
+          def bbox():
+              r=wintypes.RECT()
+              if ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=w.rectangle()
+              return r.left,r.top,r.right,r.bottom
+          def snap(name):
+              im=ImageGrab.grab().crop(bbox()).convert('RGB'); im.save(out/(name+'.png')); return im
+          edit=None; struct=[]
+          for n in range(60):
+              try:
+                  struct=[(c.class_name(),c.friendly_class_name()) for c in w.descendants()]
+                  hits=[c for c in w.descendants() if c.class_name()=='Edit']
+                  if hits: edit=hits[0]; break
+              except Exception: pass
+              time.sleep(1)
+          assert edit is not None,'search box not found'
+          def counts():
+              found={}
+              try:
+                  sb=w.child_window(class_name='msctls_statusbar32').window_text(); found['status']=sb
+                  m=re.search(r'([\d,]+)\s+(objects|items)',sb)
+                  if m: found['objects']=int(m.group(1).replace(',',''))
+              except Exception as e: found['status_err']=str(e)
+              try:
+                  lv=w.child_window(class_name='SysListView32').wrapper_object(); found['items']=lv.item_count()
+              except Exception as e: found['items_err']=str(e)
+              return found
+          def query(q):
+              edit.set_focus(); edit.set_edit_text(q); time.sleep(2.2)
+          def wait_count(pred,limit):
+              c={}
+              for n in range(limit):
+                  c=counts()
+                  v=c.get('objects', c.get('items', 0))
+                  if pred(v): return c,v
+                  time.sleep(1)
+              return c,c.get('objects', c.get('items', 0))
+          query('C:\\fixtures\\docs\\ *.txt')
+          c0,n0=wait_count(lambda v: v>=3, 240)
+          assert n0>=3,('warmup',c0)
+          query('C:\\fixtures\\docs\\ falcon')
+          c1,n1=wait_count(lambda v: v==0, 25)
+          s1=snap('01-name-search-empty')
+          query('C:\\fixtures\\docs\\ content:falcon')
+          c2,n2=wait_count(lambda v: v==1, 40)
+          s2=snap('02-content-found')
+          first=''
+          try:
+              lv=w.child_window(class_name='SysListView32').wrapper_object()
+              if lv.item_count(): first=lv.item(0).text()
+          except Exception as e: first='err:'+str(e)
+          d={'title':w.window_text(),'warm':'C:\\fixtures\\docs\\ *.txt','n0':n0,'q1':'C:\\fixtures\\docs\\ falcon','n1':n1,'q2':'C:\\fixtures\\docs\\ content:falcon','n2':n2,'first_item':first,'c1':c1,'c2':c2,'size':s2.size}
+          (out/'qa.json').write_text(json.dumps(d,indent=2)); print(d)
+          assert n1==0 and n2==1 and first.lower().startswith('meeting-notes'), d
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Capture check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everything-content-evidence
+          path: everything-evidence
+          if-no-files-found: warn
+          retention-days: 1
