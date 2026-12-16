@@ -1,0 +1,96 @@
+name: VLC playback aspect ratio Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/vlc-aspect.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify VideoLAN VLC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VLC download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VLC digest mismatch' }
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-program
+          python -m pip install pyautogui pillow imageio-ffmpeg pygetwindow
+      - name: Verify native VLC aspect ratio changes the view and can be reset
+        shell: pwsh
+        run: |
+          @'
+          import ctypes,json,subprocess,time
+          from pathlib import Path
+          from ctypes import wintypes
+          import imageio_ffmpeg,pyautogui as ui,pygetwindow as gw
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.12
+          root=Path.cwd(); out=root/'vlc-aspect-proof';out.mkdir()
+          im=Image.new('RGB',(640,360),'#142e73');d=ImageDraw.Draw(im)
+          d.text((320,154),'Aspect ratio test',font=ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf',30),anchor='mm',fill='white')
+          d.text((320,220),'Synthetic 16:9 video',font=ImageFont.truetype(r'C:\Windows\Fonts\arial.ttf',18),anchor='mm',fill='white')
+          d.ellipse((270,45,370,145),fill='#25ed66')
+          im.save(root/'card.png')
+          movie=root/'snap-demo.mp4'
+          subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-loglevel','error','-y','-loop','1','-framerate','10','-t','90','-i','card.png','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast',str(movie)],check=True)
+          pics=Path.home()/'Pictures'; pics.mkdir(exist_ok=True)
+          before=set(pics.glob('vlcsnap-*.png'))
+          vlc=next((root/'vlc-program').rglob('vlc.exe'))
+          p=subprocess.Popen([str(vlc),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance','--no-loop','--no-repeat',str(movie)])
+          def wait(f):
+           for _ in range(50):
+            val=f()
+            if val:return val
+            time.sleep(.25)
+           raise RuntimeError('Expected window or snapshot file did not appear')
+          def rect(w):
+           r=wintypes.RECT();h=w._hWnd
+           if ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),ctypes.sizeof(r)):
+            return (w.left,w.top,w.right,w.bottom)
+           return (r.left,r.top,r.right,r.bottom)
+          try:
+           w=wait(lambda:next((a for a in gw.getAllWindows() if 'snap-demo' in a.title.lower() and 'VLC' in a.title),None))
+           sw,sh=ui.size();w.moveTo(42,39);w.resizeTo(min(sw-90,830),min(sh-95,520));w.activate();time.sleep(2.0)
+           def shot(name=None):
+            img=ImageGrab.grab().crop(rect(w)).convert('RGB')
+            if name: img.save(out/(name+'.png'))
+            return img
+           def shape(im):
+            pixels=im.load(); coords=[]
+            for y in range(60,im.height-65):
+             for x in range(im.width):
+              r,g,b=pixels[x,y]
+              if g>165 and g>r+60 and g>b+55: coords.append((x,y))
+            if not coords: return None
+            xx,yy=zip(*coords); return (max(xx)-min(xx)+1)/(max(yy)-min(yy)+1)
+           normal=shape(shot('01-default'))
+           assert normal and 0.91<normal<1.09,normal
+           for _ in range(12):
+            ui.press('a');time.sleep(0.55); actual=shape(shot())
+            if actual and 0.70<actual<0.80: break
+           else: raise AssertionError('4:3 aspect ratio was not measured')
+           time.sleep(1.6);shot('02-forced')
+           ui.hotkey('alt','v');time.sleep(.55)
+           l,t,r,b=rect(w);ui.moveTo(l+240,t+192,duration=.2);time.sleep(.8);shot('03-menu')
+           ui.press('right');time.sleep(.3);ui.press('home');ui.press('enter');time.sleep(1.6)
+           restored=shape(shot('04-restored'))
+           assert restored and 0.91<restored<1.09,restored
+           (out/'proof.json').write_text(json.dumps({'edition':'VLC 3.0.24 x64 on Windows','initial_circle_ratio':normal,'forced_4_3_circle_ratio':actual,'restored_circle_ratio':restored}),encoding='utf-8')
+          finally:p.terminate()
+          '@ | Set-Content -Encoding utf8 vlc-aspect.py
+          python -u vlc-aspect.py
+          if ($LASTEXITCODE -ne 0) { throw 'VLC snapshot verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-aspect-proof
+          path: vlc-aspect-proof/
+          if-no-files-found: warn
+          retention-days: 1
