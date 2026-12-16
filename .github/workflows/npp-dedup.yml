@@ -1,0 +1,69 @@
+name: Notepad++ Remove Duplicate Lines Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/npp-dedup.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download verified portable Notepad++
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Notepad++ digest mismatch' }
+          Expand-Archive -Path npp.zip -DestinationPath npp
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
+      - name: Verify that nonadjacent duplicates are removed without reordering
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Application, keyboard, clipboard
+          import json,time
+          import ctypes
+          ctypes.windll.user32.SetProcessDPIAware()
+          before=['peach','apple','pear','peach','banana','apple','banana']
+          expected=['peach','apple','pear','banana']
+          p=Path('Fruit-list.txt').resolve();p.write_bytes(('\r\n'.join(before)).encode())
+          out=Path('proof');out.mkdir()
+          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
+          main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
+          sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
+          time.sleep(.5)
+          def shot(name):
+              r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          def copied():
+              keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
+          assert copied()==before
+          shot('01-before.png')
+          line=main.menu_item('Edit->Line Operations', exact=True)
+          line.click_input();time.sleep(.7)
+          shot('02-menu.png')
+          keyboard.send_keys('{ESC}{ESC}');time.sleep(.3)
+          main.menu_select('Edit->Line Operations->Remove Duplicate Lines', exact=True)
+          time.sleep(.7)
+          after=copied();assert after==expected,(expected,after)
+          shot('03-after.png')
+          (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','before':before,'after':after,'first_occurrence_order_preserved':True}),encoding='utf-8')
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Remove Duplicate Lines verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npp-dedup-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
