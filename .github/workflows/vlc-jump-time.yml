@@ -1,0 +1,84 @@
+name: VLC jump to specific time Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/vlc-jump-time.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify VideoLAN VLC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VLC download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VLC digest mismatch' }
+          Expand-Archive -Path vlc.zip -DestinationPath vlc-program
+          python -m pip install pyautogui pillow imageio-ffmpeg pygetwindow
+      - name: Verify native seek dialog reaches the marked second segment
+        shell: pwsh
+        run: |
+          @'
+          import ctypes,json,subprocess,time
+          from pathlib import Path
+          from ctypes import wintypes
+          import imageio_ffmpeg,pyautogui as ui,pygetwindow as gw
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.12
+          root=Path.cwd(); out=root/'vlc-jump-proof';out.mkdir()
+          for i,(bg,label) in enumerate([('#142e73','Segment 1: before 00:30'),('#12634b','Segment 2: after 00:30')]):
+           im=Image.new('RGB',(640,360),bg);d=ImageDraw.Draw(im)
+           d.text((320,154),label,font=ImageFont.truetype(r'C:\Windows\Fonts\arialbd.ttf',30),anchor='mm',fill='white')
+           d.text((320,220),'Synthetic seek test • 60-second clip',font=ImageFont.truetype(r'C:\Windows\Fonts\arial.ttf',18),anchor='mm',fill='white')
+           im.save(root/f'card{i}.png')
+          movie=root/'seek-demo.mp4'
+          subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-loglevel','error','-y','-loop','1','-framerate','10','-t','30','-i','card0.png','-loop','1','-framerate','10','-t','30','-i','card1.png','-filter_complex','[0:v][1:v]concat=n=2:v=1:a=0','-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast',str(movie)],check=True)
+          vlc=next((root/'vlc-program').rglob('vlc.exe'))
+          p=subprocess.Popen([str(vlc),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance','--no-loop','--no-repeat',str(movie)])
+          def wait(f):
+           for _ in range(50):
+            val=f()
+            if val:return val
+            time.sleep(.25)
+           raise RuntimeError('Expected window or post-seek frame did not appear')
+          def rect(w):
+           r=wintypes.RECT(); h=w._hWnd
+           if ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),ctypes.sizeof(r)):
+            return (w.left,w.top,w.right,w.bottom)
+           return (r.left,r.top,r.right,r.bottom)
+          def snap(w,name=None):
+           im=ImageGrab.grab().crop(rect(w)).convert('RGB')
+           if name:im.save(out/(name+'.png'))
+           return im
+          def is_green(im):
+           r,g,b=im.getpixel((int(im.width*.25),int(im.height*.40)));return g>r+30 and g>b+12
+          try:
+           w=wait(lambda:next((a for a in gw.getAllWindows() if 'seek-demo' in a.title.lower() and 'VLC' in a.title),None))
+           sw,sh=ui.size();w.moveTo(42,39);w.resizeTo(min(sw-90,830),min(sh-95,520));w.activate();time.sleep(1.8)
+           first=snap(w);r,g,b=first.getpixel((int(first.width*.25),int(first.height*.40)));assert b>g+30 and b>r+35,(r,g,b)
+           ui.hotkey('ctrl','t')
+           dlg=wait(lambda:next((a for a in gw.getAllWindows() if a.title.strip().lower()=='go to time'),None))
+           # Click the seconds pair in the native HH:MM:SS field.
+           l,t,r,b=rect(dlg);ui.click(int(l+(r-l)*.644),int(t+(b-t)*.50));ui.write('35',interval=.2);time.sleep(.3)
+           ui.moveTo(dlg.right+14,dlg.top+12);snap(dlg,'01-go-to-time')
+           l,t,r,b=rect(dlg);ui.click(int(l+(r-l)*.34),int(t+(b-t)*.81))
+           wait(lambda:is_green(snap(w)));time.sleep(.3);snap(w,'02-seek-result')
+           (out/'proof.json').write_text(json.dumps({'edition':'VLC 3.0.24 x64 on Windows','shortcut':'Ctrl+T','blue_before_jump':True,'green_after_jump':True,'clip_boundary_seconds':30,'requested_seconds':35}),encoding='utf-8')
+          finally:p.terminate()
+          '@ | Set-Content -Encoding utf8 vlc-jump.py
+          python -u vlc-jump.py
+          if ($LASTEXITCODE -ne 0) { throw 'VLC seek verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-jump-proof
+          path: vlc-jump-proof/
+          if-no-files-found: warn
+          retention-days: 1
