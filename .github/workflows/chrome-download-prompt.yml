@@ -22,9 +22,8 @@ jobs:
           output = Path('chrome-download-proof')
           output.mkdir()
           with sync_playwright() as p:
-              browser = p.chromium.launch(channel='chrome', headless=False, args=['--disable-sync', '--disable-default-apps', '--no-first-run'])
-              ctx = browser.new_context(viewport={'width': 1180,'height': 680}, locale='en-US', color_scheme='light')
-              page = ctx.new_page()
+              ctx = p.chromium.launch_persistent_context(str(Path('chrome-proof-profile').resolve()), channel='chrome', headless=False, args=['--disable-sync', '--disable-default-apps', '--no-first-run'], viewport={'width':1180,'height':680}, locale='en-US', color_scheme='light')
+              page = ctx.pages[0] if ctx.pages else ctx.new_page()
               page.goto('chrome://settings/')
               item = page.locator('settings-menu').get_by_text('Downloads', exact=True)
               expect(item).to_be_visible(timeout=15000)
@@ -42,8 +41,8 @@ jobs:
               expect(switch).to_be_visible(timeout=15000)
               assert switch.evaluate('(el) => el.checked'), 'Toggle did not persist'
               page.screenshot(path=output/'04-after-reload.png',animations='disabled')
-              (output/'proof.json').write_text(json.dumps({'os':platform.system(),'chrome':browser.version,'url':page.url,'setting_persisted_after_reload':True}),encoding='utf-8')
-              browser.close()
+              (output/'proof.json').write_text(json.dumps({'os':platform.system(),'chrome':ctx.browser.version,'url':page.url,'setting_persisted_after_reload':True}),encoding='utf-8')
+              ctx.close()
           '@ | Set-Content -Encoding utf8 capture.py
           python -u capture.py
       - uses: actions/upload-artifact@v4
