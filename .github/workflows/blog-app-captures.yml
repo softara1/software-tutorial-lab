@@ -13,8 +13,6 @@ jobs:
         include:
           - app: xnview
           - app: autohotkey
-          - app: signal
-          - app: acrobat
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -113,5 +111,119 @@ jobs:
         with:
           name: ${{ matrix.app }}-evidence
           path: ${{ matrix.app }}-evidence/
+          if-no-files-found: error
+          retention-days: 1
+
+  signal:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install capture dependencies
+        shell: pwsh
+        run: python -m pip install pillow pywinauto
+      - name: Download pinned official installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 300 --output signal.exe 'https://updates.signal.org/desktop/signal-desktop-win-8.38.0.exe'
+      - name: Capture isolated app window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import ctypes,json,subprocess,time,os,re
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          ctypes.windll.user32.SetProcessDPIAware()
+          root=Path.cwd();out=root/'signal-evidence';out.mkdir(exist_ok=True)
+          p=subprocess.Popen([str(root/'signal.exe'),'/S']);p.wait(timeout=600)
+          exe=Path(os.environ.get('LOCALAPPDATA',''))/'Programs'/'signal-desktop'/'Signal.exe'
+          assert exe.is_file(),'Signal executable missing after quiet install'
+          p=subprocess.Popen([str(exe),'--no-sandbox'])
+          desktop=Desktop(backend='uia');deadline=time.time()+90;rx=re.compile(r'Signal',re.I)
+          while time.time()<deadline:
+           for w in desktop.windows(visible_only=True):
+            t=w.window_text() or ''
+            if rx.search(t) and not any(x in t.lower() for x in ('error','failed','crash')):
+             r=w.rectangle()
+             if r.width()>=500 and r.height()>=280:
+              w.restore();w.set_focus();time.sleep(4)
+              rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
+              if code:rect=w.rectangle()
+              screen=ImageGrab.grab();l=max(1,rect.left+1);tp=max(1,rect.top+1);rr=min(screen.width,rect.right-1);bb=min(screen.height,rect.bottom-1)
+              im=screen.crop((l,tp,rr,bb)).convert('RGB');im.save(out/'signal.png')
+              (out/'check.json').write_text(json.dumps({'app':'signal','state':'welcome-or-empty-state','account_linked':False,'no_personal_data':True,'title':t,'crop':[rr-l,bb-tp]},indent=2),encoding='utf-8')
+              p.terminate();raise SystemExit(0)
+           time.sleep(.7)
+          p.terminate();raise RuntimeError('Recognizable Signal window did not appear')
+          '@ | Set-Content -Encoding utf8 capture.py
+          python -u capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-evidence
+          path: signal-evidence/
+          if-no-files-found: error
+          retention-days: 1
+
+  acrobat:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install capture dependencies
+        shell: pwsh
+        run: python -m pip install pillow pywinauto
+      - name: Download pinned official installer and sample PDF
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 500 --output reader.exe 'https://ardownload3.adobe.com/pub/adobe/acrobat/win/AcrobatDC/2600322210/AcroRdrDCx642600322210_MUI.exe'
+          if ((Get-FileHash reader.exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne '0e2c062df26adb292878e1718cf184a42e4bd04f5d7921f6fdbf4d0d29144e00') { throw 'Adobe Reader official digest mismatch' }
+          curl.exe --fail --location --silent --show-error --max-time 100 --output sample.pdf 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+      - name: Capture isolated app window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import ctypes,json,subprocess,time,re
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          ctypes.windll.user32.SetProcessDPIAware()
+          root=Path.cwd();out=root/'acrobat-evidence';out.mkdir(exist_ok=True)
+          p=subprocess.Popen([str(root/'reader.exe'),'-sfx_nu','/sAll','/rs','/msi']);p.wait(timeout=900)
+          candidates=list(Path(r'C:\Program Files\Adobe').rglob('Acrobat.exe'))+list(Path(r'C:\Program Files (x86)\Adobe').rglob('AcroRd32.exe'))
+          exe=next((x for x in candidates if x.is_file()),None);assert exe,'Acrobat Reader executable missing after quiet install'
+          p=subprocess.Popen([str(exe),str(root/'sample.pdf')])
+          desktop=Desktop(backend='uia');deadline=time.time()+120;rx=re.compile(r'Adobe Acrobat Reader|dummy.pdf',re.I)
+          while time.time()<deadline:
+           for w in desktop.windows(visible_only=True):
+            t=w.window_text() or ''
+            if rx.search(t) and not any(x in t.lower() for x in ('error','failed','crash')):
+             r=w.rectangle()
+             if r.width()>=500 and r.height()>=280:
+              w.restore();w.set_focus();time.sleep(5)
+              rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
+              if code:rect=w.rectangle()
+              screen=ImageGrab.grab();l=max(1,rect.left+1);tp=max(1,rect.top+1);rr=min(screen.width,rect.right-1);bb=min(screen.height,rect.bottom-1)
+              im=screen.crop((l,tp,rr,bb)).convert('RGB');im.save(out/'acrobat.png')
+              (out/'check.json').write_text(json.dumps({'app':'acrobat','sample_pdf':True,'no_personal_data':True,'title':t,'crop':[rr-l,bb-tp]},indent=2),encoding='utf-8')
+              p.terminate();raise SystemExit(0)
+           time.sleep(.7)
+          p.terminate();raise RuntimeError('Recognizable Acrobat Reader window did not appear')
+          '@ | Set-Content -Encoding utf8 capture.py
+          python -u capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acrobat-evidence
+          path: acrobat-evidence/
           if-no-files-found: error
           retention-days: 1
