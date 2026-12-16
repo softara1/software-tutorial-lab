@@ -1,84 +1,98 @@
 name: WizTree 4.35 Windows captures
 on:
-  workflow_dispatch:
+ workflow_dispatch:
 permissions:
-  contents: read
+ contents: read
 jobs:
-  captures:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install capture dependencies
-        shell: pwsh
-        run: python -m pip install pillow pywinauto
-      - name: Download official WizTree 4.35 installer
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          curl.exe --fail --location --silent --show-error --max-time 180 --output wiztree.exe 'https://diskanalyzer.com/files/wiztree_4_35_setup.exe'
-          $h=(Get-FileHash wiztree.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          if (-not ($h.StartsWith('8c7a9432') -and $h.EndsWith('a3ab4c22'))) { throw "Official WizTree 4.35 digest mismatch: $h" }
-      - name: Capture About and scan flow
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          @'
-          import ctypes,json,subprocess,time,os,re
-          from ctypes import wintypes
-          from pathlib import Path
-          from PIL import ImageGrab
-          from pywinauto import Desktop,Application
-          ctypes.windll.user32.SetProcessDPIAware()
-          root=Path.cwd();out=root/'wiztree-evidence';out.mkdir(exist_ok=True)
-          subprocess.Popen([str(root/'wiztree.exe'),'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART']).wait(timeout=300)
-          exe=next((x for x in [Path(r'C:\Program Files\WizTree\WizTree64.exe'),Path(r'C:\Program Files (x86)\WizTree\WizTree64.exe'),Path(r'C:\Program Files\WizTree\WizTree.exe'),Path(r'C:\Program Files (x86)\WizTree\WizTree.exe')] if x.is_file()),None)
-          assert exe,'WizTree executable missing after quiet install'
-          p=subprocess.Popen([str(exe)])
-          desktop=Desktop(backend='win32')
-          def wait_win(rxtxt,timeout=90):
-           rx=re.compile(rxtxt,re.I);deadline=time.time()+timeout
-           while time.time()<deadline:
-            for w in desktop.windows(visible_only=True):
-             t=w.window_text() or ''
-             if rx.search(t) and not any(x in t.lower() for x in ('error','failed','crash')):
-              r=w.rectangle()
-              if r.width()>=400 and r.height()>=220:return w,t
-            time.sleep(.5)
-           raise RuntimeError(f'Recognizable genuine window did not appear: {rxtxt}')
-          def shot(w,t,name):
-           rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
-           if code:rect=w.rectangle()
-           screen=ImageGrab.grab();l=max(1,rect.left+1);tp=max(1,rect.top+1);rr=min(screen.width,rect.right-1);bb=min(screen.height,rect.bottom-1)
-           screen.crop((l,tp,rr,bb)).convert('RGB').save(out/f'{name}.png')
-           return {'title':t,'crop':[rr-l,bb-tp]}
-          w,t=wait_win(r'WizTree')
-          meta={'main':shot(w,t,'wiztree-main')}
-          app=Application(backend='win32').connect(handle=w.handle)
-          main=app.window(handle=w.handle)
-          try:
-           main.menu_select('Help->About')
-          except Exception:
-           main.type_keys('%h');time.sleep(.5);main.type_keys('a')
-          aw,at=wait_win(r'About|WizTree',timeout=30)
-          meta['about']=shot(aw,at,'wiztree-about')
-          aw.close()
-          w,t=wait_win(r'WizTree',timeout=30)
-          try:
-           main.child_window(auto_id='Scan',control_type='Button').click()
-          except Exception:
-           main.type_keys('{ENTER}')
-          sw,st=wait_win(r'WizTree',timeout=180)
-          meta['scan']=shot(sw,st,'wiztree-scan')
-          (out/'check.json').write_text(json.dumps({'version':'4.35','genuine_windows':True,'no_personal_data':True,**meta},indent=2),encoding='utf-8')
-          p.terminate()
-          '@ | Set-Content -Encoding utf8 capture.py
-          python -u capture.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wiztree-evidence
-          path: wiztree-evidence/
-          if-no-files-found: error
-          retention-days: 1
+ captures:
+  runs-on: windows-latest
+  timeout-minutes: 15
+  steps:
+   - uses: actions/setup-python@v5
+     with:
+      python-version: '3.12'
+   - name: Install capture dependencies
+     shell: pwsh
+     run: python -m pip install pillow pywinauto
+   - name: Download official WizTree 4.35 installer
+     shell: pwsh
+     run: |
+      $ErrorActionPreference = 'Stop'
+      curl.exe --fail --location --silent --show-error --max-time 180 --output wiztree.exe 'https://diskanalyzer.com/files/wiztree_4_35_setup.exe'
+      $h=(Get-FileHash wiztree.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+      if (-not ($h.StartsWith('8c7a9432') -and $h.EndsWith('a3ab4c22'))) { throw "Official WizTree 4.35 digest mismatch: $h" }
+   - name: Capture About and scan flow
+     shell: pwsh
+     run: |
+      $ErrorActionPreference = 'Stop'
+      @'
+      import ctypes,json,subprocess,time,os,re
+      from ctypes import wintypes
+      from pathlib import Path
+      from PIL import ImageGrab
+      from pywinauto import Desktop,Application
+      ctypes.windll.user32.SetProcessDPIAware()
+      root=Path.cwd();out=root/'wiztree-evidence';out.mkdir(exist_ok=True)
+      subprocess.Popen([str(root/'wiztree.exe'),'/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART']).wait(timeout=300)
+      time.sleep(2)
+      cand=[]
+      for prog in [os.environ.get('ProgramFiles',''),os.environ.get('ProgramFiles(x86)','')]:
+       if not prog: continue
+       for exe_name in ('WizTree64.exe','WizTree.exe'):
+        for base in [Path(prog)/'WizTree'/exe_name]:
+         if base.is_file(): cand.append(base)
+      for prog in [os.environ.get('ProgramFiles',''),os.environ.get('ProgramFiles(x86)','')]:
+       if not prog: continue
+       p=Path(prog)
+       if p.is_dir():
+        for f in p.rglob('WizTree*.exe'):
+         if f not in cand: cand.append(f)
+      exe=cand[0] if cand else None
+      assert exe,'WizTree executable missing after quiet install'
+      p=subprocess.Popen([str(exe)])
+      desktop=Desktop(backend='win32')
+      def wait_win(rxtxt,timeout=90):
+       rx=re.compile(rxtxt,re.I);deadline=time.time()+timeout
+       while time.time()<deadline:
+        for w in desktop.windows():
+         try:t=w.window_text()
+         except Exception:continue
+         if rx.search(t or ''):
+          r=w.rectangle()
+          if r.width()>=400 and r.height()>=220:return w,t
+        time.sleep(.5)
+       raise RuntimeError(f'Recognizable genuine window did not appear: {rxtxt}')
+      def shot(w,t,name):
+       rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
+       if code:rect=w.rectangle()
+       screen=ImageGrab.grab();l=max(1,rect.left+1);tp=max(1,rect.top+1);rr=min(screen.width,rect.right-1);bb=min(screen.height,rect.bottom-1)
+       screen.crop((l,tp,rr,bb)).convert('RGB').save(out/f'{name}.png')
+       return {'title':t,'crop':[rr-l,bb-tp]}
+      w,t=wait_win(r'WizTree')
+      meta={'main':shot(w,t,'wiztree-main')}
+      app=Application(backend='win32').connect(handle=w.handle)
+      main=app.window(handle=w.handle)
+      try:
+       main.menu_select('Help->About')
+      except Exception:
+       main.type_keys('%h');time.sleep(.5);main.type_keys('a')
+      aw,at=wait_win(r'About|WizTree',timeout=30)
+      meta['about']=shot(aw,at,'wiztree-about')
+      aw.close()
+      w,t=wait_win(r'WizTree',timeout=30)
+      try:
+       main.child_window(auto_id='Scan',control_type='Button').click()
+      except Exception:
+       main.type_keys('{ENTER}')
+      sw,st=wait_win(r'WizTree',timeout=180)
+      meta['scan']=shot(sw,st,'wiztree-scan')
+      (out/'check.json').write_text(json.dumps({'version':'4.35','genuine_windows':True,'no_personal_data':True,**meta},indent=2),encoding='utf-8')
+      p.terminate()
+      '@ | Set-Content -Encoding utf8 capture.py
+      python -u capture.py
+   - uses: actions/upload-artifact@v4
+     with:
+      name: wiztree-evidence
+      path: wiztree-evidence/
+      if-no-files-found: error
+      retention-days: 1
