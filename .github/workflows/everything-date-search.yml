@@ -25,7 +25,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Everything extraction failed' }
           python -m pip install pillow pyautogui pywinauto
           if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
-      - name: Check unfiltered and size-filtered results
+      - name: Check unfiltered and date-filtered results
         shell: pwsh
         run: |
           @'
@@ -112,13 +112,13 @@ jobs:
                   time.sleep(1)
               return c,c.get('objects', c.get('items', 0))
           root=r'C:\fixtures\date-demo'+'\\'
-          q1=root+' *.bin'; q2=q1+' dm:today'; q3=q1+' dm:7days'
+          q1=root+' *.bin'; q2=q1+' dm:today'; q3=q1+' dm:2026-12-01..2026-12-31'
           def names():
               lv=[c for c in W.descendants(class_name='SysListView32')]
               return sorted(lv[0].item(n).text() for n in range(lv[0].item_count())) if lv else []
           query(q1); c1,n1=wait_count(lambda v:v==3,540); names1=names(); snap('01-all')
           query(q2); c2,n2=wait_count(lambda v:v==1,20); names2=names(); snap('02-today')
-          query(q3); c3,n3=wait_count(lambda v:v==2,20); names3=names(); snap('03-week')
+          query(q3); c3,n3=wait_count(lambda v:v==2,20); names3=names(); snap('03-range')
           d=dict(title=W.window_text(),version='1.4.1.1032 x64',q1=q1,q2=q2,q3=q3,counts=[n1,n2,n3],names=[names1,names2,names3])
           (out/'qa.json').write_text(json.dumps(d,indent=2)); print(d)
           assert [n1,n2,n3]==[3,1,2] and names1==['fresh-today.bin','old-2025.bin','three-days.bin'] and names2==['fresh-today.bin'] and names3==['fresh-today.bin','three-days.bin'], d
