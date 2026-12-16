@@ -1,0 +1,80 @@
+name: Notepad++ Find in Files Windows proof
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download verified portable Notepad++
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Notepad++ digest mismatch' }
+          Expand-Archive -Path npp.zip -DestinationPath npp
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
+      - name: Exercise native Find in Files UI on synthetic notes
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Application, Desktop, keyboard
+          import json, os, time
+
+          root = Path(r'C:\SoftaraNotes')
+          root.mkdir(exist_ok=True)
+          (root/'Plan.txt').write_text('Meeting agenda\nBudget: 100\nSend draft tomorrow\n',encoding='utf-8')
+          (root/'Summary.txt').write_text('Weekly summary\nNext actions\nBudget: 250\n',encoding='utf-8')
+          (root/'Ignored.md').write_text('Budget: 999\n',encoding='utf-8')
+          out=Path('proof'); out.mkdir()
+          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession',timeout=30)
+          main=app.window(class_name='Notepad++'); main.wait('visible enabled',timeout=24); main.set_focus()
+          screen=ImageGrab.grab(); main.move_window(x=14,y=16,width=min(1080,screen.width-30),height=min(740,screen.height-45),repaint=True)
+          def shot(w,name):
+              r=w.rectangle(); ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          keyboard.send_keys('^+f'); time.sleep(1)
+          dlg=app.window(class_name='#32770',title_re='^Find.*'); dlg.wait('visible enabled',timeout=16)
+          combos=sorted([c for c in dlg.children() if c.class_name() in ('ComboBox','ComboBoxEx32') and c.is_visible()],key=lambda c:c.rectangle().top)
+          print('Visible combo boxes:',[(c.class_name(),c.rectangle().top) for c in combos],flush=True)
+          edit=[]
+          for c in combos:
+              e=[x for x in c.descendants() if x.class_name()=='Edit' and x.is_visible()]
+              if e and e[0].handle not in [x.handle for x in edit]: edit.append(e[0])
+          if len(edit) not in (3,4): shot(dlg,'dialog-diagnostic.png'); raise RuntimeError([(e.handle,e.rectangle().top) for e in edit])
+          targets={'query':0,'filter':len(edit)-2,'folder':len(edit)-1}
+          for k,value in [('query','Budget'),('filter','*.txt'),('folder',str(root))]: edit[targets[k]].set_edit_text(value)
+          vals={k:edit[i].window_text() for k,i in targets.items()}; assert vals=={'query':'Budget','filter':'*.txt','folder':str(root)},vals
+          buttons=[b for b in dlg.children() if b.class_name()=='Button' and b.is_visible()]
+          find=next(b for b in buttons if b.window_text().replace('&','').strip()=='Find All')
+          shot(dlg,'01-settings.png'); r=dlg.rectangle()
+          coords={}
+          for label,i in targets.items():
+              e=edit[i].rectangle(); coords[label]=[e.left-r.left,e.top-r.top,e.right-r.left,e.bottom-r.top]
+          f=find.rectangle(); coords['find']=[f.left-r.left,f.top-r.top,f.right-r.left,f.bottom-r.top]
+          find.click_input(); time.sleep(2)
+          if dlg.exists(timeout=1) and dlg.is_visible(): keyboard.send_keys('{ESC}'); time.sleep(.5)
+          main.set_focus(); time.sleep(.5)
+          shot(main,'02-results.png'); m=main.rectangle()
+          results=[]
+          for sc in [c for c in main.descendants() if c.class_name()=='Scintilla' and c.is_visible()]:
+              z=sc.rectangle(); results.append([z.left-m.left,z.top-m.top,z.right-m.left,z.bottom-m.top])
+          assert len(results)>=2,results
+          (out/'proof.json').write_text(json.dumps({'controls':coords,'scintilla':results,'filters':vals},indent=2),encoding='utf-8')
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Find in Files check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npp-find-files-proof
+          path: proof/
+          if-no-files-found: warn
