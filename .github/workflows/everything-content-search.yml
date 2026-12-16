@@ -58,11 +58,21 @@ jobs:
               if w: break
               time.sleep(1)
           assert w,'Everything main window not found: '+str([x.window_text() for x in D.windows(visible_only=True)])
-          W=w.wrapper_object(); W.restore(); W.move_window(30,25,980,620); W.set_focus(); time.sleep(2)
+          W=w.wrapper_object() if hasattr(w,'wrapper_object') else w
+          try: W.restore()
+          except Exception: pass
+          W.move_window(30,25,980,620)
+          try: W.set_focus()
+          except Exception: pass
+          time.sleep(2)
           def bbox():
-              r=wintypes.RECT()
-              if ctypes.windll.dwmapi.DwmGetWindowAttribute(W.handle,9,ctypes.byref(r),ctypes.sizeof(r)): r=W.rectangle()
-              return r.left,r.top,r.right,r.bottom
+              try:
+                  r=wintypes.RECT()
+                  h=getattr(W,'handle',None) or W.element_info.handle
+                  if not ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),ctypes.sizeof(r)):
+                      return r.left,r.top,r.right,r.bottom
+              except Exception: pass
+              q=W.rectangle(); return q.left,q.top,q.right,q.bottom
           def snap(name):
               im=ImageGrab.grab().crop(bbox()).convert('RGB'); im.save(out/(name+'.png')); return im
           edit=None; struct=[]
