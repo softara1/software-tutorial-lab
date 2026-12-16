@@ -48,11 +48,11 @@ jobs:
               keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
           assert copied()==before
           shot('01-before.png')
-          line=main.menu_item('Edit->Line Operations', exact=True)
+          line=main.menu_item('Edit->Line Operations')
           line.click_input();time.sleep(.7)
           shot('02-menu.png')
           keyboard.send_keys('{ESC}{ESC}');time.sleep(.3)
-          main.menu_select('Edit->Line Operations->Remove Duplicate Lines', exact=True)
+          main.menu_select('Edit->Line Operations->Remove Duplicate Lines')
           time.sleep(.7)
           after=copied();assert after==expected,(expected,after)
           shot('03-after.png')
