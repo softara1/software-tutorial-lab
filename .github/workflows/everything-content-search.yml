@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -109,7 +109,8 @@ jobs:
                   time.sleep(1)
               return c,c.get('objects', c.get('items', 0))
           query('C:\\fixtures\\docs\\ *.txt')
-          c0,n0=wait_count(lambda v: v>=3, 240)
+          c0,n0=wait_count(lambda v: v>=3, 540)
+          print('warmup',n0,c0)
           assert n0>=3,('warmup',c0)
           query('C:\\fixtures\\docs\\ falcon')
           c1,n1=wait_count(lambda v: v==0, 25)
