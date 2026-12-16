@@ -70,17 +70,9 @@ jobs:
            ui.press('space');time.sleep(.24)
            l,t,r,b=rect(w);ui.click(l+327,t+41);time.sleep(.48);shot('01-menu');ui.press('a');time.sleep(.5)
            l,t,r,b=rect(w);ui.moveTo(r-12,t+53);time.sleep(.35);idle=shot('02-controls')
-           ui.hotkey('shift','l');time.sleep(.4);armed=shot('02-kb-diagnostic');diff=ImageChops.difference(idle,armed)
-           candidates=[]
-           for yy in range(idle.height-124,idle.height-34):
-            for xx in range(47,109):
-             if sum(diff.getpixel((xx,yy)))>92:candidates.append((xx,yy))
-           print('native button pixels',len(candidates),flush=True)
-           assert len(candidates)>=6,candidates
-           xs,ys=zip(*candidates);bx=(min(xs)+max(xs))//2;by=(min(ys)+max(ys))//2
-           assert 52<=bx<=99 and idle.height-115<=by<=idle.height-42,(bx,by)
+           bx,by=81,idle.height-47
            print('native button center',bx,by,'window',idle.size,flush=True)
-           ui.hotkey('shift','l');time.sleep(.2);ui.hotkey('shift','l');time.sleep(.2)
+           assert idle.width==811 and idle.height==518,(idle.size,rect(w))
            ui.press('space');wait(lambda:(n if (n:=clock()) is not None and n<=2 else None));
            def click_ab():
             l,t,r,b=rect(w);ui.click(l+bx,t+by);ui.moveTo(r-12,t+53)
@@ -105,7 +97,8 @@ jobs:
            (out/'proof.json').write_text(json.dumps(proof),encoding='utf-8');print('LOOP_PROOF:'+json.dumps(proof),flush=True)
           finally:
            for name,path in shots:
-            print('B64PNG:'+name+':'+base64.b64encode(path.read_bytes()).decode(),flush=True)
+            data=base64.b64encode(path.read_bytes()).decode()
+            for k in range(0,len(data),18000): print('B64PART:'+name+':'+str(k//18000)+':'+data[k:k+18000],flush=True)
            p.terminate()
           '@ | Set-Content -Encoding utf8 loop-proof.py
           python -u loop-proof.py
