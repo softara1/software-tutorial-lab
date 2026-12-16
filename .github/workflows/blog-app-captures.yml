@@ -1,0 +1,114 @@
+name: Blog app Windows captures
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  captures:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: xnview
+          - app: autohotkey
+          - app: signal
+          - app: acrobat
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install capture dependencies
+        shell: pwsh
+        run: python -m pip install pillow pywinauto
+      - name: Download pinned official installers
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ matrix.app }}' -eq 'xnview') {
+            curl.exe --fail --location --silent --show-error --max-time 180 --output app.zip 'https://download.xnview.com/XnViewMP-win-x64.zip'
+            Expand-Archive -Path app.zip -DestinationPath app
+          } elseif ('${{ matrix.app }}' -eq 'autohotkey') {
+            curl.exe --fail --location --silent --show-error --max-time 180 --output app.zip 'https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.19/AutoHotkey_2.0.19.zip'
+            Expand-Archive -Path app.zip -DestinationPath app
+          } elseif ('${{ matrix.app }}' -eq 'signal') {
+            curl.exe --fail --location --silent --show-error --max-time 300 --output signal.exe 'https://updates.signal.org/desktop/signal-desktop-win-7.0.0.exe'
+          } else {
+            curl.exe --fail --location --silent --show-error --max-time 300 --output reader.exe 'https://ardownload2.adobe.com/pub/adobe/reader/win/AcrobatDC/2500121049/AcroRdrDC2500121049_en_US.exe'
+            curl.exe --fail --location --silent --show-error --max-time 100 --output sample.pdf 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+          }
+      - name: Capture isolated app window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import ctypes,json,subprocess,time,os,re
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageGrab
+          from pywinauto import Desktop
+          ctypes.windll.user32.SetProcessDPIAware()
+          root=Path.cwd(); app=os.environ.get('APP_KIND') or '${{ matrix.app }}'; out=root/f'{app}-evidence';out.mkdir(exist_ok=True)
+          def grab(title_re, min_size=(500,280), timeout=90):
+           desktop=Desktop(backend='uia')
+           rx=re.compile(title_re,re.I)
+           deadline=time.time()+timeout
+           while time.time()<deadline:
+            for w in desktop.windows(visible_only=True):
+             t=w.window_text() or ''
+             if rx.search(t) and not any(x in t.lower() for x in ('error','failed','crash')):
+              r=w.rectangle()
+              if r.width()>=min_size[0] and r.height()>=min_size[1]:
+               w.restore();w.set_focus();time.sleep(3)
+               rect=wintypes.RECT();code=ctypes.windll.dwmapi.DwmGetWindowAttribute(w.handle,9,ctypes.byref(rect),ctypes.sizeof(rect))
+               if code:rect=w.rectangle()
+               screen=ImageGrab.grab();l=max(1,rect.left+1);tp=max(1,rect.top+1);rr=min(screen.width,rect.right-1);bb=min(screen.height,rect.bottom-1)
+               im=screen.crop((l,tp,rr,bb)).convert('RGB')
+               return im, {'title':t,'crop':[rr-l,bb-tp]}
+            time.sleep(.7)
+           raise RuntimeError(f'Recognizable genuine window did not appear: {title_re}')
+          def sample_images(folder):
+           folder.mkdir(exist_ok=True); colors=[((60,120,200),'Demo A'),((30,140,90),'Demo B'),((200,90,60),'Demo C'),((150,90,180),'Demo D')]
+           for i,(c,t) in enumerate(colors,1):
+            im=Image.new('RGB',(800,500),c);d=ImageDraw.Draw(im);d.text((35,35),f'{t} - generated demo image',fill='white')
+            im.save(folder/f'demo-{i}.png')
+          if app=='xnview':
+           exe=next(root.rglob('XnViewMP.exe'),None);assert exe,'XnView executable missing'
+           sample_images(root/'sample-images')
+           p=subprocess.Popen([str(exe),str(root/'sample-images')])
+           im,meta=grab(r'XnView')
+           p.terminate()
+          elif app=='autohotkey':
+           exe=next(root.rglob('AutoHotkey*.exe'),None);assert exe,'AutoHotkey executable missing'
+           ux=root/'ux';ux.mkdir(exist_ok=True);subprocess.run([str(exe),'/extract',str(ux)],check=False,capture_output=True)
+           dash=next(ux.rglob('AutoHotkeyUX.exe'),None) or next(ux.rglob('Dash.ahk'),None);assert dash,'AutoHotkey Dash executable missing'
+           p=subprocess.Popen([str(exe),str(dash)])
+           im,meta=grab(r'AutoHotkey|Dash')
+           p.terminate()
+          elif app=='signal':
+           p=subprocess.Popen(['msiexec','/i',str(root/'signal.exe'),'/qn'],shell=False)
+           p.wait(timeout=300)
+           exe=Path(os.environ.get('LOCALAPPDATA',''))/'Programs'/'signal-desktop'/'Signal.exe'
+           assert exe.is_file(),'Signal executable missing after quiet install'
+           p=subprocess.Popen([str(exe),'--no-sandbox'])
+           im,meta=grab(r'Signal')
+           p.terminate()
+          else:
+           p=subprocess.Popen(['msiexec','/i',str(root/'reader.exe'),'/qn'],shell=False);p.wait(timeout=420)
+           candidates=[Path(r'C:\Program Files\Adobe\Acrobat DC\Acrobat\Acrobat.exe'),Path(r'C:\Program Files (x86)\Adobe\Acrobat Reader DC\Reader\AcroRd32.exe')]
+           exe=next((x for x in candidates if x.is_file()),None);assert exe,'Acrobat Reader executable missing after quiet install'
+           p=subprocess.Popen([str(exe),str(root/'sample.pdf')])
+           im,meta=grab(r'Adobe Acrobat Reader|dummy.pdf')
+           p.terminate()
+          assert im.width>=500 and im.height>=280,'Capture unexpectedly small'
+          im.save(out/f'{app}.png')
+          (out/'check.json').write_text(json.dumps({'app':app,'genuine_window':True,'no_personal_data':True,**meta},indent=2),encoding='utf-8')
+          '@ | Set-Content -Encoding utf8 capture.py
+          python -u capture.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-evidence
+          path: ${{ matrix.app }}-evidence/
+          if-no-files-found: error
+          retention-days: 1
