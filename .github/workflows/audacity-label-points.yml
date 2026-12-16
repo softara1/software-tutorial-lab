@@ -80,10 +80,18 @@ jobs:
           l,t,_,_=bbox(); X1=455; X2=618; X3=798; y=216
           ui.click(l+X1,t+y);ui.hotkey('ctrl','b');time.sleep(.75);snap('02-point-created');ui.write('Intro',interval=.12);ui.press('enter');time.sleep(.55);point=snap('03-point-labeled')
           ui.moveTo(l+X2,t+y);ui.dragTo(l+X3,t+y,duration=.65);time.sleep(.48);ui.hotkey('ctrl','b');time.sleep(.75);ui.write('Review section',interval=.085);ui.press('enter');time.sleep(.65);both=snap('04-two-labels')
-          def delta(a,b,box):return sum(max(px)>35 for px in ImageChops.difference(a.crop(box),b.crop(box)).getdata())
-          row=(305,272,initial.width-16,435); m1=delta(initial,point,row);m2=delta(point,both,row)
-          info={'version':'Audacity 4.0.2 x64','scope':'point and region labels on synthetic 8-second WAV','point_click':X1,'region':[X2,X3],'lower_pane_changed_after_point':m1,'lower_pane_changed_after_region':m2,'image_size':initial.size}
-          (out/'qa.json').write_text(json.dumps(info,indent=2));print(info);assert m1>1500 and m2>120,info
+          def cyan(rgb):return rgb[0]<112 and rgb[1]>130 and rgb[2]>145 and rgb[2]>rgb[0]+36
+          def count(im,box):return sum(cyan(p) for p in im.crop(box).get_flattened_data())
+          point_box=(454,275,515,290);region_box=(617,275,800,291)
+          pt=[count(im,point_box) for im in (initial,point,both)]
+          rg=[count(im,region_box) for im in (initial,point,both)]
+          wave_boxes=((309,190,426,247),(490,190,590,247),(637,192,774,246),(815,192,902,245))
+          wave_unchanged=all(ImageChops.difference(initial.crop(rect),im.crop(rect)).getbbox() is None for rect in wave_boxes for im in (point,both))
+          info={'version':'Audacity 4.0.2 x64','scope':'point and region labels on synthetic 8-second WAV','point_click':X1,'region':[X2,X3],'point_marker_pixels_initial_point_both':pt,'region_marker_pixels_initial_point_both':rg,'waveform_samples_unchanged':wave_unchanged,'image_size':initial.size}
+          (out/'qa.json').write_text(json.dumps(info,indent=2));print(info)
+          assert pt[0]==0 and pt[1]>400 and pt[2]==pt[1],info
+          assert rg[0]==rg[1]==0 and rg[2]>1400,info
+          assert wave_unchanged,info
           '@ | Set-Content -Encoding utf8 capture.py
           python capture.py
           if ($LASTEXITCODE -ne 0) { throw 'Capture check failed' }
