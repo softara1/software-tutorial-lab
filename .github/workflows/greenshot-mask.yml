@@ -1,4 +1,4 @@
-name: Run 6 of Greenshot opaque rectangle and PNG export on Windows
+name: Greenshot opaque rectangle and PNG export on Windows
 on:
   workflow_dispatch:
   push:
@@ -95,19 +95,20 @@ jobs:
               shot(main,'04-masked.png')
               aftershot=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB');assert aftershot.getpixel((x0+150,y0+168))==(0,0,0),'mask not black'
               keyboard.send_keys('^+s');time.sleep(1.0)
-              save=ua.window(title_re='.*Save [Aa]s.*');save.wait('visible enabled',timeout=12)
-              target=Path('Sample-order-share.png').resolve()
-              ed=save.child_window(auto_id='1001',control_type='Edit')
-              if ed.exists(timeout=1):ed.click_input()
-              keyboard.send_keys('^a');clip(target.name);keyboard.send_keys('^v');time.sleep(.4)
+              handle=ctypes.windll.user32.GetForegroundWindow();save=dw.window(handle=handle)
+              assert save.window_text()=='Save As',(save.window_text(),save.class_name())
+              box=save.rectangle();target=Path('Sample-order-share.png').resolve()
+              mouse.click(coords=(box.left+300,box.top+337));keyboard.send_keys('^a');keyboard.send_keys(target.name,with_spaces=True);time.sleep(.45)
               shot(save,'05-save-as.png')
-              save.child_window(title='Save',control_type='Button').click_input();time.sleep(1.25)
+              keyboard.send_keys('^a');clip(str(target));keyboard.send_keys('^v');time.sleep(.2);keyboard.send_keys('{ENTER}');time.sleep(1.6)
               assert target.exists(), list(Path.cwd().glob('*.png'))
               with Image.open(target) as exported:
                   assert exported.format=='PNG' and exported.size==before.size,(exported.format,exported.size)
                   png=exported.convert('RGBA')
                   mask=png.crop((112,152,367,182)); assert set(mask.getdata())=={(0,0,0,255)},'private text pixels not fully replaced with opaque black'
+                  assert not exported.info or all(k in ('dpi','srgb','gamma') for k in exported.info),list(exported.info)
                   assert png.crop((30,82,264,125)).convert('RGB').tobytes()==before.crop((30,82,264,125)).tobytes(),'order reference changed';assert png.crop((30,205,180,247)).convert('RGB').tobytes()==before.crop((30,205,180,247)).tobytes(),'status changed'
+              assert inp.read_bytes()!=target.read_bytes()
               shot(main,'06-saved.png')
               (out/'proof.json').write_text(json.dumps({'program':'Greenshot 1.3.328 portable x64 on Windows','file':'Sample-order-share.png','format':'PNG','size':list(before.size),'masked_sample':True,'all_7650_core_pixels_rgba':[0,0,0,255],'order_reference_unchanged':True,'status_unchanged':True,'original_preserved':inp.exists()},indent=2),encoding='utf-8')
           except Exception:
