@@ -213,7 +213,15 @@ jobs:
           (out/'qa.json').write_text(json.dumps({'app':'Everything 1.4.1.1032 x64','query':q,'results':found,'csv':str(csv_path),'csv_bytes':csv_path.stat().st_size,'csv_head':text[:400],'save_as_type':combo.window_text()},indent=2,ensure_ascii=False),encoding='utf-8')
           print('OK', found, csv_path.stat().st_size)
           '@ | Set-Content -Encoding utf8 capture.py
-          python capture.py
+          @'
+          import runpy, traceback
+          try:
+              runpy.run_path('capture.py', run_name='__main__')
+          except Exception:
+              open('everything-evidence/traceback.txt','w',encoding='utf-8').write(traceback.format_exc())
+              raise
+          '@ | Set-Content -Encoding utf8 run_capture.py
+          python run_capture.py
           if ($LASTEXITCODE -ne 0) { throw 'Everything export check failed' }
       - uses: actions/upload-artifact@v4
         if: always()
