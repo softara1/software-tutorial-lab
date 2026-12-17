@@ -112,7 +112,7 @@ jobs:
               assert len(PdfReader(merged).pages)==3
               assert [sha(first),sha(second)]==original
               assert check(first)==['01  PICK LIST','02  PACKING SLIP'] and check(second)==['03  DELIVERY NOTE']
-              i3,_=grab();i3.save(out/'04-saved.png')
+              _,i3=grab();i3.save(out/'04-saved.png')
               (out/'verified.json').write_text(json.dumps({'app':'PDF Arranger 1.14.0 Windows portable','task':'merge two PDF files into one copy','inputs':[{'file':first.name,'pages':2},{'file':second.name,'pages':1}],'merged':{'file':merged.name,'pages':3,'order':texts},'originals_unchanged':True,'input_sha_before':original,'input_sha_after':[sha(first),sha(second)]},indent=2),encoding='utf-8')
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
