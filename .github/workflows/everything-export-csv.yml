@@ -217,7 +217,9 @@ jobs:
               except Exception:
                   try: snap('03-csv-in-notepad',np)
                   except Exception: pass
-          (out/'qa.json').write_text(json.dumps({'app':'Everything 1.4.1.1032 x64','query':q,'results':found,'csv':str(csv_path),'csv_bytes':csv_path.stat().st_size,'csv_head':text[:400],'save_as_type':combo.window_text()},indent=2,ensure_ascii=False),encoding='utf-8')
+          lines=[l for l in text.splitlines() if l.strip()]
+          (out/'validation.json').write_text(json.dumps({'rows_found':len(found),'csv_lines':len(lines),'csv_header':lines[0] if lines else '','save_as_type_is_csv':'csv' in (combo.window_text() or '').lower(),'dates_readable':('/2026' in text) and ('1344' not in text)},indent=2,ensure_ascii=False),encoding='utf-8')
+          (diag/'qa-full.json').write_text(json.dumps({'app':'Everything','query':q,'results':found,'csv':str(csv_path),'bytes':csv_path.stat().st_size,'head':text[:400]},indent=2,ensure_ascii=False),encoding='utf-8')
           print('OK', found, csv_path.stat().st_size)
           '@ | Set-Content -Encoding utf8 capture.py
           @'
@@ -234,6 +236,10 @@ jobs:
         if: always()
         with:
           name: everything-export-evidence
-          path: everything-evidence
+          path: |
+            everything-evidence/01-results.png
+            everything-evidence/02-export-dialog.png
+            everything-evidence/03-csv-in-notepad.png
+            everything-evidence/validation.json
           if-no-files-found: warn
           retention-days: 1
