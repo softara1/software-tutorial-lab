@@ -74,6 +74,38 @@ jobs:
                   fills[0].click_input();time.sleep(.7);shot(main,'03-palette.png')
                   (out/'palette-controls.json').write_text(json.dumps([(w.window_text(),w.class_name(),details(w)) for w in ua.windows() if w.process_id()==ui.process_id()],ensure_ascii=False),encoding='utf-8')
               assert fills,'Fill color control not located'
+              picker=ui.child_window(title='Color picker',control_type='Window'); picker.wait('visible enabled',timeout=8)
+              box=picker.rectangle(); mouse.click(coords=(box.left+205,box.top+44));time.sleep(.5)
+              if picker.exists(timeout=.8) and picker.is_visible():
+                  shot(main,'03-palette-black.png')
+                  pr=[x for x in picker.descendants() if x.element_info.name=='Apply']
+                  if pr:pr[0].click_input()
+                  else:mouse.click(coords=(box.left+254,box.top+234))
+              time.sleep(.55)
+              main=main.wrapper_object();w=main.rectangle()
+              snap=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB'); coords=[(x,y) for y in range(155,snap.height-55) for x in range(40,snap.width-25) if snap.getpixel((x,y))==(26,81,168)]
+              assert len(coords)>1000,'sample banner not found'
+              x0=min(a for a,b in coords)-22;y0=min(b for a,b in coords)-22
+              mouse.move(coords=(w.left+x0+106,w.top+y0+148)); mouse.press(button='left');mouse.move(coords=(w.left+x0+372,w.top+y0+186));time.sleep(.2);mouse.release(button='left');time.sleep(.55)
+              ui.child_window(title='Selection Tool (ESC)',control_type='CheckBox').click_input();mouse.move(coords=(w.right-28,w.bottom-104));time.sleep(.55)
+              shot(main,'04-masked.png')
+              aftershot=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB');assert aftershot.getpixel((x0+150,y0+168))==(0,0,0),'mask not black'
+              keyboard.send_keys('^+s');time.sleep(1.0)
+              save=ua.window(title_re='.*Save [Aa]s.*');save.wait('visible enabled',timeout=12)
+              target=Path('Sample-order-share.png').resolve()
+              ed=save.child_window(auto_id='1001',control_type='Edit')
+              if ed.exists(timeout=1):ed.click_input()
+              keyboard.send_keys('^a');clip(str(target));keyboard.send_keys('^v');time.sleep(.4)
+              shot(save,'05-save-as.png')
+              save.child_window(title='Save',control_type='Button').click_input();time.sleep(1.25)
+              assert target.exists(), list(Path.cwd().glob('*.png'))
+              with Image.open(target) as exported:
+                  assert exported.format=='PNG' and exported.size==before.size,(exported.format,exported.size)
+                  png=exported.convert('RGBA')
+                  mask=png.crop((112,152,367,182)); assert set(mask.getdata())=={(0,0,0,255)},'private text pixels not fully replaced with opaque black'
+                  assert png.crop((30,82,264,125)).convert('RGB').tobytes()==before.crop((30,82,264,125)).tobytes(),'order reference changed';assert png.crop((30,205,180,247)).convert('RGB').tobytes()==before.crop((30,205,180,247)).tobytes(),'status changed'
+              shot(main,'06-saved.png')
+              (out/'proof.json').write_text(json.dumps({'program':'Greenshot 1.3.328 portable x64 on Windows','file':'Sample-order-share.png','format':'PNG','size':list(before.size),'masked_sample':True,'all_7650_core_pixels_rgba':[0,0,0,255],'order_reference_unchanged':True,'status_unchanged':True,'original_preserved':inp.exists()},indent=2),encoding='utf-8')
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc()+str([(w.window_text(),w.class_name()) for w in Desktop(backend='win32').windows()]),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
           '@ | Set-Content -Path action.py -Encoding utf8
