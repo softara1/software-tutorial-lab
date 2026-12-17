@@ -38,9 +38,9 @@ jobs:
           first=Path('Orders-a.pdf').resolve(); second=Path('Orders-b.pdf').resolve()
           merged=first.with_name('Orders-merged.pdf')
           colors=((212,232,255),(255,213,140),(201,247,221))
-          def sheet(letters,color):
+          def sheet(pages):
               c=Canvas('synthetic-base.pdf',pagesize=(420,600))
-              for word in letters:
+              for word,color in pages:
                   c.setFillColorRGB(*(x/255 for x in color));c.rect(18,18,384,564,stroke=0,fill=1)
                   c.setFillColorRGB(.07,.14,.22);c.setFont('Helvetica-Bold',33)
                   c.drawCentredString(210,490,word)
@@ -49,8 +49,8 @@ jobs:
                   for j,line in enumerate(('Apples       4','Coffee       2','Dates        3')):c.drawString(76,315-57*j,line)
                   c.showPage()
               c.save()
-          def build(target,letters,color):
-              sheet(letters,color); s=PdfReader('synthetic-base.pdf'); w=PdfWriter()
+          def build(target,pages):
+              sheet(pages); s=PdfReader('synthetic-base.pdf'); w=PdfWriter()
               for p in s.pages:w.add_page(p)
               w.write(target)
           def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -64,8 +64,8 @@ jobs:
                   time.sleep(.25)
               raise AssertionError('Expected visible state not found')
           try:
-              build(first,('01  PICK LIST','02  PACKING SLIP'),(212,232,255))
-              build(second,('03  DELIVERY NOTE',),(201,247,221))
+              build(first,(('01  PICK LIST',(212,232,255)),('02  PACKING SLIP',(255,213,140))))
+              build(second,(('03  DELIVERY NOTE',(201,247,221)),))
               original=[sha(first),sha(second)]
               assert check(first)==['01  PICK LIST','02  PACKING SLIP'],check(first)
               assert check(second)==['03  DELIVERY NOTE'],check(second)
