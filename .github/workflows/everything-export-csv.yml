@@ -48,18 +48,29 @@ jobs:
           exe=next((base/'everything-app').rglob('Everything.exe'),None)
           assert exe is not None,'Everything executable missing'
           subprocess.Popen([str(exe)],cwd=str(exe.parent))
+          (out/'stage.txt').write_text('launched '+str(exe),encoding='utf-8')
           D=Desktop(backend='win32')
           def find_main():
               for win in D.windows(visible_only=True):
                   try:
                       if win.class_name()=='EVERYTHING': return win
                   except Exception: pass
+              for win in D.windows(visible_only=True):
+                  try:
+                      if 'everything' in win.window_text().lower(): return win
+                  except Exception: pass
               return None
           w=None
-          for n in range(90):
-              w=find_main()
+          for attempt in range(3):
+              for n in range(45):
+                  w=find_main()
+                  if w: break
+                  time.sleep(1)
               if w: break
-              time.sleep(1)
+              (out/'launch-retry.txt').write_text('relaunch '+str(attempt),encoding='utf-8')
+              try: subprocess.Popen([str(exe)],cwd=str(exe.parent))
+              except Exception as e: (out/'launch-error.txt').write_text(repr(e),encoding='utf-8')
+              time.sleep(3)
           assert w,'Everything main window not found'
           W=w.wrapper_object() if hasattr(w,'wrapper_object') else w
           try: W.restore()
