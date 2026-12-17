@@ -113,8 +113,16 @@ jobs:
               return sorted(lv[0].item(n).text() for n in range(lv[0].item_count())) if lv else []
           q=r'C:\fixtures\export-demo'+'\\'+' *.txt'
           edit.set_focus(); edit.set_edit_text(q)
+          time.sleep(.5)
+          try: typed=edit.window_text()
+          except Exception: typed=''
+          if q.strip() not in (typed or ''):
+              edit.set_focus(); keyboard.send_keys('^a'); keyboard.send_keys(q); time.sleep(.5)
+              try: typed=edit.window_text()
+              except Exception: typed=''
+          (out/'search-typed.txt').write_text('typed='+(typed or '')+'\nexpected='+q,encoding='utf-8')
           found=[]
-          for n in range(30):
+          for n in range(90):
               time.sleep(1); found=names()
               if len(found)==2: break
           assert found==['invoices-2026.txt','notes.txt'],found
