@@ -37,7 +37,7 @@ jobs:
           ctypes.windll.user32.SetProcessDPIAware()
           out=Path('proof');out.mkdir()
           p=Path('Page Fit Demo.svg').resolve()
-          p.write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect id="banner" x="200" y="205" width="400" height="190" fill="#176888" rx="16"/><circle id="dot" cx="257" cy="275" r="25" fill="#ffe28a"/><text id="title" x="308" y="281" fill="white" font-family="Arial" font-size="33" font-weight="bold">Weekend Market</text><text id="detail" x="235" y="344" fill="white" font-family="Arial" font-size="23">Saturday  |  10 AM to 2 PM</text></svg>''',encoding='utf-8')
+          p.write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect id="banner" x="200" y="205" width="400" height="190" fill="#176888" rx="16"/><circle id="dot" cx="257" cy="275" r="25" fill="#ffe28a"/><text id="title" x="308" y="281" fill="white" font-family="Arial" font-size="33" font-weight="bold">Weekend Market</text><text id="detail" x="235" y="344" fill="white" font-family="Arial" font-size="23">Saturday | 10 AM to 2 PM</text></svg>''',encoding='utf-8')
           def grab(w,n):
               r=w.rectangle();im=ImageGrab.grab((r.left,r.top,r.right,r.bottom));im.save(out/n);return im
           def scale(w):
