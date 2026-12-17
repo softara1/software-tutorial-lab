@@ -5,7 +5,7 @@ on:
     paths:
       - .github/workflows/everything-export-csv.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: windows-latest
@@ -121,9 +121,19 @@ jobs:
               except Exception: typed=''
           (diag/'search-typed.txt').write_text('typed='+(typed or '')+'\nexpected='+q,encoding='utf-8')
           found=[]
-          for n in range(90):
+          for n in range(45):
               time.sleep(1); found=names()
               if len(found)==2: break
+          first_len=len(found)
+          if len(found)!=2:
+              try:
+                  subprocess.Popen([str(exe),'-reindex'],cwd=str(exe.parent))
+              except Exception as e:
+                  (diag/'reindex-error.txt').write_text(repr(e),encoding='utf-8')
+              for n in range(90):
+                  time.sleep(2)
+                  found=names()
+                  if len(found)==2: break
           assert found==['invoices-2026.txt','notes.txt'],found
           snap('01-results',W)
           opened=False
@@ -218,7 +228,7 @@ jobs:
                   try: snap('03-csv-in-notepad',np)
                   except Exception: pass
           lines=[l for l in text.splitlines() if l.strip()]
-          (out/'validation.json').write_text(json.dumps({'rows_found':len(found),'csv_lines':len(lines),'csv_header':lines[0] if lines else '','save_as_type_is_csv':'csv' in (combo.window_text() or '').lower(),'dates_readable':('/2026' in text) and ('1344' not in text)},indent=2,ensure_ascii=False),encoding='utf-8')
+          (out/'validation.json').write_text(json.dumps({'rows_found':len(found),'csv_lines':len(lines),'csv_header':lines[0] if lines else '','save_as_type_is_csv':'csv' in (combo.window_text() or '').lower(),'dates_readable':('/2026' in text) and ('1344' not in text),'query_len':len(typed or ''),'first_attempt_rows':first_len},indent=2,ensure_ascii=False),encoding='utf-8')
           (diag/'qa-full.json').write_text(json.dumps({'app':'Everything','query':q,'results':found,'csv':str(csv_path),'bytes':csv_path.stat().st_size,'head':text[:400]},indent=2,ensure_ascii=False),encoding='utf-8')
           print('OK', found, csv_path.stat().st_size)
           '@ | Set-Content -Encoding utf8 capture.py
@@ -243,3 +253,12 @@ jobs:
             everything-evidence/validation.json
           if-no-files-found: warn
           retention-days: 1
+
+      - name: Publish captures to a temporary release
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "evidence-$env:GITHUB_RUN_ID"
+          gh release create $tag --title $tag --notes "temporary transport for publishable tutorial captures" everything-evidence/01-results.png everything-evidence/02-export-dialog.png everything-evidence/03-csv-in-notepad.png everything-evidence/validation.json
