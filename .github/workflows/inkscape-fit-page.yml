@@ -1,0 +1,71 @@
+name: Inkscape fit SVG page to drawing on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/inkscape-fit-page.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install publisher-provided Inkscape MSI
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --retry 2 --max-time 230 --output inkscape.msi 'https://inkscape.org/gallery/item/59504/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed_xMx7DJV.msi'
+          if ($LASTEXITCODE -ne 0) { throw 'Inkscape download failed' }
+          if ((Get-FileHash inkscape.msi -Algorithm SHA256).Hash -ne '2fa033e95113ae83d6430b2479e7e63e4266d0632a5b03f99ee3db9360e3b8b8') { throw 'Inkscape installer checksum mismatch' }
+          $m = Join-Path $PWD 'inkscape.msi'
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$m`" /qn /norestart" -Wait -PassThru
+          if ($p.ExitCode -notin (0,3010)) { throw "Inkscape install failed: $($p.ExitCode)" }
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation dependencies failed' }
+      - name: Resize the page using the actual Inkscape shortcut and verify the saved SVG
+        shell: pwsh
+        run: |
+          @'
+          import ctypes,json,subprocess,time,traceback
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from PIL import ImageGrab,ImageChops
+          from pywinauto import Desktop,keyboard,mouse
+          ctypes.windll.user32.SetProcessDPIAware()
+          out=Path('proof');out.mkdir()
+          p=Path('Page Fit Demo.svg').resolve()
+          p.write_text('''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect id="banner" x="200" y="205" width="400" height="190" fill="#176888" rx="16"/><circle id="dot" cx="257" cy="275" r="25" fill="#ffe28a"/><text id="title" x="308" y="281" fill="white" font-family="Arial" font-size="33" font-weight="bold">Weekend Market</text><text id="detail" x="235" y="344" fill="white" font-family="Arial" font-size="23">Saturday  |  10 AM to 2 PM</text></svg>''',encoding='utf-8')
+          def grab(w,n):
+              r=w.rectangle();im=ImageGrab.grab((r.left,r.top,r.right,r.bottom));im.save(out/n);return im
+          def scale(w):
+              desktop=ImageGrab.grab();w.move_window(x=17,y=17,width=min(900,desktop.width-35),height=min(730,desktop.height-55),repaint=True)
+          def read():
+              root=ET.parse(p).getroot();els=[(i.tag.rsplit('}',1)[-1],i.get('id'),''.join(i.itertext()).strip()) for i in root.iter() if i.get('id') in {'banner','dot','title','detail'}];return root,els
+          def fit():keyboard.send_keys('^+r');time.sleep(.85)
+          def page():keyboard.send_keys('5');time.sleep(.75)
+          try:
+              exe=Path(r'C:\Program Files\Inkscape\bin\inkscape.exe');assert exe.exists(),list(Path(r'C:\Program Files').glob('Inkscape*'))
+              _,expected=read();assert len(expected)==4
+              proc=subprocess.Popen([str(exe),str(p)])
+              desk=Desktop(backend='win32');main=desk.window(title_re='.*Page Fit Demo.*Inkscape.*');main.wait('visible enabled',timeout=70);main.set_focus();scale(main);time.sleep(1.55)
+              keyboard.send_keys('{ESC}');page();mouse.move(coords=(1,1));before=grab(main,'01-page-before.png')
+              fit();keyboard.send_keys('^s');time.sleep(1.25)
+              root,actual=read();assert actual==expected,(expected,actual)
+              vb=[float(v) for v in root.get('viewBox').split()];assert vb[2:]==[400.,190.],(root.attrib,vb)
+              after=grab(main,'02-fit-drawing.png');assert ImageChops.difference(before.convert('RGB'),after.convert('RGB')).getbbox()
+              page();grab(main,'03-fitted-page.png')
+              (out/'verified.json').write_text(json.dumps({'program':'Inkscape 1.4.4 on Windows x64','gui_shortcut':'Ctrl+Shift+R','selection_cleared':True,'before_px':[800,600],'saved_svg_viewbox':vb,'svg_size':[root.get('width'),root.get('height')],'svg_objects_preserved':actual},indent=2),encoding='utf-8')
+          except BaseException:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          '@ | Set-Content -Path inkscape-proof.py -Encoding utf8
+          python inkscape-proof.py
+          if ($LASTEXITCODE -ne 0) { throw 'Inkscape UI proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inkscape-fit-page-proof
+          path: proof/
+          retention-days: 1
