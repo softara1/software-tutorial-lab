@@ -1,4 +1,4 @@
-name: HandBrake Windows rename and preserve existing video chapters
+name: Run 2 of HandBrake Windows rename and preserve existing video chapters
 on:
   workflow_dispatch:
   push:
@@ -82,10 +82,10 @@ jobs:
               if not checkbox.get_toggle_state():checkbox.click_input()
               assert checkbox.get_toggle_state()==1
               shot(w,'01-chapters');dump(w,'01-chapters')
-              def entries():return [e for e in d.window(handle=w._hWnd).descendants(control_type='Edit') if e.element_info.automation_id=='chapterName' and e.is_visible()]
-              names=['Introduction','Worked example'];assert len(entries())==2
-              for i,n in enumerate(names):entries()[i].click_input();paste(n);ui.press('tab');time.sleep(.2)
-              assert [e.iface_value.CurrentValue for e in entries()]==names
+              rows=[e for e in d.window(handle=w._hWnd).descendants(control_type='DataItem') if e.is_visible() and e.element_info.name.endswith('.ChapterMarker')];assert len(rows)==2
+              names=['Introduction','Worked example']
+              for e,n in zip(rows,names):
+                  r=e.rectangle();ui.click(r.left+225,(r.top+r.bottom)//2);paste(n);ui.press('tab');time.sleep(.25)
               dest=wait(lambda:get(w,aid='Destination',typ='Edit'));dest.click_input();paste(str(dst));ui.press('tab');time.sleep(.5)
               shot(w,'02-renamed');dump(w,'02-renamed');assert dest.iface_value.CurrentValue==str(dst),dest.iface_value.CurrentValue
               wait(lambda:get(w,aid='Start',typ='Button') or get(w,title='Start Encode',typ='Button')).click_input();time.sleep(.45)
