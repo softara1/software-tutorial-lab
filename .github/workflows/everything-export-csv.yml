@@ -40,6 +40,10 @@ jobs:
 
           ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
           base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True); diag=base/'diagnostics'; diag.mkdir(exist_ok=True)
+          def mark(stage, **kw):
+              d={'stage':stage}; d.update(kw)
+              (out/'validation.json').write_text(json.dumps(d,indent=2,ensure_ascii=False),encoding='utf-8')
+          mark('started')
           fx=Path('C:/fixtures/export-demo'); fx.mkdir(parents=True, exist_ok=True)
           for name in ('invoices-2026.txt','notes.txt','photo-01.jpg'):
               (fx/name).write_text('sample '+name, encoding='utf-8')
@@ -48,7 +52,7 @@ jobs:
           exe=next((base/'everything-app').rglob('Everything.exe'),None)
           assert exe is not None,'Everything executable missing'
           subprocess.Popen([str(exe)],cwd=str(exe.parent))
-          (diag/'stage.txt').write_text('launched '+str(exe),encoding='utf-8')
+          (diag/'stage.txt').write_text('launched '+str(exe),encoding='utf-8'); mark('launched')
           time.sleep(15)
           try:
               ImageGrab.grab().save(diag/'desktop-after-launch.png')
@@ -83,6 +87,7 @@ jobs:
               except Exception as e: (diag/'launch-error.txt').write_text(repr(e),encoding='utf-8')
               time.sleep(3)
           assert w,'Everything main window not found'
+          mark('window')
           W=w.wrapper_object() if hasattr(w,'wrapper_object') else w
           try: W.restore()
           except Exception: pass
@@ -120,6 +125,7 @@ jobs:
               try: typed=edit.window_text()
               except Exception: typed=''
           (diag/'search-typed.txt').write_text('typed='+(typed or '')+'\nexpected='+q,encoding='utf-8')
+          mark('typed', query_len=len(typed or ''))
           found=[]
           for n in range(45):
               time.sleep(1); found=names()
@@ -134,6 +140,7 @@ jobs:
                   time.sleep(2)
                   found=names()
                   if len(found)==2: break
+          mark('rows', rows=len(found), first_attempt_rows=first_len)
           assert found==['invoices-2026.txt','notes.txt'],found
           snap('01-results',W)
           opened=False
@@ -186,6 +193,7 @@ jobs:
                   keyboard.send_keys('c'); time.sleep(.6)
                   log.append('typeahead -> '+(combo.window_text() or ''))
           (diag/'format-attempts.txt').write_text('\n'.join(log)+'\nfinal='+(combo.window_text() or ''),encoding='utf-8')
+          mark('format', save_as_type_is_csv='csv' in (combo.window_text() or '').lower())
           assert 'csv' in (combo.window_text() or '').lower(),'format not csv: '+(combo.window_text() or '')
           fedit=None
           for c in dlg.descendants(class_name='Edit'):
@@ -228,7 +236,7 @@ jobs:
                   try: snap('03-csv-in-notepad',np)
                   except Exception: pass
           lines=[l for l in text.splitlines() if l.strip()]
-          (out/'validation.json').write_text(json.dumps({'rows_found':len(found),'csv_lines':len(lines),'csv_header':lines[0] if lines else '','save_as_type_is_csv':'csv' in (combo.window_text() or '').lower(),'dates_readable':('/2026' in text) and ('1344' not in text),'query_len':len(typed or ''),'first_attempt_rows':first_len},indent=2,ensure_ascii=False),encoding='utf-8')
+          mark('done', rows_found=len(found), csv_lines=len(lines), csv_header=lines[0] if lines else '', save_as_type_is_csv='csv' in (combo.window_text() or '').lower(), dates_readable=('/2026' in text) and ('1344' not in text), query_len=len(typed or ''), first_attempt_rows=first_len)
           (diag/'qa-full.json').write_text(json.dumps({'app':'Everything','query':q,'results':found,'csv':str(csv_path),'bytes':csv_path.stat().st_size,'head':text[:400]},indent=2,ensure_ascii=False),encoding='utf-8')
           print('OK', found, csv_path.stat().st_size)
           '@ | Set-Content -Encoding utf8 capture.py
@@ -261,4 +269,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "evidence-$env:GITHUB_RUN_ID"
-          gh release create $tag --title $tag --notes "temporary transport for publishable tutorial captures" everything-evidence/01-results.png everything-evidence/02-export-dialog.png everything-evidence/03-csv-in-notepad.png everything-evidence/validation.json
+          $files = @()
+          foreach ($f in @('01-results.png','02-export-dialog.png','03-csv-in-notepad.png','validation.json')) {
+            if (Test-Path "everything-evidence/$f") { $files += "everything-evidence/$f" }
+          }
+          gh release create $tag --title $tag --notes "temporary transport for publishable tutorial captures" @files
