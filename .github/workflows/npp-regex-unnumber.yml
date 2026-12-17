@@ -58,7 +58,7 @@ jobs:
               dr=dlg.rectangle()
               ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
               (out/'controls.txt').write_text('\n'.join(x.friendly_class_name()+' | '+x.window_text() for x in dlg.descendants()),encoding='utf-8')
-              dlg.child_window(title_re='gular expression',class_name='RadioButton').click_input();time.sleep(.4)
+              dlg.child_window(title_re='.*gular expression.*',class_name='Button').click_input();time.sleep(.4)
               dlg.child_window(title_re='^Replace .All$',class_name='Button').click_input();time.sleep(1.0)
               keyboard.send_keys('{ESC}');time.sleep(.6)
               shot('03-after.png')
