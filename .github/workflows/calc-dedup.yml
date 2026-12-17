@@ -56,18 +56,38 @@ jobs:
               main=Desktop(backend='win32').window(title_re='.*Inventory.*LibreOffice Calc.*');main.wait('visible enabled',timeout=60);main.set_focus()
               sc=ImageGrab.grab();main.move_window(x=16,y=16,width=min(sc.width-32,980),height=min(sc.height-46,680),repaint=True)
               time.sleep(1.2);capture(main,'00-initial.png')
-              keyboard.send_keys('^g');time.sleep(.5)
-              keyboard.send_keys('{ESC}');time.sleep(.4)
               keyboard.send_keys('^{HOME}');keyboard.send_keys('+{RIGHT 2}+{DOWN 6}');time.sleep(.7)
               capture(main,'01-range.png')
-              keyboard.send_keys('+{ESC}');time.sleep(.8);capture(main,'01-command.png')
-              put('Duplicates');keyboard.send_keys('^v');time.sleep(.7);capture(main,'01-command-found.png')
-              keyboard.send_keys('{ENTER}');time.sleep(1)
-              (out/'controls.json').write_text(json.dumps(specs(),ensure_ascii=False),encoding='utf-8')
-              win=Desktop(backend='win32').window(title_re='.*uplicate.*'); state=win.exists(timeout=6)
-              if state: capture(win,'02-dialog.png')
-              else: capture(main,'02-dialog.png')
-              assert state,'Duplicates dialog not open'
+              ui=Desktop(backend='uia').window(handle=main.handle)
+              # Copy the real selected A1:C7 to verify the data before the command.
+              def readcells():
+                  keyboard.send_keys('^c');time.sleep(.55); data=clipboard.GetData();keyboard.send_keys('{ESC}');return [line.split('\t') for line in data.splitlines()]
+              assert readcells()==original,(readcells(),original)
+              ui.child_window(title='Data',control_type='MenuItem').click_input();time.sleep(.65)
+              capture(main,'01-data-menu.png')
+              matches=[x for x in ui.descendants() if 'uplicate' in x.element_info.name and x.element_info.control_type=='MenuItem' and x.is_visible()]
+              if matches:
+                  matches[0].click_input()
+              else:
+                  keyboard.send_keys('{ESC}+{ESC}');time.sleep(.65);put('Duplicates');keyboard.send_keys('^v');time.sleep(.5);keyboard.send_keys('{ENTER}')
+              time.sleep(.9)
+              dlg=ui.child_window(title='Handle Duplicate Records',control_type='Window');dlg.wait('visible enabled',timeout=12)
+              header=dlg.child_window(title='Data contains column headers',control_type='CheckBox').wrapper_object()
+              if header.get_toggle_state()==0:header.click_input()
+              assert header.get_toggle_state()==1
+              remove=dlg.child_window(title='Remove',control_type='RadioButton').wrapper_object()
+              if not remove.is_selected():remove.click_input()
+              assert remove.is_selected()
+              assert dlg.child_window(title='Rows',control_type='RadioButton').wrapper_object().is_selected()
+              assert dlg.child_window(title='All',control_type='CheckBox').wrapper_object().get_toggle_state()==1
+              time.sleep(.4)
+              capture(dlg,'02-dialog.png')
+              dlg.child_window(title='OK',control_type='Button').click_input();time.sleep(.9)
+              keyboard.send_keys('^{HOME}');time.sleep(.3);capture(main,'03-after.png')
+              keyboard.send_keys('+{RIGHT 2}+{DOWN 6}');time.sleep(.4)
+              after=readcells()
+              assert after[:5]==expected and all(not any(x) for x in after[5:]),after
+              (out/'proof.json').write_text(json.dumps({'program':'LibreOffice Calc 26.8.3 x64 on Windows','range':'A1:C7','mode':'Rows','header':True,'compare_all':True,'action':'Remove','before':original,'after':after,'duplicates_removed':2,'same_key_different_shelf_kept':True},ensure_ascii=False,indent=2),encoding='utf-8')
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
           '@ | Set-Content -Path action.py -Encoding utf8
