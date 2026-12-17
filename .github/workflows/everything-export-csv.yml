@@ -1,0 +1,185 @@
+name: Everything export search results to CSV on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/everything-export-csv.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Everything portable release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 100 --output everything.zip https://www.voidtools.com/Everything-1.4.1.1032.x64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Everything download failed' }
+          if ((Get-FileHash everything.zip -Algorithm SHA256).Hash.ToLower() -ne '698df475ec44e638f66f1b6a32d28fea613cec78d3b6310e6abe53431eeb940c') { throw 'Everything archive hash mismatch' }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x everything.zip -oeverything-app -y
+          if ($LASTEXITCODE -ne 0) { throw 'Everything extraction failed' }
+          python -m pip install pillow pyautogui pywinauto
+          if ($LASTEXITCODE -ne 0) { throw 'Capture dependencies failed' }
+      - name: Search a folder, export the results to CSV and verify the file
+        shell: pwsh
+        run: |
+          @'
+          import ctypes, json, subprocess, time
+          from ctypes import wintypes
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop, keyboard
+          import pyautogui as ui
+
+          ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
+          base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True)
+          fx=Path('C:/fixtures/export-demo'); fx.mkdir(parents=True, exist_ok=True)
+          for name in ('invoices-2026.txt','notes.txt','photo-01.jpg'):
+              (fx/name).write_text('sample '+name, encoding='utf-8')
+          csv_path=fx/'results.csv'
+          if csv_path.exists(): csv_path.unlink()
+          exe=next((base/'everything-app').rglob('Everything.exe'),None)
+          assert exe is not None,'Everything executable missing'
+          subprocess.Popen([str(exe)],cwd=str(exe.parent))
+          D=Desktop(backend='win32')
+          def find_main():
+              for win in D.windows(visible_only=True):
+                  try:
+                      if win.class_name()=='EVERYTHING': return win
+                  except Exception: pass
+              return None
+          w=None
+          for n in range(90):
+              w=find_main()
+              if w: break
+              time.sleep(1)
+          assert w,'Everything main window not found'
+          W=w.wrapper_object() if hasattr(w,'wrapper_object') else w
+          try: W.restore()
+          except Exception: pass
+          W.move_window(30,25,980,620)
+          try: W.set_focus()
+          except Exception: pass
+          time.sleep(2)
+          def bbox(win):
+              try:
+                  r=wintypes.RECT(); h=getattr(win,'handle',None) or win.element_info.handle
+                  if not ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),ctypes.sizeof(r)):
+                      return r.left,r.top,r.right,r.bottom
+              except Exception: pass
+              q=win.rectangle(); return q.left,q.top,q.right,q.bottom
+          def snap(name,win):
+              im=ImageGrab.grab().crop(bbox(win)).convert('RGB'); im.save(out/(name+'.png')); return im
+          edit=None
+          for n in range(60):
+              try:
+                  hits=[c for c in W.descendants() if c.class_name()=='Edit']
+                  if hits: edit=hits[0]; break
+              except Exception: pass
+              time.sleep(1)
+          assert edit is not None,'search box not found'
+          def names():
+              lv=[c for c in W.descendants(class_name='SysListView32')]
+              return sorted(lv[0].item(n).text() for n in range(lv[0].item_count())) if lv else []
+          q=r'C:\fixtures\export-demo'+'\\'+' *.txt'
+          edit.set_focus(); edit.set_edit_text(q)
+          found=[]
+          for n in range(30):
+              time.sleep(1); found=names()
+              if len(found)==2: break
+          assert found==['invoices-2026.txt','notes.txt'],found
+          snap('01-results',W)
+          opened=False
+          try:
+              W.menu_select('File->Export...'); opened=True
+          except Exception:
+              try:
+                  W.set_focus(); keyboard.send_keys('%f'); time.sleep(.6); keyboard.send_keys('e'); opened=True
+              except Exception: opened=False
+          dlg=None
+          for n in range(20):
+              for cand in D.windows(visible_only=True):
+                  try:
+                      if cand.process_id()==W.process_id() and 'export' in cand.window_text().lower():
+                          dlg=cand.wrapper_object() if hasattr(cand,'wrapper_object') else cand; break
+                  except Exception: pass
+              if dlg: break
+              time.sleep(.7)
+          assert dlg is not None,'Export dialog not found (menu opened=%s)'%opened
+          time.sleep(1)
+          ctrls=[]
+          for c in dlg.descendants():
+              try: ctrls.append({'cls':c.class_name(),'friendly':c.friendly_class_name(),'text':c.window_text()[:60]})
+              except Exception: pass
+          (out/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
+          combo=None
+          for c in dlg.descendants(class_name='ComboBox'):
+              combo=c; break
+          if combo is not None:
+              try: combo.select('CSV Files (*.csv)')
+              except Exception:
+                  try: combo.select(2)
+                  except Exception: pass
+          else:
+              for c in dlg.descendants():
+                  try:
+                      if c.friendly_class_name() in ('RadioButton','CheckBox') and 'csv' in c.window_text().lower():
+                          c.click_input(); break
+                  except Exception: pass
+          fedit=None
+          for c in dlg.descendants(class_name='Edit'):
+              fedit=c; break
+          assert fedit is not None,'file name field not found'
+          fedit.set_focus(); fedit.set_edit_text(str(csv_path))
+          time.sleep(.5)
+          snap('02-export-dialog',dlg)
+          clicked=False
+          for c in dlg.descendants():
+              try:
+                  if c.friendly_class_name()=='Button' and c.window_text().strip() in ('Save','حفظ','&Save'):
+                      c.click_input(); clicked=True; break
+              except Exception: pass
+          if not clicked:
+              fedit.type_keys('{ENTER}')
+          for n in range(30):
+              if csv_path.exists() and csv_path.stat().st_size>10: break
+              time.sleep(1)
+          assert csv_path.exists() and csv_path.stat().st_size>10,'CSV was not written'
+          time.sleep(1)
+          text=csv_path.read_text(encoding='utf-8-sig',errors='replace')
+          assert 'invoices-2026.txt' in text and 'notes.txt' in text, text[:400]
+          assert 'photo-01.jpg' not in text
+          subprocess.Popen(['notepad.exe',str(csv_path)]); time.sleep(3)
+          np=None
+          for n in range(20):
+              for cand in D.windows(visible_only=True):
+                  try:
+                      if 'notepad' in cand.window_text().lower():
+                          np=cand.wrapper_object() if hasattr(cand,'wrapper_object') else cand; break
+                  except Exception: pass
+              if np: break
+              time.sleep(1)
+          if np is not None:
+              try:
+                  np.move_window(30,25,900,560); np.set_focus(); time.sleep(1); snap('03-csv-in-notepad',np)
+                  np.close()
+              except Exception:
+                  try: snap('03-csv-in-notepad',np)
+                  except Exception: pass
+          (out/'qa.json').write_text(json.dumps({'app':'Everything 1.4.1.1032 x64','query':q,'results':found,'csv':str(csv_path),'csv_bytes':csv_path.stat().st_size,'csv_head':text[:400]},indent=2,ensure_ascii=False),encoding='utf-8')
+          print('OK', found, csv_path.stat().st_size)
+          '@ | Set-Content -Encoding utf8 capture.py
+          python capture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Everything export check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everything-export-evidence
+          path: everything-evidence
+          if-no-files-found: warn
+          retention-days: 1
