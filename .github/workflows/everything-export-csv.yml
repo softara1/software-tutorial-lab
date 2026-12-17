@@ -5,12 +5,13 @@ on:
     paths:
       - .github/workflows/everything-export-csv.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   verify:
     runs-on: windows-latest
     timeout-minutes: 16
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -221,3 +222,13 @@ jobs:
           path: everything-evidence
           if-no-files-found: warn
           retention-days: 1
+
+      - name: Publish evidence files into the repo
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.email "actions@users.noreply.github.com"
+          git config user.name "evidence-bot"
+          git add -f everything-evidence
+          git commit -m "evidence run $env:GITHUB_RUN_ID"
+          git push
