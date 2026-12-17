@@ -28,8 +28,8 @@ jobs:
       - name: Search a folder, export the results to CSV and verify the file
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force everything-evidence | Out-Null
-          'pwsh-start ' + (Get-Date -Format o) | Set-Content everything-evidence/pwsh-start.txt
+          New-Item -ItemType Directory -Force everything-evidence,diagnostics | Out-Null
+          'pwsh-start ' + (Get-Date -Format o) | Set-Content diagnostics/pwsh-start.txt
           @'
           import ctypes, json, subprocess, time
           from ctypes import wintypes
@@ -39,7 +39,7 @@ jobs:
           import pyautogui as ui
 
           ctypes.windll.user32.SetProcessDPIAware(); ui.PAUSE=.25
-          base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True)
+          base=Path.cwd(); out=base/'everything-evidence'; out.mkdir(exist_ok=True); diag=base/'diagnostics'; diag.mkdir(exist_ok=True)
           fx=Path('C:/fixtures/export-demo'); fx.mkdir(parents=True, exist_ok=True)
           for name in ('invoices-2026.txt','notes.txt','photo-01.jpg'):
               (fx/name).write_text('sample '+name, encoding='utf-8')
@@ -48,18 +48,18 @@ jobs:
           exe=next((base/'everything-app').rglob('Everything.exe'),None)
           assert exe is not None,'Everything executable missing'
           subprocess.Popen([str(exe)],cwd=str(exe.parent))
-          (out/'stage.txt').write_text('launched '+str(exe),encoding='utf-8')
+          (diag/'stage.txt').write_text('launched '+str(exe),encoding='utf-8')
           time.sleep(15)
           try:
-              ImageGrab.grab().save(out/'desktop-after-launch.png')
+              ImageGrab.grab().save(diag/'desktop-after-launch.png')
               D0=Desktop(backend='win32')
               wins=[]
               for win in D0.windows(visible_only=True):
                   try: wins.append([win.class_name(), win.window_text()[:60]])
                   except Exception: pass
-              (out/'windows.json').write_text(json.dumps(wins,ensure_ascii=False,indent=1),encoding='utf-8')
+              (diag/'windows.json').write_text(json.dumps(wins,ensure_ascii=False,indent=1),encoding='utf-8')
           except Exception as e:
-              (out/'diag-error.txt').write_text(repr(e),encoding='utf-8')
+              (diag/'diag-error.txt').write_text(repr(e),encoding='utf-8')
           D=Desktop(backend='win32')
           def find_main():
               for win in D.windows(visible_only=True):
@@ -78,9 +78,9 @@ jobs:
                   if w: break
                   time.sleep(1)
               if w: break
-              (out/'launch-retry.txt').write_text('relaunch '+str(attempt),encoding='utf-8')
+              (diag/'launch-retry.txt').write_text('relaunch '+str(attempt),encoding='utf-8')
               try: subprocess.Popen([str(exe)],cwd=str(exe.parent))
-              except Exception as e: (out/'launch-error.txt').write_text(repr(e),encoding='utf-8')
+              except Exception as e: (diag/'launch-error.txt').write_text(repr(e),encoding='utf-8')
               time.sleep(3)
           assert w,'Everything main window not found'
           W=w.wrapper_object() if hasattr(w,'wrapper_object') else w
@@ -119,7 +119,7 @@ jobs:
               edit.set_focus(); keyboard.send_keys('^a'); keyboard.send_keys(q); time.sleep(.5)
               try: typed=edit.window_text()
               except Exception: typed=''
-          (out/'search-typed.txt').write_text('typed='+(typed or '')+'\nexpected='+q,encoding='utf-8')
+          (diag/'search-typed.txt').write_text('typed='+(typed or '')+'\nexpected='+q,encoding='utf-8')
           found=[]
           for n in range(90):
               time.sleep(1); found=names()
@@ -148,7 +148,7 @@ jobs:
           for c in dlg.descendants():
               try: ctrls.append({'cls':c.class_name(),'friendly':c.friendly_class_name(),'text':c.window_text()[:60]})
               except Exception: pass
-          (out/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
+          (diag/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
           combo=None
           for c in dlg.descendants(class_name='ComboBox'):
               try: tx=c.window_text()
@@ -160,7 +160,7 @@ jobs:
           items=[]
           try: items=list(combo.item_texts())
           except Exception as e: log.append('item_texts failed: '+repr(e))
-          (out/'combo-items.json').write_text(json.dumps(items,indent=2,ensure_ascii=False),encoding='utf-8')
+          (diag/'combo-items.json').write_text(json.dumps(items,indent=2,ensure_ascii=False),encoding='utf-8')
           target=next((t for t in items if 'csv' in t.lower()), None)
           if target:
               try: combo.select(target); log.append('selected '+target)
@@ -175,7 +175,7 @@ jobs:
                   keyboard.send_keys('{TAB}'); time.sleep(.2)
                   keyboard.send_keys('c'); time.sleep(.6)
                   log.append('typeahead -> '+(combo.window_text() or ''))
-          (out/'format-attempts.txt').write_text('\n'.join(log)+'\nfinal='+(combo.window_text() or ''),encoding='utf-8')
+          (diag/'format-attempts.txt').write_text('\n'.join(log)+'\nfinal='+(combo.window_text() or ''),encoding='utf-8')
           assert 'csv' in (combo.window_text() or '').lower(),'format not csv: '+(combo.window_text() or '')
           fedit=None
           for c in dlg.descendants(class_name='Edit'):
@@ -225,7 +225,7 @@ jobs:
           try:
               runpy.run_path('capture.py', run_name='__main__')
           except Exception:
-              open('everything-evidence/traceback.txt','w',encoding='utf-8').write(traceback.format_exc())
+              open('diagnostics/traceback.txt','w',encoding='utf-8').write(traceback.format_exc())
               raise
           '@ | Set-Content -Encoding utf8 run_capture.py
           python run_capture.py
