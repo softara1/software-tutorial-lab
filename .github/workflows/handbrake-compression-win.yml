@@ -1,0 +1,152 @@
+name: HandBrake separate-file compression on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/handbrake-compression-win.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare official portable build and synthetic inputs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $base='C:\AwadLab\HandBrake'
+          New-Item -ItemType Directory -Path $base -Force | Out-Null
+          Set-Location $base
+          curl.exe --fail --location --silent --show-error --max-time 110 --output hb.zip https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash hb.zip -Algorithm SHA256).Hash.ToLower() -ne 'a8b9e38b085da2ed7309868bdf8b49a900453946d25d58612071957f21eebd27') { throw 'Archive mismatch' }
+          Expand-Archive hb.zip -DestinationPath app
+          if (-not (dotnet --list-runtimes | Select-String '^Microsoft.WindowsDesktop.App 10\.')) { throw 'Windows Desktop Runtime 10 is unavailable' }
+          python -m pip install --disable-pip-version-check pillow pywinauto pyautogui imageio-ffmpeg
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency install failed' }
+      - name: Verify real GUI compression and capture only the application window
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          Set-Location 'C:\AwadLab\HandBrake'
+          @'
+          import hashlib, json, re, subprocess, time
+          import ctypes
+          from pathlib import Path
+          import imageio_ffmpeg
+          import pyautogui as mouse
+          from PIL import ImageGrab
+          from pywinauto import Desktop, keyboard
+
+          ctypes.windll.user32.SetProcessDPIAware()
+          base = Path.cwd()
+          source, target = base/'before.mp4', base/'after.mp4'
+          proof = base/'proof'
+          proof.mkdir(exist_ok=True)
+          ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+          subprocess.run([ffmpeg,'-hide_banner','-loglevel','error','-y','-f','lavfi','-i','testsrc2=size=1920x1080:rate=30:duration=60','-f','lavfi','-i','sine=frequency=880:duration=60','-c:v','libx264','-crf','12','-preset','veryfast','-c:a','aac','-shortest',str(source)],check=True,timeout=100)
+          assert not target.exists()
+          before_hash = hashlib.sha256(source.read_bytes()).hexdigest()
+          exe = next((base/'app').rglob('HandBrake.exe'))
+          proc = subprocess.Popen([str(exe),str(source)],cwd=exe.parent)
+          desktop = Desktop(backend='uia')
+          def retry(fn, seconds, description):
+              deadline=time.monotonic()+seconds
+              while time.monotonic() < deadline:
+                  try:
+                      val=fn()
+                      if val: return val
+                  except Exception:
+                      pass
+                  time.sleep(.5)
+              raise RuntimeError(description)
+          def windows():
+              return [w for w in desktop.windows(visible_only=True,process=proc.pid) if w.rectangle().width()>0]
+          def main_win():
+              for w in windows():
+                  if w.element_info.control_type=='Window' and 'HandBrake' in w.window_text() and w.rectangle().width()>550:
+                      return w
+          win=retry(main_win,100,'HandBrake main window missing')
+          hwnd=win.handle
+          win.set_focus()
+          def control(ident):
+              return next((e for e in win.descendants() if e.element_info.automation_id==ident and e.is_visible() and e.is_enabled()),None)
+          def named(name, kinds):
+              for root in windows():
+                  for e in root.descendants():
+                      if e.element_info.control_type in kinds and e.window_text().strip()==name and e.is_visible() and e.is_enabled(): return e
+          def destination_text():
+              return control('Destination').get_value()
+          def names(root):
+              return [e.window_text() for e in root.descendants() if e.is_visible()]
+          def screenshot(label):
+              assert ctypes.windll.user32.GetForegroundWindow()==hwnd, 'Not the foreground test application'
+              visible='\n'.join(names(win))
+              assert not re.search(r'(?i)[a-z]:\\users\\|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:gh[pousr]_|github_pat_|Bearer\s+|password\s*[:=])',visible), 'Potentially private text in application view'
+              r=win.rectangle(); assert 0<=r.left<r.right and 0<=r.top<r.bottom
+              ImageGrab.grab(bbox=(r.left,r.top,r.right,r.bottom)).save(proof/label)
+          try:
+              select=retry(lambda:control('SelectPresetsButton'),65,'Source did not load or preset button unavailable')
+              assert retry(lambda: 'before.mp4' in ' '.join(names(win)).lower() or 'before' in ' '.join(names(win)).lower(),20,'Could not confirm fixture in GUI')
+              # Open the preset menu. The selected preset must be shown in the actual GUI.
+              select.click_input()
+              kinds={'MenuItem','TreeItem','ListItem'}
+              preset=named('Fast 1080p30',kinds)
+              if preset is None:
+                  group=retry(lambda:named('General',kinds),15,'General preset category was unavailable')
+                  rect=group.rectangle(); mouse.moveTo((rect.left+rect.right)//2,(rect.top+rect.bottom)//2,.25)
+                  try: group.expand()
+                  except Exception: pass
+                  preset=retry(lambda:named('Fast 1080p30',kinds),12,'Fast 1080p30 was unavailable')
+              preset.click_input()
+              def selected():
+                  item=control('SelectPresetsButton')
+                  return item and 'Fast 1080p30' in ' '.join([item.window_text()]+names(item))
+              retry(selected,15,'Preset selection was not confirmed')
+              dest=retry(lambda:control('Destination'),15,'Save As control was unavailable')
+              dest.click_input(); keyboard.send_keys('^a'); keyboard.send_keys(str(target),with_spaces=True,pause=.025)
+              retry(lambda: destination_text().lower()==str(target).lower(),10,'Save As was not the separate fixture path')
+              video=retry(lambda:named('Video',{'TabItem'}),10,'Video settings tab unavailable')
+              video.click_input()
+              assert selected(), 'Preset was not shown in the Video settings'
+              screenshot('01-preset.png')
+              dest.click_input()
+              screenshot('02-separate-save-as.png')
+              retry(lambda:control('Start'),10,'Start Encode was unavailable').click_input()
+              start=time.monotonic()
+              retry(lambda: target.exists() and target.stat().st_size>100000,90,'No output produced')
+              def finished():
+                  texts = ' '.join(names(win)).lower()
+                  return ('queue finished' in texts or 'encode completed' in texts or 'encode finished' in texts or 'queue completed' in texts) and target.exists()
+              retry(finished,180,'No completed state in the HandBrake window')
+              elapsed=round(time.monotonic()-start,1)
+              screenshot('03-completed.png')
+              assert hashlib.sha256(source.read_bytes()).hexdigest()==before_hash,'Source changed'
+              def media(p):
+                  s=subprocess.run([ffmpeg,'-hide_banner','-i',str(p)],capture_output=True,text=True,timeout=20).stderr
+                  duration=re.search(r'Duration:\s*(\d+:\d+:\d+\.\d+)',s)
+                  video=re.search(r'Video:.*?\b(\d{3,4}x\d{3,4})\b[^\n]*?\b(\d+(?:\.\d+)?) fps',s)
+                  assert duration and video,'Output metadata not decoded'
+                  return {'file':p.name,'bytes':p.stat().st_size,'duration':duration[1],'dimensions':video[1],'fps':float(video[2])}
+              b,a=media(source),media(target)
+              assert b['duration']==a['duration']=='00:01:00.00' and b['dimensions']==a['dimensions']=='1920x1080' and b['fps']==a['fps']==30
+              assert 0<a['bytes']<b['bytes']
+              result={'platform':'Windows GitHub runner','HandBrake':'1.11.2 x64 portable GUI','preset':'Fast 1080p30','generated_clip':True,'before':b,'after':a,'reduction_percent':round(100*(1-a['bytes']/b['bytes']),2),'seconds_until_completed':elapsed,'original_sha256_unchanged':True}
+              (proof/'measurement.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
+              print(json.dumps(result))
+          finally:
+              proc.terminate()
+          '@ | Set-Content -Encoding utf8 proof.py
+          python proof.py
+          if ($LASTEXITCODE -ne 0) { throw 'Windows GUI verification did not pass' }
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: handbrake-windows-synthetic-proof
+          path: C:/AwadLab/HandBrake/proof/
+          if-no-files-found: error
+          retention-days: 1
