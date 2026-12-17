@@ -1,0 +1,88 @@
+name: LibreOffice Writer formatting marks Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/writer-marks.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install verified LibreOffice and test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --retry 2 --max-time 200 --output libreoffice.msi 'https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi'
+          if ($LASTEXITCODE -ne 0) { throw 'LibreOffice download failed' }
+          if ((Get-FileHash libreoffice.msi -Algorithm SHA256).Hash -ne '0e6918c273eabbdbbd800ee0dacbbf130a14c13c2e4cec861b06dd59e015bf94') { throw 'Installer digest mismatch' }
+          $msi = Join-Path $PWD 'libreoffice.msi'
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($p.ExitCode -notin (0,3010)) { throw "Install failed: $($p.ExitCode)" }
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation dependencies failed' }
+      - name: Capture paragraph and line break marks in Writer
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          import ctypes,hashlib,json,subprocess,time,traceback,zipfile
+          import xml.etree.ElementTree as ET
+          from PIL import ImageGrab,ImageChops
+          from pywinauto import Desktop,keyboard,mouse
+          ctypes.windll.user32.SetProcessDPIAware()
+          out=Path('proof');out.mkdir()
+          def capture(w,name):
+              r=w.rectangle();im=ImageGrab.grab((r.left,r.top,r.right,r.bottom));im.save(out/name);return im
+          def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          t='urn:oasis:names:tc:opendocument:xmlns:text:1.0';o='urn:oasis:names:tc:opendocument:xmlns:office:1.0';s='urn:oasis:names:tc:opendocument:xmlns:style:1.0';fo='urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0'
+          mime='application/vnd.oasis.opendocument.text'; ns=f'xmlns:office="{o}" xmlns:text="{t}" xmlns:style="{s}" xmlns:fo="{fo}" office:version="1.2"'
+          p=Path('Formatting Demo.odt').resolve()
+          content=f'<?xml version="1.0"?><office:document-content {ns}><office:body><office:text><text:p/></office:text></office:body></office:document-content>'
+          styles=f'<?xml version="1.0"?><office:document-styles {ns}><office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.15in"/><style:text-properties fo:font-size="22pt"/></style:default-style></office:styles></office:document-styles>'
+          manifest='urn:oasis:names:tc:opendocument:xmlns:manifest:1.0'
+          with zipfile.ZipFile(p,'w') as z:
+              z.writestr('mimetype',mime);z.writestr('content.xml',content);z.writestr('styles.xml',styles)
+              z.writestr('META-INF/manifest.xml',f'<manifest:manifest xmlns:manifest="{manifest}" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="{mime}"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>')
+          try:
+              exe=Path(r'C:\Program Files\LibreOffice\program\soffice.exe');assert exe.exists()
+              profile=(Path.cwd()/'profile').as_uri()
+              subprocess.Popen([str(exe),f'-env:UserInstallation={profile}','--norestore','--nologo',str(p)])
+              main=Desktop(backend='win32').window(title_re='.*Formatting Demo.*LibreOffice Writer.*');main.wait('visible enabled',timeout=70);main.set_focus()
+              sc=ImageGrab.grab();main.move_window(x=16,y=16,width=min(sc.width-32,850),height=min(sc.height-46,670),repaint=True)
+              time.sleep(1.2)
+              keyboard.send_keys('Project{SPACE}summary+{ENTER}Second{SPACE}line{SPACE}same{SPACE}paragraph{ENTER}Next{SPACE}paragraph',pause=.055,with_spaces=True)
+              keyboard.send_keys('^s');time.sleep(1.1)
+              with zipfile.ZipFile(p) as z:root=ET.fromstring(z.read('content.xml'))
+              ps=root.findall(f'.//{{{o}}}text/{{{t}}}p'); assert len(ps)==2,len(ps)
+              lb=ps[0].find(f'.//{{{t}}}line-break');assert lb is not None
+              assert list(ps[0].itertext())==['Project summary','Second line same paragraph'],list(ps[0].itertext())
+              assert ''.join(ps[1].itertext())=='Next paragraph'
+              assert not ps[1].findall(f'.//{{{t}}}line-break')
+              original=digest(p)
+              mouse.move(coords=(2,2));time.sleep(.8);before=capture(main,'01-marks-off.png')
+              keyboard.send_keys('^{F10}');time.sleep(.8);on=capture(main,'02-marks-on.png')
+              keyboard.send_keys('^{F10}');time.sleep(.8);after=capture(main,'03-marks-off-again.png')
+              def changed(a,b):
+                  # Exclude the toolbar and status bar.
+                  w,h=a.size;d=ImageChops.difference(a.crop((30,135,w-38,h-40)).convert('RGB'),b.crop((30,135,w-38,h-40)).convert('RGB'))
+                  return sum(max(x)>24 for x in d.getdata())
+              on_diff=changed(before,on);off_diff=changed(before,after);assert on_diff>60 and on_diff>off_diff+40,(on_diff,off_diff)
+              assert digest(p)==original
+              (out/'proof.json').write_text(json.dumps({'program':'LibreOffice Writer 26.8.3 x64 on Windows','typed_with_gui':True,'input':['Project summary','Shift+Enter','Second line same paragraph','Enter','Next paragraph'],'paragraphs_in_saved_odt':len(ps),'explicit_line_break_only_in_first':True,'formatting_marks_toggle':['off','on','off'],'changed_pixels_on':on_diff,'changed_pixels_off':off_diff,'document_sha256_before_and_after':original},indent=2),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          '@ | Set-Content -Path writer-proof.py -Encoding utf8
+          python writer-proof.py
+          if ($LASTEXITCODE -ne 0) { throw 'Writer proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: writer-marks-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
