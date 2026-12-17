@@ -33,7 +33,7 @@ jobs:
           import ctypes,json,subprocess,time,traceback
           from PIL import ImageGrab
           from openpyxl import Workbook
-          from pywinauto import Desktop, keyboard, clipboard
+          from pywinauto import Desktop, keyboard, clipboard, mouse
           ctypes.windll.user32.SetProcessDPIAware()
           out=Path('proof');out.mkdir()
           original=[['Code','Product','Shelf'],['P101','Tea','A'],['P101','Tea','A'],['P102','Rice','B'],['P101','Tea','C'],['P102','Rice','B'],['P103','Honey','D']]
@@ -80,7 +80,7 @@ jobs:
               assert remove.is_selected()
               assert dlg.child_window(title='Rows',control_type='RadioButton').wrapper_object().is_selected()
               assert dlg.child_window(title='All',control_type='CheckBox').wrapper_object().get_toggle_state()==1
-              time.sleep(.4)
+              mouse.move(coords=(2,2));time.sleep(1.1)
               capture(dlg,'02-dialog.png')
               dlg.child_window(title='OK',control_type='Button').click_input();time.sleep(.9)
               keyboard.send_keys('^{HOME}');time.sleep(.3);capture(main,'03-after.png')
