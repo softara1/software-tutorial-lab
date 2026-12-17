@@ -1,0 +1,114 @@
+name: PDF Arranger rotates just the selected PDF page on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/pdfarranger-rotate-one-page.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download official Windows portable package and verify it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 150 --output pdfapp.zip 'https://github.com/pdfarranger/pdfarranger/releases/download/1.14.0/pdfarranger-1.14.0-windows-portable.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'PDF Arranger download failed' }
+          if ((Get-FileHash pdfapp.zip -Algorithm SHA256).Hash -ne '71bb8c7d3e9bd1713424ec546681f4cf4d50961020607e1c154ade67ea532615') { throw 'PDF Arranger digest mismatch' }
+          Expand-Archive -Path pdfapp.zip -DestinationPath pdfapp
+          python -m pip install --disable-pip-version-check pywinauto Pillow pypdf reportlab
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture package installation failed' }
+      - name: Rotate the middle page using Windows UI and verify the saved result
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop, Application, keyboard, mouse
+          from pypdf import PdfReader, PdfWriter
+          from reportlab.pdfgen.canvas import Canvas
+          import hashlib,json,time,traceback,ctypes
+          ctypes.windll.user32.SetProcessDPIAware()
+          out=Path('proof');out.mkdir()
+          before=Path('Orders-scanned.pdf').resolve(); after=before.with_name('Orders-upright.pdf')
+          words=('01  PICK LIST','02  PACKING SLIP','03  DELIVERY NOTE')
+          colors=((212,232,255),(255,213,140),(201,247,221))
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          def make_fixture():
+              c=Canvas('synthetic-base.pdf',pagesize=(420,600))
+              for idx,(word,color) in enumerate(zip(words,colors)):
+                  c.setFillColorRGB(*(x/255 for x in color));c.rect(18,18,384,564,stroke=0,fill=1)
+                  c.setFillColorRGB(.07,.14,.22);c.setFont('Helvetica-Bold',33)
+                  c.drawCentredString(210,490,word)
+                  c.setFont('Helvetica',28);c.drawCentredString(210,401,'Inventory sample')
+                  c.setFont('Helvetica',26)
+                  for j,line in enumerate(('Apples       4','Coffee       2','Dates        3')):c.drawString(76,315-57*j,line)
+                  c.showPage()
+              c.save(); src=PdfReader('synthetic-base.pdf'); w=PdfWriter()
+              for i,page in enumerate(src.pages):w.add_page(page.rotate(270) if i==1 else page)
+              w.write(before)
+          def check(p):
+              r=PdfReader(p);return [int(x.rotation)%360 for x in r.pages],[x.extract_text().splitlines()[0] for x in r.pages]
+          def until(f,sec=14):
+              end=time.monotonic()+sec
+              while time.monotonic()<end:
+                  v=f()
+                  if v:return v
+                  time.sleep(.25)
+              raise AssertionError('Expected visible state not found')
+          try:
+              make_fixture(); original=sha(before); assert check(before)==([0,270,0],list(words)),check(before)
+              exe=next(Path('pdfapp').rglob('pdfarranger.exe')).resolve()
+              Application(backend='win32').start(f'"{exe}" "{before}"',timeout=30)
+              desk=Desktop(backend='win32')
+              win=until(lambda:next((w for w in desk.windows() if before.name in w.window_text() and w.is_visible()),None),36)
+              win.set_focus(); screen=ImageGrab.grab();win.move_window(x=24,y=36,width=min(940,screen.width-50),height=min(660,screen.height-70),repaint=True)
+              def grab():
+                  r=win.rectangle();return r,ImageGrab.grab((r.left,r.top,r.right,r.bottom)).convert('RGB')
+              def capture(name):
+                  r,i=grab();i.save(out/name);return i
+              def bbox(i,color):
+                  px=i.load(); found=[(x,y) for y in range(85,i.height-14,3) for x in range(8,i.width-8,3) if max(abs(a-b) for a,b in zip(px[x,y],color))<=5]
+                  if len(found)<90:return None
+                  xs,ys=zip(*found); return min(xs),min(ys),max(xs),max(ys)
+              def ready(upright=False):
+                  r,i=grab(); box=[bbox(i,c) for c in colors]
+                  if not all(box): return None
+                  a,b,c,d=box[1];return (r,i,box) if (d-b>c-a)==upright else None
+              try: r,i,box=until(ready,18)
+              except AssertionError:
+                  keyboard.send_keys('^-');time.sleep(.6);keyboard.send_keys('^-');r,i,box=until(ready,10)
+              assert all(x[2]-x[0]>35 and x[3]-x[1]>35 for x in box),box
+              a,b,c,d=box[1];mouse.click(coords=(r.left+(a+c)//2,r.top+(b+d)//2));time.sleep(.5)
+              capture('01-middle-selected.png')
+              keyboard.send_keys('^{RIGHT}')
+              r,i,box2=until(lambda:ready(True),12);i.save(out/'02-middle-upright.png')
+              keyboard.send_keys('^+s');time.sleep(1.1)
+              diag=until(lambda:next((w for w in desk.windows() if w.is_visible() and 'save' in w.window_text().lower() and w.handle!=win.handle and w.process_id()==win.process_id()),None),10)
+              rr=diag.rectangle();ImageGrab.grab((rr.left,rr.top,rr.right,rr.bottom)).save(out/'03-save-dialog.png')
+              keyboard.send_keys('^a'+after.name+'{ENTER}',with_spaces=True,pause=.04)
+              until(lambda:after.exists() and after.stat().st_size>1000,12);time.sleep(.8)
+              assert check(after)==([0,0,0],list(words)),check(after)
+              assert sha(before)==original
+              capture('04-saved.png')
+              (out/'verified.json').write_text(json.dumps({'app':'PDF Arranger 1.14.0 Windows portable','before_rotation':[0,270,0],'after_rotation':[0,0,0],'page_order':list(words),'original_unchanged':True,'saved_filename':after.name,'before_boxes':box,'after_boxes':box2},indent=2),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+              try: ImageGrab.grab().save(out/'99-error-screen.png')
+              except Exception: pass
+              raise
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'PDF Arranger Windows check failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdfarranger-rotate-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
