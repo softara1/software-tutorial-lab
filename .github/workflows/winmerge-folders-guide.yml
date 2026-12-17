@@ -1,4 +1,4 @@
-name: WinMerge two-folder comparison in Windows, no file changes
+name: Run 2 of WinMerge two-folder comparison in Windows, no file changes
 on:
   workflow_dispatch:
   push:
@@ -31,10 +31,10 @@ jobs:
           from pywinauto import Desktop
           import ctypes,hashlib,json,pyautogui as ui,pygetwindow as gw,subprocess,time,traceback
           ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.18
-          root=Path.cwd();out=root/'proof';out.mkdir();d=Desktop(backend='win32');a=root/'Demo'/'Before';b=root/'Demo'/'After';names=['budget.txt','shared.txt','new-note.txt']
+          root=Path.cwd();out=root/'proof';out.mkdir();d=Desktop(backend='win32');demo=Path(r'C:\WM-Demo');a=demo/'Before';b=demo/'After';names=['budget.txt','shared.txt','new-note.txt']
           a.mkdir(parents=True);b.mkdir(parents=True)
           for p,t in [(a/names[0],'Budget total: 120\n'),(b/names[0],'Budget total: 240\n'),(a/names[1],'Shared copy\n'),(b/names[1],'Shared copy\n'),(b/names[2],'New note\n')]:p.write_text(t,encoding='ascii')
-          def files():return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for folder in [a,b] for p in folder.iterdir()}
+          def files():return {str(p.relative_to(demo)):hashlib.sha256(p.read_bytes()).hexdigest() for folder in [a,b] for p in folder.iterdir()}
           def wait(fn,t=14):
               end=time.monotonic()+t
               while time.monotonic()<end:
@@ -69,13 +69,12 @@ jobs:
               exe=next(Path('winmerge').rglob('WinMergeU.exe')).resolve();p=subprocess.Popen([str(exe)],cwd=str(exe.parent));w=wait(win,25)
               w.moveTo(20,20);sw,sh=ui.size();w.resizeTo(min(1050,sw-40),min(650,sh-55));w.activate();time.sleep(1)
               ui.hotkey('ctrl','o');time.sleep(1);w=win();shot(w,'00-open');dump(w,'00-open')
-              inputs=wait(lambda:edits(win()) if len(edits(win()))>=2 else None);paste(inputs[0],a);paste(inputs[1],b)
-              assert inputs[0].window_text()==str(a) and inputs[1].window_text()==str(b)
+              inputs=wait(lambda:edits(win()) if len(edits(win()))>=2 else None);p1=str(a)+'\\';p2=str(b)+'\\';paste(inputs[0],p1);paste(inputs[1],p2);ui.press('tab');time.sleep(1)
+              assert inputs[0].window_text()==p1 and inputs[1].window_text()==p2
               shot(win(),'01-paths');dump(win(),'01-paths');wait(lambda:matching(win(),'Compare')).click_input()
               w=wait(lambda:win() if rows(win()) else None,20);before=rows(w);assert all(any(n in row for row in before) for n in names),before
               shot(w,'02-all');dump(w,'02-all')
-              ui.hotkey('alt','v');time.sleep(.45);shot(w,'03-view');ui.press('esc')
-              wrap(w).menu_select('View->Show Identical Items');time.sleep(.55)
+              ui.hotkey('alt','v');time.sleep(.45);shot(w,'03-view');ui.press('enter');time.sleep(.75)
               after=rows(w);assert len(after)==2 and not any(names[1] in r for r in after),after
               assert all(any(n in row for row in after) for n in [names[0],names[2]]),after
               assert any('different' in ' '.join(row).lower() for row in after if names[0] in row),after
