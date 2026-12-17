@@ -79,11 +79,14 @@ jobs:
               dialog=d.window(handle=u.GetForegroundWindow());assert dialog.handle!=w.handle,(dialog.window_text(),dialog.class_name())
               e=dialog.child_window(class_name='Edit');e.wait('visible',timeout=5);e.set_edit_text('Workshop checklist');time.sleep(.3);snap(w,'02-name-favorite.png');snap(dialog,'02-name-dialog.png');keyboard.send_keys('{ENTER}');time.sleep(.65)
               choose_page(w,5);snap(w,'03-page-five.png')
-              mainmenu=u.GetMenu(w.handle)
-              if not mainmenu:
-                  keyboard.send_keys('{F9}');time.sleep(.35);mainmenu=u.GetMenu(w.handle)
-              assert mainmenu,'No menubar after F9'; i=next(i for i,z in enumerate(labels(mainmenu)) if 'favorites' in z.replace('&','').lower()); sm=u.GetSubMenu(mainmenu,i)
-              mouse.click(coords=menupt(mainmenu,i,w.handle));time.sleep(.55)
+              u.SendMessageW.restype=c.c_ssize_t;u.SendMessageW.argtypes=[wintypes.HWND,wintypes.UINT,c.c_size_t,c.c_ssize_t]
+              def popmenus():
+                  return [u.SendMessageW(x.handle,0x01E1,0,0) for x in d.windows(class_name='#32768') if x.is_visible()]
+              r=w.rectangle();mouse.click(coords=(r.left+44,r.top+26));time.sleep(.4)
+              ms=popmenus();(out/'top-menu.json').write_text(json.dumps([labels(m) for m in ms if m]),encoding='utf-8')
+              mainmenu=next(m for m in ms if m and any('favorites' in z.replace('&','').lower() for z in labels(m)))
+              i=next(i for i,z in enumerate(labels(mainmenu)) if 'favorites' in z.replace('&','').lower());sm=u.GetSubMenu(mainmenu,i); assert sm
+              mouse.move(coords=menupt(mainmenu,i));time.sleep(.8)
               lm=labels(sm);(out/'favorites-menu.json').write_text(json.dumps(lm),encoding='utf-8');snap(w,'04-favorites-menu.png')
               si=next(i for i,z in enumerate(lm) if 'show favorites' in z.replace('&','').lower()); mouse.click(coords=menupt(sm,si));time.sleep(.65)
               tree=next(x for x in w.descendants(class_name='SysTreeView32') if x.is_visible()); items=tree.roots(); evidence=[]
