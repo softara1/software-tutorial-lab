@@ -1,0 +1,115 @@
+name: VLC audio delay direction and reset on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/vlc-audio-sync.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pin the official portable VLC package
+        shell: pwsh
+        run: |
+          curl.exe --fail --location --silent --show-error --max-time 100 --output vlc.zip 'https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'VideoLAN ZIP download failed' }
+          if ((Get-FileHash vlc.zip -Algorithm SHA256).Hash -ne 'fcf30850371ad10c9373cc4f0f4501e7dee49e3e9ae9f20c72fb2661a1ca6323') { throw 'VideoLAN ZIP hash mismatch' }
+          Expand-Archive vlc.zip -DestinationPath vlc
+          python -m pip install --disable-pip-version-check pywinauto Pillow imageio-ffmpeg pyautogui pygetwindow
+          if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
+      - name: Check J, K, and manual reset in the real VLC window
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from ctypes import wintypes
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab
+          from pywinauto import Desktop
+          import pyautogui as ui,pygetwindow as gw,imageio_ffmpeg
+          import array,ctypes,hashlib,json,math,re,subprocess,time,traceback,wave
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.11
+          out=Path('proof');out.mkdir();root=Path.cwd();d=Desktop(backend='uia');u=ctypes.windll.user32
+          ff=imageio_ffmpeg.get_ffmpeg_exe();r=48000;duration=72
+          def shot(w,n):
+              rr=wintypes.RECT(); ok=ctypes.windll.dwmapi.DwmGetWindowAttribute(w._hWnd,9,ctypes.byref(rr),ctypes.sizeof(rr))
+              box=(w.left,w.top,w.right,w.bottom) if ok else (rr.left,rr.top,rr.right,rr.bottom)
+              ImageGrab.grab(box).save(out/(n+'.png'));return box
+          def font(size,b=False):return ImageFont.truetype(r'C:\Windows\Fonts\arial'+('bd' if b else '')+'.ttf',size)
+          def sample():
+              for i in range(20):
+                  im=Image.new('RGB',(700,394),'#19366e');d=ImageDraw.Draw(im)
+                  d.text((350,85),'AUDIO SYNC TEST',font=font(44,True),anchor='mm',fill='white')
+                  d.rounded_rectangle((135,140,565,275),18,fill='#32937b' if i==0 else '#275392',outline='#c6e0ff',width=3)
+                  d.text((350,207),'FLASH' if i==0 else 'WAIT FOR FLASH',font=font(32,True),anchor='mm',fill='white')
+                  d.text((350,319),'Synthetic flash + beep 300 ms late',font=font(22),anchor='mm',fill='#dceaff');im.save(root/f'card-{i:02d}.png')
+              with wave.open('beep.wav','wb') as w:
+                  w.setnchannels(1);w.setsampwidth(2);w.setframerate(r)
+                  tone=array.array('h',[0]*(2*r))
+                  n=round(.1*r)
+                  for i in range(n):tone[round(.3*r)+i]=int(9000*math.sin(2*math.pi*660*i/r)*min(i/110,(n-i)/110,1))
+                  w.writeframes(tone.tobytes()*int(duration/2))
+              movie=root/'audio-sync-demo.mp4'
+              subprocess.run([ff,'-nostdin','-loglevel','error','-y','-stream_loop','-1','-framerate','10','-i','card-%02d.png','-i','beep.wav','-t',str(duration),'-c:v','libx264','-pix_fmt','yuv420p','-preset','ultrafast','-c:a','aac',str(movie)],check=True)
+              pcm=subprocess.check_output([ff,'-nostdin','-loglevel','error','-i',str(movie),'-t','1','-map','0:a:0','-f','s16le','-']);a=array.array('h');a.frombytes(pcm);onset=next(i for i,v in enumerate(a) if abs(v)>2000)/r
+              assert .28<onset<.32,onset
+              return movie,onset
+          def window(needle,sec=8):
+              t=time.monotonic()+sec
+              while time.monotonic()<t:
+                  w=next((x for x in gw.getAllWindows() if needle.lower() in x.title.lower() and x.visible),None)
+                  if w:return w
+                  time.sleep(.15)
+              raise RuntimeError(('Window not visible',needle,[x.title for x in gw.getAllWindows() if x.title]))
+          def info(w):
+              s=d.window(handle=w._hWnd);rs=[]
+              for e in s.descendants():
+                  if not e.is_visible():continue
+                  try:v=e.iface_value.CurrentValue
+                  except Exception:v=''
+                  rr=e.rectangle();rs.append({'name':e.element_info.name,'type':e.element_info.control_type,'value':v,'box':[rr.left-w.left,rr.top-w.top,rr.right-w.left,rr.bottom-w.top]})
+              return rs
+          def dialog(main,seq,menu=False):
+              main.activate();ui.hotkey('alt','t');time.sleep(.3)
+              if menu:shot(main,'01-tools-menu')
+              ui.press('t');w=window('Adjustments and Effects');time.sleep(.5);shot(w,seq);vals=info(w);(out/(seq+'.json')).write_text(json.dumps(vals,ensure_ascii=False),encoding='utf-8');return w,vals
+          def verify(vals,num,label=None):
+              assert any(abs(float(m.group())-num)<.001 for q in vals for v in (q['value'],q['name']) if isinstance(v,str) and (m:=re.match(r'^[-+]?\d+(?:\.\d+)?(?=\s*s\b)',v.strip()))), (num,vals)
+              if label:assert any(label in row['name'] for row in vals),(label,vals)
+          def close(w):
+              tw=d.window(handle=w._hWnd); b=tw.child_window(title='Close',control_type='Button');
+              try:b.click_input()
+              except Exception:w.close()
+              time.sleep(.35)
+          try:
+              movie,onset=sample();src=hashlib.sha256(movie.read_bytes()).hexdigest();exe=next(Path('vlc').rglob('vlc.exe')).resolve()
+              process=subprocess.Popen([str(exe),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance',str(movie)])
+              w=window('audio-sync-demo.mp4');sw,sh=ui.size();w.moveTo(40,36);w.resizeTo(min(800,sw-80),min(575,sh-90));w.activate();time.sleep(1.35)
+              shot(w,'00-test-video')
+              p,zero=dialog(w,'02-zero',True);close(p)
+              w.activate();ui.press('j',presses=6,interval=.12);time.sleep(.12);shot(w,'03-key-j');p,neg=dialog(w,'04-minus-300');close(p)
+              w.activate();ui.press('k',presses=12,interval=.12);time.sleep(.12);shot(w,'05-key-k');p,pos=dialog(w,'06-plus-300')
+              verify(zero,0);verify(neg,-.3,'Hastened');verify(pos,.3,'Delayed')
+              sp=next(x for x in pos if x['type']=='Edit' and isinstance(x['value'],str) and x['value'].startswith('0.300'))
+              a,b,c,e=sp['box'];ui.click(p.left+(a+c)//2,p.top+(b+e)//2);ui.hotkey('ctrl','a');ui.write('0.000');ui.press('enter');time.sleep(.5)
+              reset=info(p);shot(p,'07-reset');(out/'07-reset.json').write_text(json.dumps(reset,ensure_ascii=False),encoding='utf-8');verify(reset,0)
+              assert hashlib.sha256(movie.read_bytes()).hexdigest()==src
+              (out/'proof.json').write_text(json.dumps({'source':'VideoLAN VLC 3.0.24 x64 on Windows','sample':'audio-sync-demo.mp4 10 fps, flash at 0 ms in each 2 s interval','measured_first_encoded_tone_onset_ms':round(onset*1e3,2),'initial_seconds':0,'six_J_seconds':-.3,'twelve_K_after_six_J_seconds':.3,'after_manual_reset_seconds':0,'input_file_sha256_unchanged':True,'sha256':src},indent=2),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          finally:
+              if 'process' in locals() and process.poll() is None:process.terminate()
+          '@ | Set-Content -Encoding utf8 exercise.py
+          python -u exercise.py
+          if ($LASTEXITCODE -ne 0) { throw 'VLC audio sync proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlc-audio-sync-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
