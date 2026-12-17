@@ -119,28 +119,20 @@ jobs:
           (out/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
           combo=None
           for c in dlg.descendants(class_name='ComboBox'):
-              try:
-                  if 'efu' in c.window_text().lower() or 'csv' in c.window_text().lower():
-                      combo=c; break
-              except Exception: pass
-          if combo is not None:
-              ok=False
-              for label in ('CSV Files (*.csv)','CSV (*.csv)','CSV'):
-                  try:
-                      combo.select(label); ok=True; break
-                  except Exception: pass
-              if not ok:
-                  try: combo.select(2); ok=True
-                  except Exception: pass
-              assert ok,'could not switch export format to CSV'
-              time.sleep(.5)
-              assert 'csv' in combo.window_text().lower(),'format combo still reads '+combo.window_text()
-          else:
-              for c in dlg.descendants():
-                  try:
-                      if c.friendly_class_name() in ('RadioButton','CheckBox') and 'csv' in c.window_text().lower():
-                          c.click_input(); break
-                  except Exception: pass
+              try: tx=c.window_text().lower()
+              except Exception: tx=''
+              if 'efu' in tx or 'csv' in tx:
+                  combo=c; break
+          assert combo is not None,'export type combo not found'
+          try: items=list(combo.item_texts())
+          except Exception as e: items=['ERR:'+str(e)]
+          (out/'combo-items.json').write_text(json.dumps(items,indent=2,ensure_ascii=False),encoding='utf-8')
+          target=next((t for t in items if 'csv' in t.lower()), None)
+          assert target,'no CSV item in '+repr(items)
+          combo.select(target)
+          time.sleep(.6)
+          shown=combo.window_text()
+          assert 'csv' in shown.lower(),'combo reads '+shown
           fedit=None
           for c in dlg.descendants(class_name='Edit'):
               fedit=c; break
