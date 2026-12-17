@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\a\software-tutorial-lab\software-tutorial-lab\run_capture.py", line 3, in <module>
+    runpy.run_path('capture.py', run_name='__main__')
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "capture.py", line 86, in <module>
+    assert found==['invoices-2026.txt','notes.txt'],found
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []
