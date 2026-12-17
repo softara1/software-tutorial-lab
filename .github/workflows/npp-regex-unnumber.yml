@@ -1,4 +1,4 @@
-name: Notepad++ remove copied list numbering with a regular expression
+name: Notepad++ horizontal-whitespace regex keeps line breaks on empty numbered lines
 on:
   workflow_dispatch:
   push:
@@ -23,21 +23,21 @@ jobs:
           Expand-Archive -Path npp.zip -DestinationPath npp
           python -m pip install --disable-pip-version-check pywinauto Pillow
           if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
-      - name: Strip leading numbering with one regex Replace All
+      - name: Compare greedy whitespace vs horizontal-only matcher on edge lines
         shell: pwsh
         run: |
           @'
           from pathlib import Path
           from PIL import ImageGrab
           from pywinauto import Application, keyboard, clipboard
-          import json,time,traceback
+          import json,time,traceback,subprocess
           import ctypes
           ctypes.windll.user32.SetProcessDPIAware()
           out=Path('proof');out.mkdir()
+          before=['1. حليب','2. خبز','3.','','4. ','10) تمر','11) عصير','ملاحظة: السوق قريب']
+          expected=['حليب','خبز','','','','تمر','عصير','ملاحظة: السوق قريب']
+          fixed=r'^\d+[.)]\h*'
           try:
-              before=['1. حليب','2. خبز','3. بيض','10) تمر','11) عصير','ملاحظة: السوق قريب']
-              expected=['حليب','خبز','بيض','تمر','عصير','ملاحظة: السوق قريب']
-              pattern=r'^\d+[.)]\s*'
               p=Path('Shopping-list.txt').resolve();p.write_bytes(('\r\n'.join(before)+'\r\n').encode('utf-8'))
               exe=next(Path('npp').rglob('notepad++.exe')).resolve()
               app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
@@ -48,31 +48,32 @@ jobs:
                   r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
               def copied():
                   keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
+              def clip(t):
+                  subprocess.run(['clip'],input=t.encode('utf-16-le'),check=True)
               assert copied()==before
               shot('01-before.png')
               main.menu_item('Search->Replace...').click_input();time.sleep(1.4)
               dlg=app.window(title_re='.*Replace.*');dlg.wait('visible enabled',timeout=12)
-              import subprocess
-              subprocess.run(['clip'],input=pattern.encode('utf-16-le'),check=True)
-              keyboard.send_keys('^v');time.sleep(.5)
-              dr=dlg.rectangle()
-              ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
-              (out/'controls.txt').write_text('\n'.join(x.friendly_class_name()+' | '+x.window_text() for x in dlg.descendants()),encoding='utf-8')
-              dlg.child_window(title_re='.*gular expression.*',class_name='Button').click_input();time.sleep(.4)
+              clip(fixed);keyboard.send_keys('^v');time.sleep(.5)
+              dlg.child_window(title_re='.*gular expression.*',class_name='Button').click_input();time.sleep(.5)
+              wrap=dlg.child_window(title_re='.*ra.p around.*',class_name='Button')
+              insel=dlg.child_window(title_re='.*n select&ion.*|.*n selection.*',class_name='Button')
+              scope={'wrap_around_checked':bool(wrap.get_toggle_state()),'in_selection_checked':bool(insel.get_toggle_state())}
+              assert scope['wrap_around_checked'] and not scope['in_selection_checked'],scope
+              dr=dlg.rectangle();ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
               dlg.child_window(title_re='^Replace .All$',class_name='Button').click_input();time.sleep(1.0)
               keyboard.send_keys('{ESC}');time.sleep(.6)
               shot('03-after.png')
               after=copied();assert after==expected,(expected,after)
-              (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':pattern,'before':before,'after':after,'unnumbered_line_kept':True},ensure_ascii=False),encoding='utf-8')
+              (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':fixed,'before':before,'after':after,'empty_numbered_lines_kept_their_breaks':True,'blank_crlf_separator_kept':True,'unnumbered_note_kept':True,'scope':scope},ensure_ascii=False),encoding='utf-8')
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
-              try:
-                  ImageGrab.grab().save(out/'99-error-screen.png')
+              try:ImageGrab.grab().save(out/'99-error-screen.png')
               except Exception:pass
               raise
           '@ | Set-Content -Path action.py -Encoding utf8
           python action.py
-          if ($LASTEXITCODE -ne 0) { throw 'Regex unnumber verification failed' }
+          if ($LASTEXITCODE -ne 0) { throw 'Horizontal-matcher verification failed' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
