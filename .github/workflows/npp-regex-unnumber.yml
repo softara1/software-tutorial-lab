@@ -67,6 +67,30 @@ jobs:
               shot('03-after.png')
               after=copied();assert after==expected,(expected,after)
               (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':fixed,'before':before,'after':after,'empty_numbered_lines_kept_their_breaks':True,'blank_crlf_separator_kept':True,'unnumbered_note_kept':True,'scope':scope},ensure_ascii=False),encoding='utf-8')
+              def trial(lines,pattern,filename):
+                  sample=Path(filename).resolve()
+                  sample.write_bytes(('\r\n'.join(lines)+'\r\n').encode('utf-8'))
+                  keyboard.send_keys('^o');time.sleep(.5)
+                  op=app.window(title_re='^Open$');op.wait('visible',timeout=8)
+                  clip(str(sample));keyboard.send_keys('^v{ENTER}');time.sleep(.6)
+                  assert copied()==lines
+                  main.menu_item('Search->Replace...').click_input();time.sleep(.6)
+                  d=app.window(title_re='^Replace$');d.wait('visible',timeout=8)
+                  edit=next(c for c in d.descendants() if c.class_name()=='Edit' and c.is_visible())
+                  edit.click_input();keyboard.send_keys('^a');clip(pattern);keyboard.send_keys('^v');time.sleep(.3)
+                  assert edit.window_text()==pattern
+                  d.child_window(title_re='.*gular expression.*',class_name='Button').click_input()
+                  d.child_window(title_re='^Replace .All$',class_name='Button').click_input();time.sleep(.4)
+                  keyboard.send_keys('{ESC}');time.sleep(.4)
+                  result=copied();keyboard.send_keys('^s');time.sleep(.4)
+                  return {'lines':result,'crlf':sample.read_bytes().count(b'\r\n')}
+              old=trial(before,r'^\d+[.)]\s*','Old-Edge.txt')
+              dashlines=['1- one','2-','','3- ','4) four','5. five','Note']
+              dash=trial(dashlines,r'^\d+[.)\-]\h*','Dash-Edge.txt')
+              (out/'edge-matrix.json').write_text(json.dumps({'old':old,'dash':dash,'dash_source':dashlines},ensure_ascii=False),encoding='utf-8')
+              assert old['crlf']<len(before),old
+              assert dash=={'lines':['one','','','','four','five','Note'],'crlf':len(dashlines)},dash
+
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
               try:ImageGrab.grab().save(out/'99-error-screen.png')
