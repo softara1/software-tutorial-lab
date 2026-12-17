@@ -52,7 +52,18 @@ jobs:
               first=ua.window(title_re='.*Choose language.*')
               if first.exists(timeout=9):
                   first.child_window(title='OK',control_type='Button').click_input();time.sleep(1)
-              main=dw.window(title_re='.*Greenshot.*[Ee]ditor.*|.*Sample-order.*Greenshot.*');main.wait('visible enabled',timeout=25);main.set_focus()
+              main=dw.window(title_re='.*Greenshot.*[Ee]ditor.*|.*Sample-order.*Greenshot.*')
+              if not main.exists(timeout=3):
+                  menus=[w for w in ua.windows() if w.class_name().startswith('WindowsForms10.Window')]
+                  items=[x for w in menus for x in w.descendants() if x.element_info.name=='Open in image editor' and x.is_visible()]
+                  if items:
+                      items[0].click_input()
+                  else:
+                      (out/'opening-menus.json').write_text(json.dumps([(w.window_text(),w.class_name(),details(w)) for w in menus],ensure_ascii=False),encoding='utf-8')
+                      rects=[w.rectangle() for w in dw.windows() if w.class_name().startswith('WindowsForms10.Window.808') and w.is_visible()]
+                      r=next((r for r in rects if 270<=r.width()<=420 and 340<=r.height()<=460),None)
+                      if r: mouse.click(coords=(r.left+100,r.top+103))
+              main.wait('visible enabled',timeout=15);main.set_focus()
               s=ImageGrab.grab();main.move_window(x=18,y=18,width=min(820,s.width-38),height=min(570,s.height-48),repaint=True);time.sleep(1)
               ui=Desktop(backend='uia').window(handle=main.handle)
               shot(main,'01-before.png')
