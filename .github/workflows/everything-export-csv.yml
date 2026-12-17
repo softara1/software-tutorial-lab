@@ -49,6 +49,17 @@ jobs:
           assert exe is not None,'Everything executable missing'
           subprocess.Popen([str(exe)],cwd=str(exe.parent))
           (out/'stage.txt').write_text('launched '+str(exe),encoding='utf-8')
+          time.sleep(15)
+          try:
+              ImageGrab.grab().save(out/'desktop-after-launch.png')
+              D0=Desktop(backend='win32')
+              wins=[]
+              for win in D0.windows(visible_only=True):
+                  try: wins.append([win.class_name(), win.window_text()[:60]])
+                  except Exception: pass
+              (out/'windows.json').write_text(json.dumps(wins,ensure_ascii=False,indent=1),encoding='utf-8')
+          except Exception as e:
+              (out/'diag-error.txt').write_text(repr(e),encoding='utf-8')
           D=Desktop(backend='win32')
           def find_main():
               for win in D.windows(visible_only=True):
