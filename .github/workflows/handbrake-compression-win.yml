@@ -36,6 +36,7 @@ jobs:
           @'
           import hashlib, json, re, subprocess, time
           import ctypes
+          from ctypes import wintypes
           from pathlib import Path
           import imageio_ffmpeg
           import pyautogui as mouse
@@ -72,6 +73,19 @@ jobs:
                       return w
           win=retry(main_win,100,'HandBrake main window missing')
           hwnd=win.handle
+          user32=ctypes.windll.user32
+          work=wintypes.RECT()
+          if not user32.SystemParametersInfoW(0x0030,0,ctypes.byref(work),0):
+              raise RuntimeError('Could not read the primary display work area')
+          user32.ShowWindow(hwnd,9)  # SW_RESTORE before moving a maximized window.
+          x,y=max(0,work.left)+16,max(0,work.top)+16
+          width,height=min(1200,work.right-x-16),min(850,work.bottom-y-16)
+          if width<850 or height<600 or not user32.MoveWindow(hwnd,x,y,width,height,True):
+              raise RuntimeError('Could not position the test window within the primary work area')
+          def fully_onscreen():
+              r=win.rectangle()
+              return x-8<=r.left<r.right<=work.right and y-8<=r.top<r.bottom<=work.bottom
+          retry(fully_onscreen,10,'HandBrake did not stay inside the primary work area')
           win.set_focus()
           def control(ident):
               return next((e for e in win.descendants() if e.element_info.automation_id==ident and e.is_visible() and e.is_enabled()),None)
