@@ -1,0 +1,68 @@
+name: Greenshot opaque rectangle and PNG export on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/greenshot-mask.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify official portable Greenshot
+        shell: pwsh
+        run: |
+          curl.exe --fail --location --silent --show-error --max-time 100 --output gs.zip 'https://github.com/greenshot/greenshot/releases/download/v1.3.328/Greenshot-PORTABLE-1.3.328-RELEASE.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash gs.zip -Algorithm SHA256).Hash -ne 'de221ac76a6bd2586e6c7c770e8827f265390a5eebdb98f3ef7074400b935d02') { throw 'Archive SHA mismatch' }
+          Expand-Archive -Path gs.zip -DestinationPath gs
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation dependencies failed' }
+      - name: Open a synthetic image and capture actual Greenshot controls
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import Image,ImageDraw,ImageFont,ImageGrab
+          from pywinauto import Desktop, keyboard, mouse, clipboard
+          import ctypes,json,subprocess,time,traceback
+          ctypes.windll.user32.SetProcessDPIAware()
+          out=Path('proof');out.mkdir()
+          def shot(w,n):
+              r=w.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/n)
+          def details(w):
+              r=w.rectangle();return [(x.element_info.name,x.element_info.control_type,x.rectangle().left-r.left,x.rectangle().top-r.top,x.rectangle().width(),x.rectangle().height()) for x in w.descendants() if x.element_info.name and x.is_visible()]
+          def clip(t):subprocess.run(['clip.exe'],input=t.encode('utf-16-le'),check=True)
+          try:
+              before=Image.new('RGB',(518,276),'#F5F7FC');d=ImageDraw.Draw(before)
+              d.rounded_rectangle((12,13,505,263),12,fill='white',outline='#C5D0E8',width=2)
+              d.rectangle((22,22,495,67),fill='#1A51A8');f=lambda a:ImageFont.truetype(r'C:\Windows\Fonts\segoeui.ttf',a)
+              d.text((38,30),'Sample order',font=f(24),fill='white')
+              d.text((35,91),'Order ref:  QA-4021',font=f(20),fill='#1A2438')
+              d.text((35,151),'Email:',font=f(20),fill='#1A2438')
+              d.text((115,151),'demo.user@example.invalid',font=f(20),fill='#1A2438')
+              d.text((35,216),'Status: Ready',font=f(20),fill='#1A2438')
+              inp=Path('Sample-order.png').resolve();before.save(inp)
+              exe=next(Path('gs').rglob('Greenshot.exe')).resolve();subprocess.Popen([str(exe),str(inp)],cwd=exe.parent)
+              dw=Desktop(backend='win32');main=dw.window(title_re='.*Greenshot.*[Ee]ditor.*|.*Sample-order.*Greenshot.*');main.wait('visible enabled',timeout=33);main.set_focus()
+              s=ImageGrab.grab();main.move_window(x=18,y=18,width=min(820,s.width-38),height=min(570,s.height-48),repaint=True);time.sleep(1)
+              ui=Desktop(backend='uia').window(handle=main.handle)
+              shot(main,'01-before.png')
+              keyboard.send_keys('r');time.sleep(.6);shot(main,'02-rectangle.png')
+              (out/'controls.json').write_text(json.dumps(details(ui),ensure_ascii=False),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Greenshot proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: greenshot-mask-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
