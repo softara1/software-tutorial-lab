@@ -35,10 +35,12 @@ jobs:
           ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.11
           out=Path('proof');out.mkdir();root=Path.cwd();d=Desktop(backend='uia');u=ctypes.windll.user32
           ff=imageio_ffmpeg.get_ffmpeg_exe();r=48000;duration=72
-          def shot(w,n):
+          def rect(w):
               rr=wintypes.RECT(); ok=ctypes.windll.dwmapi.DwmGetWindowAttribute(w._hWnd,9,ctypes.byref(rr),ctypes.sizeof(rr))
               box=(w.left,w.top,w.right,w.bottom) if ok else (rr.left,rr.top,rr.right,rr.bottom)
-              ImageGrab.grab(box).save(out/(n+'.png'));return box
+              return box
+          def shot(w,n):
+              box=rect(w);ImageGrab.grab(box).save(out/(n+'.png'));return box
           def font(size,b=False):return ImageFont.truetype(r'C:\Windows\Fonts\arial'+('bd' if b else '')+'.ttf',size)
           def sample():
               for i in range(20):
@@ -74,9 +76,14 @@ jobs:
                   rr=e.rectangle();rs.append({'name':e.element_info.name,'type':e.element_info.control_type,'value':v,'box':[rr.left-w.left,rr.top-w.top,rr.right-w.left,rr.bottom-w.top]})
               return rs
           def dialog(main,seq,menu=False):
-              main.activate();ui.hotkey('alt','t');time.sleep(.3)
+              main.activate();x,y,_,_=rect(main);ui.click(x+285,y+41);time.sleep(.45)
               if menu:shot(main,'01-tools-menu')
-              ui.press('t');w=window('Adjustments and Effects');time.sleep(.5);shot(w,seq);vals=info(w);(out/(seq+'.json')).write_text(json.dumps(vals,ensure_ascii=False),encoding='utf-8');return w,vals
+              found=[]
+              for top in d.windows(process=main._hWnd and d.window(handle=main._hWnd).process_id()):
+                  found.extend(e for e in top.descendants() if e.is_visible() and e.element_info.name.replace('&','').strip()=='Track Synchronization')
+              if found:found[0].click_input()
+              else:ui.click(x+342,y+87)
+              w=window('Adjustments and Effects');time.sleep(.5);shot(w,seq);vals=info(w);(out/(seq+'.json')).write_text(json.dumps(vals,ensure_ascii=False),encoding='utf-8');return w,vals
           def verify(vals,num,label=None):
               assert any(abs(float(m.group())-num)<.001 for q in vals for v in (q['value'],q['name']) if isinstance(v,str) and (m:=re.match(r'^[-+]?\d+(?:\.\d+)?(?=\s*s\b)',v.strip()))), (num,vals)
               if label:assert any(label in row['name'] for row in vals),(label,vals)
@@ -88,7 +95,7 @@ jobs:
           try:
               movie,onset=sample();src=hashlib.sha256(movie.read_bytes()).hexdigest();exe=next(Path('vlc').rglob('vlc.exe')).resolve()
               process=subprocess.Popen([str(exe),'--no-qt-privacy-ask','--no-qt-updates-notif','--no-qt-video-autoresize','--no-video-title-show','--no-one-instance',str(movie)])
-              w=window('audio-sync-demo.mp4');sw,sh=ui.size();w.moveTo(40,36);w.resizeTo(min(800,sw-80),min(575,sh-90));w.activate();time.sleep(1.35)
+              w=window('audio-sync-demo.mp4');sw,sh=ui.size();w.moveTo(40,36);w.resizeTo(min(800,sw-80),min(575,sh-90));w.activate();time.sleep(3.3);a,b,c,e=rect(w);ui.click(c-65,e-16);time.sleep(.35)
               shot(w,'00-test-video')
               p,zero=dialog(w,'02-zero',True);close(p)
               w.activate();ui.press('j',presses=6,interval=.12);time.sleep(.12);shot(w,'03-key-j');p,neg=dialog(w,'04-minus-300');close(p)
