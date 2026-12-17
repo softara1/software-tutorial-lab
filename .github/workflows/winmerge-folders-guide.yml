@@ -1,0 +1,96 @@
+name: WinMerge two-folder comparison in Windows, no file changes
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/winmerge-folders-guide.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download and verify official WinMerge binaries
+        shell: pwsh
+        run: |
+          curl.exe -fsSL --max-time 120 -o winmerge.zip 'https://github.com/WinMerge/winmerge/releases/download/v2.16.60.2/winmerge-2.16.60.2-x64-exe.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash winmerge.zip -Algorithm SHA256).Hash -ne 'efffb5e08fa0e4fa8035ea57dac811a2d23927063baa6e63998fa8b621b27934') { throw 'WinMerge package verification failed' }
+          Expand-Archive winmerge.zip -DestinationPath winmerge
+          python -m pip install --disable-pip-version-check pywinauto Pillow pyautogui pygetwindow
+          if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
+      - name: Exercise the GUI on two disposable folders and capture real screenshots
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from ctypes import wintypes
+          from PIL import ImageGrab
+          from pywinauto import Desktop
+          import ctypes,hashlib,json,pyautogui as ui,pygetwindow as gw,subprocess,time,traceback
+          ctypes.windll.user32.SetProcessDPIAware();ui.PAUSE=.18
+          root=Path.cwd();out=root/'proof';out.mkdir();d=Desktop(backend='win32');a=root/'Demo'/'Before';b=root/'Demo'/'After';names=['budget.txt','shared.txt','new-note.txt']
+          a.mkdir(parents=True);b.mkdir(parents=True)
+          for p,t in [(a/names[0],'Budget total: 120\n'),(b/names[0],'Budget total: 240\n'),(a/names[1],'Shared copy\n'),(b/names[1],'Shared copy\n'),(b/names[2],'New note\n')]:p.write_text(t,encoding='ascii')
+          def files():return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for folder in [a,b] for p in folder.iterdir()}
+          def wait(fn,t=14):
+              end=time.monotonic()+t
+              while time.monotonic()<end:
+                  try:
+                      x=fn()
+                      if x:return x
+                  except Exception:pass
+                  time.sleep(.3)
+              raise TimeoutError(str(fn))
+          def wrap(w):return d.window(handle=w._hWnd).wrapper_object()
+          def win():return next((w for w in gw.getAllWindows() if w.visible and 'WinMerge' in w.title),None)
+          def shot(w,n):
+              r=wintypes.RECT();hr=ctypes.windll.dwmapi.DwmGetWindowAttribute(w._hWnd,9,ctypes.byref(r),ctypes.sizeof(r));ImageGrab.grab((w.left,w.top,w.right,w.bottom) if hr else (r.left,r.top,r.right,r.bottom)).save(out/f'{n}.png')
+          def dump(w,n):
+              items=[]
+              for e in wrap(w).descendants():
+                  if not e.is_visible():continue
+                  r=e.rectangle()
+                  items.append({'id':e.control_id(),'name':e.window_text(),'cl':e.class_name(),'box':[r.left-w.left,r.top-w.top,r.right-w.left,r.bottom-w.top]})
+              (out/f'{n}.json').write_text(json.dumps(items,ensure_ascii=False,indent=1),encoding='utf-8')
+          def paste(e,v):
+              e.click_input();subprocess.run('clip.exe',input=str(v).encode('utf-16-le'),check=True);ui.hotkey('ctrl','a');ui.hotkey('ctrl','v');time.sleep(.3)
+          def edits(w):return sorted([e for e in wrap(w).descendants(class_name='Edit') if e.is_visible() and e.is_enabled()],key=lambda e:e.rectangle().top)
+          def lv(w):return next((x for x in wrap(w).descendants(class_name='SysListView32') if x.is_visible() and x.item_count()),None)
+          def rows(w):
+              x=lv(w)
+              if not x:return None
+              return [[x.get_item(i,c).text() for c in range(x.column_count())] for i in range(x.item_count())]
+          def matching(w,n):return next((e for e in wrap(w).descendants() if e.is_visible() and e.is_enabled() and e.window_text().replace('&','').strip()==n),None)
+          try:
+              hashes=files()
+              exe=next(Path('winmerge').rglob('WinMergeU.exe')).resolve();p=subprocess.Popen([str(exe)],cwd=str(exe.parent));w=wait(win,25)
+              w.moveTo(20,20);sw,sh=ui.size();w.resizeTo(min(1050,sw-40),min(650,sh-55));w.activate();time.sleep(1)
+              ui.hotkey('ctrl','o');time.sleep(1);w=win();shot(w,'00-open');dump(w,'00-open')
+              inputs=wait(lambda:edits(win()) if len(edits(win()))>=2 else None);paste(inputs[0],a);paste(inputs[1],b)
+              assert inputs[0].window_text()==str(a) and inputs[1].window_text()==str(b)
+              shot(win(),'01-paths');dump(win(),'01-paths');wait(lambda:matching(win(),'Compare')).click_input()
+              w=wait(lambda:win() if rows(win()) else None,20);before=rows(w);assert all(any(n in row for row in before) for n in names),before
+              shot(w,'02-all');dump(w,'02-all')
+              ui.hotkey('alt','v');time.sleep(.45);shot(w,'03-view');ui.press('esc')
+              wrap(w).menu_select('View->Show Identical Items');time.sleep(.55)
+              after=rows(w);assert len(after)==2 and not any(names[1] in r for r in after),after
+              assert all(any(n in row for row in after) for n in [names[0],names[2]]),after
+              assert any('different' in ' '.join(row).lower() for row in after if names[0] in row),after
+              assert files()==hashes
+              shot(w,'04-filtered');dump(w,'04-filtered');(out/'proof.json').write_text(json.dumps({'version':'2.16.60.2 x64','before':before,'after':after,'all_original_files_unchanged':True},indent=2),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+              if win():shot(win(),'error');dump(win(),'error')
+              raise
+          '@ | Set-Content -Encoding utf8 verify-folders.py
+          python verify-folders.py
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winmerge-folders-windows-proof
+          path: proof/
+          if-no-files-found: error
