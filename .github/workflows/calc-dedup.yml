@@ -1,0 +1,82 @@
+name: LibreOffice Calc duplicate rows Windows proof
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/calc-dedup.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install verified LibreOffice and test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --retry 2 --max-time 200 --output libreoffice.msi 'https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi'
+          if ($LASTEXITCODE -ne 0) { throw 'LibreOffice download failed' }
+          if ((Get-FileHash libreoffice.msi -Algorithm SHA256).Hash -ne '0e6918c273eabbdbbd800ee0dacbbf130a14c13c2e4cec861b06dd59e015bf94') { throw 'Installer digest mismatch' }
+          $msi = Join-Path $PWD 'libreoffice.msi'
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart" -Wait -PassThru
+          if ($p.ExitCode -notin (0,3010)) { throw "Install failed: $($p.ExitCode)" }
+          python -m pip install --disable-pip-version-check pywinauto Pillow openpyxl
+          if ($LASTEXITCODE -ne 0) { throw 'Automation dependencies failed' }
+      - name: Capture duplicate-control proof
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          import ctypes,json,subprocess,time,traceback
+          from PIL import ImageGrab
+          from openpyxl import Workbook
+          from pywinauto import Desktop, keyboard, clipboard
+          ctypes.windll.user32.SetProcessDPIAware()
+          out=Path('proof');out.mkdir()
+          original=[['Code','Product','Shelf'],['P101','Tea','A'],['P101','Tea','A'],['P102','Rice','B'],['P101','Tea','C'],['P102','Rice','B'],['P103','Honey','D']]
+          expected=[original[i] for i in [0,1,3,4,6]]
+          def put(t):subprocess.run(['clip.exe'],input=t.encode('utf-16-le'),check=True)
+          def capture(w,name):
+              r=w.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          def specs():
+              d=Desktop(backend='uia'); wins=d.windows(); return [{'name':w.window_text(),'class':w.class_name(),'handle':w.handle,'children':[(x.element_info.name,x.element_info.control_type,x.rectangle().left,x.rectangle().top) for x in w.descendants()][:500]} for w in wins if 'Inventory' in w.window_text() or 'uplicat' in w.window_text()]
+          def select(main,rng):
+              r=main.rectangle(); main.click_input(coords=(46,90));keyboard.send_keys('^a');put(rng);keyboard.send_keys('^v{ENTER}');time.sleep(.5)
+          try:
+              wb=Workbook(); sh=wb.active; sh.title='Inventory'
+              for a in original:sh.append(a)
+              for c,w in [('A',15),('B',20),('C',14)]:sh.column_dimensions[c].width=w
+              p=Path('Inventory.xlsx').resolve();wb.save(p)
+              exe=Path(r'C:\Program Files\LibreOffice\program\soffice.exe');assert exe.exists()
+              profile=(Path.cwd()/'profile').as_uri()
+              subprocess.Popen([str(exe),f'-env:UserInstallation={profile}','--norestore','--nologo',str(p)])
+              main=Desktop(backend='win32').window(title_re='.*Inventory.*LibreOffice Calc.*');main.wait('visible enabled',timeout=60);main.set_focus()
+              sc=ImageGrab.grab();main.move_window(x=16,y=16,width=min(sc.width-32,980),height=min(sc.height-46,680),repaint=True)
+              time.sleep(1.2);capture(main,'00-initial.png')
+              keyboard.send_keys('^g');time.sleep(.5)
+              keyboard.send_keys('{ESC}');time.sleep(.4)
+              keyboard.send_keys('^{HOME}');keyboard.send_keys('+{RIGHT 2}+{DOWN 6}');time.sleep(.7)
+              capture(main,'01-range.png')
+              keyboard.send_keys('+{ESC}');time.sleep(.8);capture(main,'01-command.png')
+              put('Duplicates');keyboard.send_keys('^v');time.sleep(.7);capture(main,'01-command-found.png')
+              keyboard.send_keys('{ENTER}');time.sleep(1)
+              (out/'controls.json').write_text(json.dumps(specs(),ensure_ascii=False),encoding='utf-8')
+              win=Desktop(backend='win32').window(title_re='.*uplicate.*'); state=win.exists(timeout=6)
+              if state: capture(win,'02-dialog.png')
+              else: capture(main,'02-dialog.png')
+              assert state,'Duplicates dialog not open'
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Calc proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calc-dedup-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
