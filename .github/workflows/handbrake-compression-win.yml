@@ -92,20 +92,19 @@ jobs:
           try:
               select=retry(lambda:control('SelectPresetsButton'),65,'Source did not load or preset button unavailable')
               assert retry(lambda: 'before.mp4' in ' '.join(names(win)).lower() or 'before' in ' '.join(names(win)).lower(),20,'Could not confirm fixture in GUI')
-              # Open the preset menu. The selected preset must be shown in the actual GUI.
-              select.click_input()
-              kinds={'MenuItem','TreeItem','ListItem'}
-              preset=named('Fast 1080p30',kinds)
-              if preset is None:
-                  group=retry(lambda:named('General',kinds),15,'General preset category was unavailable')
-                  rect=group.rectangle(); mouse.moveTo((rect.left+rect.right)//2,(rect.top+rect.bottom)//2,.25)
-                  try: group.expand()
-                  except Exception: pass
-                  preset=retry(lambda:named('Fast 1080p30',kinds),12,'Fast 1080p30 was unavailable')
-              preset.click_input()
               def selected():
                   item=control('SelectPresetsButton')
                   return item and 'Fast 1080p30' in ' '.join([item.window_text()]+names(item))
+              # Keep the app's selected preset only if its actual label is the intended one.
+              # Reload re-applies the factory preset without relying on a WPF popup.
+              if selected():
+                  reload=retry(lambda:named('Reload',{'Button'}),12,'Preset Reload button unavailable')
+                  reload.click_input()
+              else:
+                  select.click_input()
+                  kinds={'MenuItem','TreeItem','ListItem'}
+                  preset=retry(lambda:named('Fast 1080p30',kinds),12,'Preset unavailable and not the selected default')
+                  preset.click_input()
               retry(selected,15,'Preset selection was not confirmed')
               dest=retry(lambda:control('Destination'),15,'Save As control was unavailable')
               dest.click_input(); keyboard.send_keys('^a'); keyboard.send_keys(str(target),with_spaces=True,pause=.025)
@@ -121,7 +120,7 @@ jobs:
               retry(lambda: target.exists() and target.stat().st_size>100000,90,'No output produced')
               def finished():
                   texts = ' '.join(names(win)).lower()
-                  return ('queue finished' in texts or 'encode completed' in texts or 'encode finished' in texts or 'queue completed' in texts) and target.exists()
+                  return 'queue finished' in texts and 'error' not in ' '.join(control('statusBar').texts()).lower() and target.exists() if control('statusBar') else ('queue finished' in texts and target.exists())
               retry(finished,180,'No completed state in the HandBrake window')
               elapsed=round(time.monotonic()-start,1)
               screenshot('03-completed.png')
