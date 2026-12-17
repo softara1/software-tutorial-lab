@@ -30,36 +30,44 @@ jobs:
           from pathlib import Path
           from PIL import ImageGrab
           from pywinauto import Application, keyboard, clipboard
-          import json,time
+          import json,time,traceback
           import ctypes
           ctypes.windll.user32.SetProcessDPIAware()
-          before=['1. حليب','2. خبز','3. بيض','10) تمر','11) عصير','ملاحظة: السوق قريب']
-          expected=['حليب','خبز','بيض','تمر','عصير','ملاحظة: السوق قريب']
-          pattern=r'^\d+[.)]\s*'
-          p=Path('Shopping-list.txt').resolve();p.write_bytes(('\r\n'.join(before)+'\r\n').encode('utf-8'))
           out=Path('proof');out.mkdir()
-          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
-          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
-          main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
-          sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
-          time.sleep(.5)
-          def shot(name):
-              r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
-          def copied():
-              keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
-          assert copied()==before
-          shot('01-before.png')
-          keyboard.send_keys('^h');time.sleep(1.2)
-          dlg=app.window(title_re='.*Replace.*');dlg.wait('visible enabled',timeout=10)
-          combo=dlg.child_window(class_name='ComboBox',found_index=0)
-          combo.child_window(class_name='Edit').set_edit_text(pattern)
-          dlg.child_window(title_re='.*Regular expression.*',class_name='Button').click_input();time.sleep(.4)
-          dr=dlg.rectangle();ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
-          dlg.child_window(title_re='.*Replace All$',class_name='Button').click_input();time.sleep(1.0)
-          keyboard.send_keys('{ESC}');time.sleep(.6)
-          shot('03-after.png')
-          after=copied();assert after==expected,(expected,after)
-          (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':pattern,'before':before,'after':after,'unnumbered_line_kept':True},ensure_ascii=False),encoding='utf-8')
+          try:
+              before=['1. حليب','2. خبز','3. بيض','10) تمر','11) عصير','ملاحظة: السوق قريب']
+              expected=['حليب','خبز','بيض','تمر','عصير','ملاحظة: السوق قريب']
+              pattern=r'^\d+[.)]\s*'
+              p=Path('Shopping-list.txt').resolve();p.write_bytes(('\r\n'.join(before)+'\r\n').encode('utf-8'))
+              exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+              app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
+              main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
+              sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
+              time.sleep(.5)
+              def shot(name):
+                  r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+              def copied():
+                  keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
+              assert copied()==before
+              shot('01-before.png')
+              main.menu_item('Search->Replace...').click_input();time.sleep(1.4)
+              dlg=app.window(title_re='.*Replace.*');dlg.wait('visible enabled',timeout=12)
+              clipboard.SetData(pattern);time.sleep(.2);keyboard.send_keys('^v');time.sleep(.4)
+              dr=dlg.rectangle()
+              ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
+              (out/'controls.txt').write_text('\n'.join(x.friendly_class_name()+' | '+x.window_text() for x in dlg.descendants()),encoding='utf-8')
+              dlg.child_window(title_re='.*Regular expression.*',class_name='Button').click_input();time.sleep(.4)
+              dlg.child_window(title_re='^Replace All$',class_name='Button').click_input();time.sleep(1.0)
+              keyboard.send_keys('{ESC}');time.sleep(.6)
+              shot('03-after.png')
+              after=copied();assert after==expected,(expected,after)
+              (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':pattern,'before':before,'after':after,'unnumbered_line_kept':True},ensure_ascii=False),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc(),encoding='utf-8')
+              try:
+                  ImageGrab.grab().save(out/'99-error-screen.png')
+              except Exception:pass
+              raise
           '@ | Set-Content -Path action.py -Encoding utf8
           python action.py
           if ($LASTEXITCODE -ne 0) { throw 'Regex unnumber verification failed' }
