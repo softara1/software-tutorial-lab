@@ -89,7 +89,13 @@ jobs:
               mouse.move(coords=menupt(mainmenu,i));time.sleep(.8)
               lm=labels(sm);(out/'favorites-menu.json').write_text(json.dumps(lm),encoding='utf-8');snap(w,'04-favorites-menu.png')
               si=next(i for i,z in enumerate(lm) if 'show favorites' in z.replace('&','').lower()); mouse.click(coords=menupt(sm,si));time.sleep(.65)
-              tree=next(x for x in w.descendants(class_name='SysTreeView32') if x.is_visible()); items=tree.roots(); evidence=[]
+              tree=next(x for x in w.descendants(class_name='SysTreeView32') if x.is_visible()); tr=tree.rectangle(); r=w.rectangle()
+              mouse.move(coords=(tr.right+4,r.top+185));mouse.press(button='left',coords=(tr.right+4,r.top+185));time.sleep(.13)
+              for z in range(1,8):
+                  mouse.move(coords=(tr.right+4+z*20,r.top+185));time.sleep(.07)
+              mouse.release(button='left',coords=(tr.right+144,r.top+185));time.sleep(.5)
+              items=tree.roots(); evidence=[]
+              (out/'sidebar-width.json').write_text(json.dumps({'initial':tr.width(),'final':tree.rectangle().width()}),encoding='utf-8')
               def visit(xs):
                   for x in xs:
                       txt=x.text();evidence.append(txt);(out/'tree-state.json').write_text(json.dumps(evidence),encoding='utf-8')
