@@ -32,7 +32,7 @@ jobs:
           from pywinauto import Desktop, Application, keyboard, mouse
           from pypdf import PdfReader, PdfWriter
           from reportlab.pdfgen.canvas import Canvas
-          import hashlib,json,time,traceback,ctypes
+          import hashlib,json,time,traceback,ctypes,configparser
           ctypes.windll.user32.SetProcessDPIAware()
           out=Path('proof');out.mkdir()
           before=Path('Orders-scanned.pdf').resolve(); after=before.with_name('Orders-upright.pdf')
@@ -64,9 +64,25 @@ jobs:
           try:
               make_fixture(); original=sha(before); assert check(before)==([0,270,0],list(words)),check(before)
               exe=next(Path('pdfapp').rglob('pdfarranger.exe')).resolve()
-              Application(backend='win32').start(f'"{exe}" "{before}"',timeout=30)
+              # The tagged Windows-portable app supports this documented first-launch option.
+              ini=exe.with_name('config.ini'); conf=configparser.ConfigParser(); conf.read(ini,encoding='utf-8-sig')
+              if not conf.has_section('preferences'):conf.add_section('preferences')
+              conf.set('preferences','content-loss-warning','False')
+              with ini.open('w',encoding='utf-8') as file:conf.write(file)
+              app=Application(backend='win32').start(f'"{exe}" "{before}"',timeout=30)
               desk=Desktop(backend='win32')
-              win=until(lambda:next((w for w in desk.windows() if before.name in w.window_text() and w.is_visible()),None),36)
+              def app_window(w):
+                  # GTK renders the document title inside its header bar, not in the Windows title.
+                  p=ctypes.windll.kernel32.OpenProcess(0x1000,False,w.process_id())
+                  if not p:return False
+                  try:
+                      text=ctypes.create_unicode_buffer(32768);n=ctypes.c_ulong(len(text))
+                      return bool(ctypes.windll.kernel32.QueryFullProcessImageNameW(p,0,text,ctypes.byref(n))) and text.value.lower()==str(exe).lower()
+                  finally:ctypes.windll.kernel32.CloseHandle(p)
+              def main_window():
+                  ws=[w for w in desk.windows() if w.is_visible() and app_window(w) and w.rectangle().width()>480 and w.rectangle().height()>400]
+                  return max(ws,key=lambda w:w.rectangle().width()*w.rectangle().height()) if ws else None
+              win=until(main_window,36)
               win.set_focus(); screen=ImageGrab.grab();win.move_window(x=24,y=36,width=min(940,screen.width-50),height=min(660,screen.height-70),repaint=True)
               def grab():
                   r=win.rectangle();return r,ImageGrab.grab((r.left,r.top,r.right,r.bottom)).convert('RGB')
