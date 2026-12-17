@@ -119,12 +119,22 @@ jobs:
           (out/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
           combo=None
           for c in dlg.descendants(class_name='ComboBox'):
-              combo=c; break
+              try:
+                  if 'efu' in c.window_text().lower() or 'csv' in c.window_text().lower():
+                      combo=c; break
+              except Exception: pass
           if combo is not None:
-              try: combo.select('CSV Files (*.csv)')
-              except Exception:
-                  try: combo.select(2)
+              ok=False
+              for label in ('CSV Files (*.csv)','CSV (*.csv)','CSV'):
+                  try:
+                      combo.select(label); ok=True; break
                   except Exception: pass
+              if not ok:
+                  try: combo.select(2); ok=True
+                  except Exception: pass
+              assert ok,'could not switch export format to CSV'
+              time.sleep(.5)
+              assert 'csv' in combo.window_text().lower(),'format combo still reads '+combo.window_text()
           else:
               for c in dlg.descendants():
                   try:
