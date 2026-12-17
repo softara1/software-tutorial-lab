@@ -1,0 +1,72 @@
+name: Notepad++ remove copied list numbering with a regular expression
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/npp-regex-unnumber.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download verified portable Notepad++
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --silent --show-error --max-time 90 --output npp.zip 'https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.portable.x64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Notepad++ download failed' }
+          if ((Get-FileHash npp.zip -Algorithm SHA256).Hash -ne 'cbcefa34677e10fe6dd19802f7d6b3b9860cd6de62afeaae7680e09c51b47779') { throw 'Notepad++ digest mismatch' }
+          Expand-Archive -Path npp.zip -DestinationPath npp
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Automation installation failed' }
+      - name: Strip leading numbering with one regex Replace All
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Application, keyboard, clipboard
+          import json,time
+          import ctypes
+          ctypes.windll.user32.SetProcessDPIAware()
+          before=['1. حليب','2. خبز','3. بيض','10) تمر','11) عصير','ملاحظة: السوق قريب']
+          expected=['حليب','خبز','بيض','تمر','عصير','ملاحظة: السوق قريب']
+          pattern=r'^\d+[.)]\s*'
+          p=Path('Shopping-list.txt').resolve();p.write_bytes(('\r\n'.join(before)+'\r\n').encode('utf-8'))
+          out=Path('proof');out.mkdir()
+          exe=next(Path('npp').rglob('notepad++.exe')).resolve()
+          app=Application(backend='win32').start(f'"{exe}" -multiInst -nosession "{p}"',timeout=30)
+          main=app.window(class_name='Notepad++');main.wait('visible enabled',timeout=24);main.set_focus()
+          sc=ImageGrab.grab();main.move_window(x=15,y=15,width=min(890,sc.width-30),height=min(580,sc.height-45),repaint=True)
+          time.sleep(.5)
+          def shot(name):
+              r=main.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/name)
+          def copied():
+              keyboard.send_keys('^a^c');time.sleep(.3);s=clipboard.GetData();keyboard.send_keys('^{HOME}');return s.splitlines()
+          assert copied()==before
+          shot('01-before.png')
+          keyboard.send_keys('^h');time.sleep(1.2)
+          dlg=app.window(title_re='.*Replace.*');dlg.wait('visible enabled',timeout=10)
+          combo=dlg.child_window(class_name='ComboBox',found_index=0)
+          combo.child_window(class_name='Edit').set_edit_text(pattern)
+          dlg.child_window(title_re='.*Regular expression.*',class_name='Button').click_input();time.sleep(.4)
+          dr=dlg.rectangle();ImageGrab.grab((dr.left,dr.top,dr.right,dr.bottom)).save(out/'02-dialog.png')
+          dlg.child_window(title_re='.*Replace All$',class_name='Button').click_input();time.sleep(1.0)
+          keyboard.send_keys('{ESC}');time.sleep(.6)
+          shot('03-after.png')
+          after=copied();assert after==expected,(expected,after)
+          (out/'proof.json').write_text(json.dumps({'app':'Notepad++ 8.9.9.1 portable x64 on Windows','pattern':pattern,'before':before,'after':after,'unnumbered_line_kept':True},ensure_ascii=False),encoding='utf-8')
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'Regex unnumber verification failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npp-regex-unnumber-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
