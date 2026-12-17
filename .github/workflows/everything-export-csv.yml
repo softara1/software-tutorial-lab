@@ -28,6 +28,8 @@ jobs:
       - name: Search a folder, export the results to CSV and verify the file
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Force everything-evidence | Out-Null
+          'pwsh-start ' + (Get-Date -Format o) | Set-Content everything-evidence/pwsh-start.txt
           @'
           import ctypes, json, subprocess, time
           from ctypes import wintypes
@@ -119,20 +121,32 @@ jobs:
           (out/'dialog-controls.json').write_text(json.dumps(ctrls,indent=2,ensure_ascii=False),encoding='utf-8')
           combo=None
           for c in dlg.descendants(class_name='ComboBox'):
-              try: tx=c.window_text().lower()
+              try: tx=c.window_text()
               except Exception: tx=''
-              if 'efu' in tx or 'csv' in tx:
+              if 'efu' in tx.lower() or 'csv' in tx.lower():
                   combo=c; break
           assert combo is not None,'export type combo not found'
+          log=[]
+          items=[]
           try: items=list(combo.item_texts())
-          except Exception as e: items=['ERR:'+str(e)]
+          except Exception as e: log.append('item_texts failed: '+repr(e))
           (out/'combo-items.json').write_text(json.dumps(items,indent=2,ensure_ascii=False),encoding='utf-8')
           target=next((t for t in items if 'csv' in t.lower()), None)
-          assert target,'no CSV item in '+repr(items)
-          combo.select(target)
-          time.sleep(.6)
-          shown=combo.window_text()
-          assert 'csv' in shown.lower(),'combo reads '+shown
+          if target:
+              try: combo.select(target); log.append('selected '+target)
+              except Exception as e: log.append('select failed: '+repr(e))
+          time.sleep(.5)
+          if 'csv' not in (combo.window_text() or '').lower():
+              f0=None
+              for c in dlg.descendants(class_name='Edit'):
+                  f0=c; break
+              if f0 is not None:
+                  f0.set_focus(); time.sleep(.2)
+                  keyboard.send_keys('{TAB}'); time.sleep(.2)
+                  keyboard.send_keys('c'); time.sleep(.6)
+                  log.append('typeahead -> '+(combo.window_text() or ''))
+          (out/'format-attempts.txt').write_text('\n'.join(log)+'\nfinal='+(combo.window_text() or ''),encoding='utf-8')
+          assert 'csv' in (combo.window_text() or '').lower(),'format not csv: '+(combo.window_text() or '')
           fedit=None
           for c in dlg.descendants(class_name='Edit'):
               fedit=c; break
@@ -173,7 +187,7 @@ jobs:
               except Exception:
                   try: snap('03-csv-in-notepad',np)
                   except Exception: pass
-          (out/'qa.json').write_text(json.dumps({'app':'Everything 1.4.1.1032 x64','query':q,'results':found,'csv':str(csv_path),'csv_bytes':csv_path.stat().st_size,'csv_head':text[:400]},indent=2,ensure_ascii=False),encoding='utf-8')
+          (out/'qa.json').write_text(json.dumps({'app':'Everything 1.4.1.1032 x64','query':q,'results':found,'csv':str(csv_path),'csv_bytes':csv_path.stat().st_size,'csv_head':text[:400],'save_as_type':combo.window_text()},indent=2,ensure_ascii=False),encoding='utf-8')
           print('OK', found, csv_path.stat().st_size)
           '@ | Set-Content -Encoding utf8 capture.py
           python capture.py
