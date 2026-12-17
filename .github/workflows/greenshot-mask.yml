@@ -67,8 +67,13 @@ jobs:
               s=ImageGrab.grab();main.move_window(x=18,y=18,width=min(820,s.width-38),height=min(570,s.height-48),repaint=True);time.sleep(1)
               ui=Desktop(backend='uia').window(handle=main.handle)
               shot(main,'01-before.png')
-              keyboard.send_keys('r');time.sleep(.6);shot(main,'02-rectangle.png')
+              ui.child_window(title='Draw rectangle (R)',control_type='CheckBox').click_input();time.sleep(.65);shot(main,'02-rectangle.png')
               (out/'controls.json').write_text(json.dumps(details(ui),ensure_ascii=False),encoding='utf-8')
+              fills=[x for x in ui.descendants() if 'fill' in x.element_info.name.lower() and x.is_visible()]
+              if fills:
+                  fills[0].click_input();time.sleep(.7);shot(main,'03-palette.png')
+                  (out/'palette-controls.json').write_text(json.dumps([(w.window_text(),w.class_name(),details(w)) for w in ua.windows() if w.process_id()==ui.process_id()],ensure_ascii=False),encoding='utf-8')
+              assert fills,'Fill color control not located'
           except Exception:
               (out/'error.txt').write_text(traceback.format_exc()+str([(w.window_text(),w.class_name()) for w in Desktop(backend='win32').windows()]),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
           '@ | Set-Content -Path action.py -Encoding utf8
