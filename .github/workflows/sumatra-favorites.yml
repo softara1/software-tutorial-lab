@@ -1,0 +1,110 @@
+name: SumatraPDF named page favorites on Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/sumatra-favorites.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Pin and unpack official stable portable SumatraPDF
+        shell: pwsh
+        run: |
+          curl.exe --fail --location --silent --show-error --max-time 85 --output sumatra.zip 'https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Official portable download failed' }
+          if ((Get-FileHash sumatra.zip -Algorithm SHA256).Hash -ne '98b33a518d42986856d225064b0cd2d3643ecf78cbf84ab873d26cc51877a544') { throw 'Archive SHA mismatch' }
+          Expand-Archive sumatra.zip -DestinationPath sumatra
+          python -m pip install --disable-pip-version-check pywinauto Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
+      - name: Save, move away, and jump back to a named PDF page in the app
+        shell: pwsh
+        run: |
+          @'
+          from pathlib import Path
+          from PIL import ImageGrab
+          from pywinauto import Desktop, keyboard, mouse
+          from ctypes import wintypes
+          import ctypes as c, hashlib, json, subprocess, time, traceback
+          u=c.windll.user32;u.SetProcessDPIAware();u.GetMenu.restype=wintypes.HMENU;u.GetSubMenu.restype=wintypes.HMENU
+          u.GetMenu.argtypes=[wintypes.HWND];u.GetSubMenu.argtypes=[wintypes.HMENU,c.c_int];u.GetMenuItemCount.argtypes=[wintypes.HMENU]
+          u.GetMenuStringW.argtypes=[wintypes.HMENU,wintypes.UINT,wintypes.LPWSTR,c.c_int,wintypes.UINT];u.GetMenuItemRect.argtypes=[wintypes.HWND,wintypes.HMENU,wintypes.UINT,c.POINTER(wintypes.RECT)]
+          out=Path('proof');out.mkdir();d=Desktop(backend='win32'); ui=Desktop(backend='uia')
+          def snap(w,n):
+              r=w.rectangle();ImageGrab.grab((r.left,r.top,r.right,r.bottom)).save(out/n)
+          def make_pdf(p):
+              names=['Welcome and scope','Planning the session','Workshop checklist','Notes and review','Appendix and references']
+              accents=['0.65 0.20 0.10','0.18 0.52 0.2','0.09 0.34 0.70','0.55 0.22 0.65','0.15 0.54 0.50']
+              fs=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Count 5 /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] >>',b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+              for j,(n,a) in enumerate(zip(names,accents),1):
+                  fs.append(f'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 520 420] /Resources << /Font << /F1 3 0 R >> >> /Contents {2*j+3} 0 R >>'.encode())
+                  s=f'{a} rg 0 330 520 90 re f 1 1 1 rg BT /F1 28 Tf 34 365 Td ({n}) Tj ET 0.14 0.20 0.30 rg BT /F1 19 Tf 34 286 Td (Workshop Guide - Page {j} of 5) Tj ET BT /F1 16 Tf 34 238 Td (Prepare the materials) Tj 0 -32 Td (Review the agenda) Tj 0 -32 Td (Check the room and equipment) Tj ET 0.80 0.85 0.94 rg 34 94 452 2 re f'.encode()
+                  fs.append(b'<< /Length %d >>\nstream\n'%len(s)+s+b'\nendstream')
+              b=b'%PDF-1.4\n';pos=[0]
+              for j,x in enumerate(fs,1):
+                  pos.append(len(b));b+=f'{j} 0 obj\n'.encode()+x+b'\nendobj\n'
+              q=len(b);b+=f'xref\n0 {len(pos)}\n0000000000 65535 f \n'.encode();b+=b''.join(f'{x:010d} 00000 n \n'.encode() for x in pos[1:]);b+=f'trailer\n<< /Size {len(pos)} /Root 1 0 R >>\nstartxref\n{q}\n%%EOF\n'.encode();p.write_bytes(b)
+          def waitpage(w,target):
+              for _ in range(45):
+                  edits=[x.window_text().strip() for x in w.descendants(class_name='Edit') if x.is_visible()]
+                  if str(target) in edits: return edits
+                  time.sleep(.15)
+              raise AssertionError(('page',target,edits))
+          def choose_page(w,k):
+              w.set_focus();keyboard.send_keys('^g');time.sleep(.42)
+              h=u.GetForegroundWindow()
+              if h!=w.handle:
+                  pop=d.window(handle=h);e=pop.child_window(class_name='Edit');e.wait('visible',timeout=4);e.set_edit_text(str(k));keyboard.send_keys('{ENTER}')
+              else:
+                  e=next(x for x in w.descendants(class_name='Edit') if x.is_visible());e.set_focus();keyboard.send_keys('^a'+str(k)+'{ENTER}')
+              time.sleep(.45);return waitpage(w,k)
+          def labels(m):
+              v=[]
+              for i in range(u.GetMenuItemCount(m)):
+                  t=c.create_unicode_buffer(256);u.GetMenuStringW(m,i,t,256,0x400);v.append(t.value)
+              return v
+          def menupt(m,i,hwnd=0):
+              r=wintypes.RECT();assert u.GetMenuItemRect(hwnd,m,i,c.byref(r)),('menu rectangle not found',i,labels(m));return ((r.left+r.right)//2,(r.top+r.bottom)//2)
+          try:
+              p=Path('Workshop-Guide.pdf').resolve();make_pdf(p);before=hashlib.sha256(p.read_bytes()).hexdigest()
+              exe=next(Path('sumatra').rglob('*.exe')).resolve();proc=subprocess.Popen([str(exe),str(p)],cwd=exe.parent)
+              w=d.window(title_re='.*Workshop-Guide.*SumatraPDF.*');w.wait('visible enabled',timeout=18);w=w.wrapper_object();w.set_focus()
+              s=ImageGrab.grab();w.move_window(x=16,y=16,width=min(795,s.width-35),height=min(558,s.height-44),repaint=True);time.sleep(.85)
+              choose_page(w,3);base=snap(w,'01-page-three.png');w.set_focus();keyboard.send_keys('^b');time.sleep(.65)
+              dialog=d.window(handle=u.GetForegroundWindow());assert dialog.handle!=w.handle,(dialog.window_text(),dialog.class_name())
+              e=dialog.child_window(class_name='Edit');e.wait('visible',timeout=5);e.set_edit_text('Workshop checklist');time.sleep(.3);snap(w,'02-name-favorite.png');snap(dialog,'02-name-dialog.png');keyboard.send_keys('{ENTER}');time.sleep(.65)
+              choose_page(w,5);snap(w,'03-page-five.png')
+              mainmenu=u.GetMenu(w.handle)
+              if not mainmenu:
+                  keyboard.send_keys('{F9}');time.sleep(.35);mainmenu=u.GetMenu(w.handle)
+              assert mainmenu,'No menubar after F9'; i=next(i for i,z in enumerate(labels(mainmenu)) if 'favorites' in z.replace('&','').lower()); sm=u.GetSubMenu(mainmenu,i)
+              mouse.click(coords=menupt(mainmenu,i,w.handle));time.sleep(.55)
+              lm=labels(sm);(out/'favorites-menu.json').write_text(json.dumps(lm),encoding='utf-8');snap(w,'04-favorites-menu.png')
+              si=next(i for i,z in enumerate(lm) if 'show favorites' in z.replace('&','').lower()); mouse.click(coords=menupt(sm,si));time.sleep(.65)
+              tree=next(x for x in w.descendants(class_name='SysTreeView32') if x.is_visible()); items=tree.roots(); evidence=[]
+              def visit(xs):
+                  for x in xs:
+                      txt=x.text();evidence.append(txt);(out/'tree-state.json').write_text(json.dumps(evidence),encoding='utf-8')
+                      if 'Workshop checklist' in txt: return x
+                      y=visit(x.children())
+                      if y:return y
+              item=visit(items);assert item,evidence;snap(w,'05-sidebar-page-five.png');item.click_input();time.sleep(.65);waitpage(w,3);snap(w,'06-returned-to-page-three.png')
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==before,'PDF bytes changed'
+              (out/'proof.json').write_text(json.dumps({'program':'SumatraPDF 3.6.1 official x64 portable on Windows','pdf':'Workshop-Guide.pdf','favorite':'Workshop checklist','saved_page':3,'before_sidebar_click_page':5,'after_sidebar_click_page':3,'input_unchanged':True,'pdf_sha256':before,'visible_menu':lm,'tree':evidence},indent=2),encoding='utf-8')
+          except Exception:
+              (out/'error.txt').write_text(traceback.format_exc()+str([(w.window_text(),w.class_name()) for w in d.windows()]),encoding='utf-8');ImageGrab.grab().save(out/'99-error.png');raise
+          '@ | Set-Content -Path action.py -Encoding utf8
+          python action.py
+          if ($LASTEXITCODE -ne 0) { throw 'SumatraPDF favorites proof failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sumatra-favorites-proof
+          path: proof/
+          if-no-files-found: warn
+          retention-days: 1
