@@ -1,4 +1,4 @@
-name: Greenshot opaque rectangle and PNG export on Windows
+name: Run 6 of Greenshot opaque rectangle and PNG export on Windows
 on:
   workflow_dispatch:
   push:
@@ -69,6 +69,15 @@ jobs:
               shot(main,'01-before.png')
               ui.child_window(title='Draw rectangle (R)',control_type='CheckBox').click_input();time.sleep(.65);shot(main,'02-rectangle.png')
               (out/'controls.json').write_text(json.dumps(details(ui),ensure_ascii=False),encoding='utf-8')
+              main=main.wrapper_object();w=main.rectangle()
+              snap=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB'); coords=[(x,y) for y in range(155,snap.height-55) for x in range(40,snap.width-25) if snap.getpixel((x,y))==(26,81,168)]
+              assert len(coords)>1000,'sample banner not found'
+              x0=min(a for a,b in coords)-22;y0=min(b for a,b in coords)-22
+              mouse.move(coords=(w.left+x0+103,w.top+y0+144)); mouse.press(button='left',coords=(w.left+x0+103,w.top+y0+144));time.sleep(.18)
+              for i in range(1,12):
+                  mouse.move(coords=(w.left+x0+103+int(274*i/11),w.top+y0+144+int(45*i/11)));time.sleep(.045)
+              mouse.release(button='left',coords=(w.left+x0+377,w.top+y0+189));time.sleep(.55)
+              shot(main,'02-drawn.png')
               fills=[x for x in ui.descendants() if 'fill' in x.element_info.name.lower() and x.is_visible()]
               if fills:
                   fills[0].click_input();time.sleep(.7);shot(main,'03-palette.png')
@@ -82,11 +91,6 @@ jobs:
                   if pr:pr[0].click_input()
                   else:mouse.click(coords=(box.left+254,box.top+234))
               time.sleep(.55)
-              main=main.wrapper_object();w=main.rectangle()
-              snap=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB'); coords=[(x,y) for y in range(155,snap.height-55) for x in range(40,snap.width-25) if snap.getpixel((x,y))==(26,81,168)]
-              assert len(coords)>1000,'sample banner not found'
-              x0=min(a for a,b in coords)-22;y0=min(b for a,b in coords)-22
-              mouse.move(coords=(w.left+x0+106,w.top+y0+148)); mouse.press(button='left');mouse.move(coords=(w.left+x0+372,w.top+y0+186));time.sleep(.2);mouse.release(button='left');time.sleep(.55)
               ui.child_window(title='Selection Tool (ESC)',control_type='CheckBox').click_input();mouse.move(coords=(w.right-28,w.bottom-104));time.sleep(.55)
               shot(main,'04-masked.png')
               aftershot=ImageGrab.grab((w.left,w.top,w.right,w.bottom)).convert('RGB');assert aftershot.getpixel((x0+150,y0+168))==(0,0,0),'mask not black'
@@ -95,7 +99,7 @@ jobs:
               target=Path('Sample-order-share.png').resolve()
               ed=save.child_window(auto_id='1001',control_type='Edit')
               if ed.exists(timeout=1):ed.click_input()
-              keyboard.send_keys('^a');clip(str(target));keyboard.send_keys('^v');time.sleep(.4)
+              keyboard.send_keys('^a');clip(target.name);keyboard.send_keys('^v');time.sleep(.4)
               shot(save,'05-save-as.png')
               save.child_window(title='Save',control_type='Button').click_input();time.sleep(1.25)
               assert target.exists(), list(Path.cwd().glob('*.png'))
