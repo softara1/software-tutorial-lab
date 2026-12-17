@@ -84,8 +84,10 @@ jobs:
               if found:found[0].click_input()
               else:ui.click(x+342,y+87)
               w=window('Adjustments and Effects');time.sleep(.5);shot(w,seq);vals=info(w);(out/(seq+'.json')).write_text(json.dumps(vals,ensure_ascii=False),encoding='utf-8');return w,vals
+          def spin(vals):
+              return next(q for q in vals if q['type']=='Spinner' and q['box'][1]<200 and q['value']!='')
           def verify(vals,num,label=None):
-              assert any(abs(float(m.group())-num)<.001 for q in vals for v in (q['value'],q['name']) if isinstance(v,str) and (m:=re.match(r'^[-+]?\d+(?:\.\d+)?(?=\s*s\b)',v.strip()))), (num,vals)
+              assert abs(float(spin(vals)['value'])-num)<.001,(num,vals)
               if label:assert any(label in row['name'] for row in vals),(label,vals)
           def close(w):
               tw=d.window(handle=w._hWnd); b=tw.child_window(title='Close',control_type='Button');
@@ -101,9 +103,11 @@ jobs:
               w.activate();ui.press('j',presses=6,interval=.12);time.sleep(.12);shot(w,'03-key-j');p,neg=dialog(w,'04-minus-300');close(p)
               w.activate();ui.press('k',presses=12,interval=.12);time.sleep(.12);shot(w,'05-key-k');p,pos=dialog(w,'06-plus-300')
               verify(zero,0);verify(neg,-.3,'Hastened');verify(pos,.3,'Delayed')
-              sp=next(x for x in pos if x['type']=='Edit' and isinstance(x['value'],str) and x['value'].startswith('0.300'))
+              sp=spin(pos)
               a,b,c,e=sp['box'];ui.click(p.left+(a+c)//2,p.top+(b+e)//2);ui.hotkey('ctrl','a');ui.write('0.000');ui.press('enter');time.sleep(.5)
-              reset=info(p);shot(p,'07-reset');(out/'07-reset.json').write_text(json.dumps(reset,ensure_ascii=False),encoding='utf-8');verify(reset,0)
+              if not p.visible:p,reset=dialog(w,'07-reset')
+              else:reset=info(p);shot(p,'07-reset')
+              (out/'07-reset.json').write_text(json.dumps(reset,ensure_ascii=False),encoding='utf-8');verify(reset,0)
               assert hashlib.sha256(movie.read_bytes()).hexdigest()==src
               (out/'proof.json').write_text(json.dumps({'source':'VideoLAN VLC 3.0.24 x64 on Windows','sample':'audio-sync-demo.mp4 10 fps, flash at 0 ms in each 2 s interval','measured_first_encoded_tone_onset_ms':round(onset*1e3,2),'initial_seconds':0,'six_J_seconds':-.3,'twelve_K_after_six_J_seconds':.3,'after_manual_reset_seconds':0,'input_file_sha256_unchanged':True,'sha256':src},indent=2),encoding='utf-8')
           except Exception:
