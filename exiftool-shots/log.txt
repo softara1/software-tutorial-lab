@@ -1,18 +1,19 @@
-2026-12-18T15:39:21 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
-2026-12-18T15:39:32 cpanm: --> Working on Image::ExifTool
-2026-12-18T15:39:32 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
-2026-12-18T15:39:32 cpanm: Configuring Image-ExifTool-13.68 ... OK
-2026-12-18T15:39:32 cpanm: Building Image-ExifTool-13.68 ... OK
-2026-12-18T15:39:32 cpanm: Successfully installed Image-ExifTool-13.68
-2026-12-18T15:39:32 cpanm: 1 distribution installed
-2026-12-18T15:39:32 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
-2026-12-18T15:39:33 ver=13.68
-2026-12-18T15:39:34 sample tags=[IFD0]          Make                            : SampleCam
+2026-12-18T15:42:32 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
+2026-12-18T15:42:46 cpanm: --> Working on Image::ExifTool
+2026-12-18T15:42:46 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
+2026-12-18T15:42:46 cpanm: Configuring Image-ExifTool-13.68 ... OK
+2026-12-18T15:42:46 cpanm: Building Image-ExifTool-13.68 ... OK
+2026-12-18T15:42:46 cpanm: Successfully installed Image-ExifTool-13.68
+2026-12-18T15:42:46 cpanm: 1 distribution installed
+2026-12-18T15:42:46 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
+2026-12-18T15:42:46 ver=13.68
+2026-12-18T15:42:48 sample tags=[IFD0]          Make                            : SampleCam
 [GPS]           GPSVersionID                    : 2.3.0.0
 [GPS]           GPSLatitudeRef                  : North
 [GPS]           GPSLatitude                     : 24 deg 0' 0.00"
 [GPS]           GPSLongitudeRef                 : East
 [GPS]           GPSLongitude                    : 54 deg 0' 0.00"
 
-2026-12-18T15:39:44 a0-folder
-2026-12-18T15:40:50 FATAL no console window
+2026-12-18T15:42:58 a0-folder
+2026-12-18T15:45:21 console by title hwnd=0
+2026-12-18T15:45:21 FATAL no console window; powershell pids=1076:0,2480:0
