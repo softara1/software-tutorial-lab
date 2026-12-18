@@ -1,26 +1,26 @@
-2026-12-18T15:48:32 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
-2026-12-18T15:48:47 cpanm: --> Working on Image::ExifTool
-2026-12-18T15:48:47 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
-2026-12-18T15:48:47 cpanm: Configuring Image-ExifTool-13.68 ... OK
-2026-12-18T15:48:47 cpanm: Building Image-ExifTool-13.68 ... OK
-2026-12-18T15:48:47 cpanm: Successfully installed Image-ExifTool-13.68
-2026-12-18T15:48:47 cpanm: 1 distribution installed
-2026-12-18T15:48:48 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
-2026-12-18T15:48:48 ver=13.68
-2026-12-18T15:48:49 sample tags=[IFD0]          Make                            : SampleCam
+2026-12-18T15:53:46 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
+2026-12-18T15:53:56 cpanm: --> Working on Image::ExifTool
+2026-12-18T15:53:56 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
+2026-12-18T15:53:56 cpanm: Configuring Image-ExifTool-13.68 ... OK
+2026-12-18T15:53:56 cpanm: Building Image-ExifTool-13.68 ... OK
+2026-12-18T15:53:56 cpanm: Successfully installed Image-ExifTool-13.68
+2026-12-18T15:53:56 cpanm: 1 distribution installed
+2026-12-18T15:53:56 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
+2026-12-18T15:53:56 ver=13.68
+2026-12-18T15:53:57 sample tags=[IFD0]          Make                            : SampleCam
 [GPS]           GPSVersionID                    : 2.3.0.0
 [GPS]           GPSLatitudeRef                  : North
 [GPS]           GPSLatitude                     : 24 deg 0' 0.00"
 [GPS]           GPSLongitudeRef                 : East
 [GPS]           GPSLongitude                    : 54 deg 0' 0.00"
 
-2026-12-18T15:48:59 a0-folder
-2026-12-18T15:50:38 console by title hwnd=524706
-2026-12-18T15:50:38 console hwnd=524706
-2026-12-18T15:50:46 a1-version
-2026-12-18T15:50:53 a2-check-out
-2026-12-18T15:50:59 a3-strip-out
-2026-12-18T15:51:06 a4-verify-out
-2026-12-18T15:51:12 a5-alltags-out
-2026-12-18T15:51:19 a6-both-files
-2026-12-18T15:51:19 finished
+2026-12-18T15:54:07 a0-folder
+2026-12-18T15:55:45 console by title hwnd=328004
+2026-12-18T15:55:45 console hwnd=328004
+2026-12-18T15:55:59 a1-version
+2026-12-18T15:56:06 a2-check-out
+2026-12-18T15:56:12 a3-strip-out
+2026-12-18T15:56:19 a4-verify-out
+2026-12-18T15:56:25 a5-alltags-out
+2026-12-18T15:56:32 a6-both-files
+2026-12-18T15:56:32 finished
