@@ -1,2 +1,5 @@
-2026-12-18T15:33:19 zip=exiftool-13.69_64.zip
-2026-12-18T15:33:19 FATAL download The remote server returned an error: (404) Not Found.
+2026-12-18T15:36:43 zip=exiftool-13.69_64.zip url=https://sourceforge.net/projects/exiftool/files/exiftool-13.69_64.zip/download
+2026-12-18T15:36:43 download failed https://sourceforge.net/projects/exiftool/files/exiftool-13.69_64.zip/download :: The remote server returned an error: (403) Forbidden.
+2026-12-18T15:36:43 download failed https://downloads.sourceforge.net/project/exiftool/exiftool-13.69_64.zip :: The remote server returned an error: (403) Forbidden.
+2026-12-18T15:36:43 download failed https://exiftool.org/exiftool-13.69_64.zip :: The remote server returned an error: (404) Not Found.
+2026-12-18T15:36:43 FATAL all download sources failed
