@@ -1,0 +1,2 @@
+2026-12-18T15:33:19 zip=exiftool-13.69_64.zip
+2026-12-18T15:33:19 FATAL download The remote server returned an error: (404) Not Found.
