@@ -1,5 +1,18 @@
-2026-12-18T15:36:43 zip=exiftool-13.69_64.zip url=https://sourceforge.net/projects/exiftool/files/exiftool-13.69_64.zip/download
-2026-12-18T15:36:43 download failed https://sourceforge.net/projects/exiftool/files/exiftool-13.69_64.zip/download :: The remote server returned an error: (403) Forbidden.
-2026-12-18T15:36:43 download failed https://downloads.sourceforge.net/project/exiftool/exiftool-13.69_64.zip :: The remote server returned an error: (403) Forbidden.
-2026-12-18T15:36:43 download failed https://exiftool.org/exiftool-13.69_64.zip :: The remote server returned an error: (404) Not Found.
-2026-12-18T15:36:43 FATAL all download sources failed
+2026-12-18T15:39:21 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
+2026-12-18T15:39:32 cpanm: --> Working on Image::ExifTool
+2026-12-18T15:39:32 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
+2026-12-18T15:39:32 cpanm: Configuring Image-ExifTool-13.68 ... OK
+2026-12-18T15:39:32 cpanm: Building Image-ExifTool-13.68 ... OK
+2026-12-18T15:39:32 cpanm: Successfully installed Image-ExifTool-13.68
+2026-12-18T15:39:32 cpanm: 1 distribution installed
+2026-12-18T15:39:32 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
+2026-12-18T15:39:33 ver=13.68
+2026-12-18T15:39:34 sample tags=[IFD0]          Make                            : SampleCam
+[GPS]           GPSVersionID                    : 2.3.0.0
+[GPS]           GPSLatitudeRef                  : North
+[GPS]           GPSLatitude                     : 24 deg 0' 0.00"
+[GPS]           GPSLongitudeRef                 : East
+[GPS]           GPSLongitude                    : 54 deg 0' 0.00"
+
+2026-12-18T15:39:44 a0-folder
+2026-12-18T15:40:50 FATAL no console window
