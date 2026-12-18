@@ -172,7 +172,9 @@ Mouse;Shot 'a5-alltags';Log 'a5-alltags'
 $eh2=[WinEnum]::Find('demo')
 if($eh2 -eq [IntPtr]::Zero){$eh2=$eh}
 if($eh2 -ne [IntPtr]::Zero){
- $null=[U32]::ShowWindow($eh2,9);$null=[U32]::MoveWindow($eh2,20,20,960,600,$true)
+ # tuck the console away so the Explorer frame carries only the folder
+ $null=[U32]::ShowWindow($ph,6);Start-Sleep 2
+ $null=[U32]::ShowWindow($eh2,9);$null=[U32]::MoveWindow($eh2,40,40,930,620,$true)
  $null=[U32]::SetForegroundWindow($eh2);Start-Sleep 4
 }else{Log ("no explorer window at the end; visible: " + [WinEnum]::All())}
 Mouse;Shot 'a6-both-files';Log 'a6-both-files'
