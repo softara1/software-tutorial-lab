@@ -30,10 +30,26 @@ Set-Location $work
 # ---- 1. official package from exiftool.org (name read from the live page, never hardcoded) ----
 try{
   $page=(Invoke-WebRequest 'https://exiftool.org/' -UseBasicParsing -UserAgent 'Mozilla/5.0' -TimeoutSec 300).Content
-  $m=[regex]::Match($page,'exiftool-(\d+\.\d+)_64\.zip')
-  if(!$m.Success){Log 'FATAL zip name not found on exiftool.org';exit 1}
-  $zipName=$m.Value;Log "zip=$zipName"
-  Invoke-WebRequest "https://exiftool.org/$zipName" -OutFile "$work\$zipName" -UseBasicParsing -UserAgent 'Mozilla/5.0' -TimeoutSec 600
+  # The page prints the file name but links it off-site (SourceForge today), so read the href and never compose the URL.
+  $m=[regex]::Match($page,'href="([^"]*exiftool-[\d.]+_64\.zip[^"]*)"')
+  if(!$m.Success){Log 'FATAL zip link not found on exiftool.org';exit 1}
+  $zipUrl=$m.Groups[1].Value
+  if($zipUrl -notmatch '^https?://'){ $zipUrl = 'https://exiftool.org/' + $zipUrl.TrimStart('/') }
+  $zipName=[regex]::Match($zipUrl,'exiftool-[\d.]+_64\.zip').Value
+  if(!$zipName){ Log 'FATAL zip name not parseable from link'; exit 1 }
+  Log "zip=$zipName url=$zipUrl"
+  $ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36'
+  $hdr=@{ 'Referer'='https://exiftool.org/' }
+  $alts=@($zipUrl, "https://downloads.sourceforge.net/project/exiftool/$zipName", "https://exiftool.org/$zipName")
+  $ok=$false
+  foreach($u in $alts){
+    try{
+      Invoke-WebRequest $u -OutFile "$work\$zipName" -UseBasicParsing -UserAgent $ua -Headers $hdr -TimeoutSec 600 -MaximumRedirection 10
+      if((Get-Item "$work\$zipName").Length -gt 1000000){ Log "downloaded from $u"; $ok=$true; break }
+      Log "too small from $u"
+    }catch{ Log "download failed $u :: $($_.Exception.Message)" }
+  }
+  if(-not $ok){ Log 'FATAL all download sources failed'; exit 1 }
   Log "sha256=$((Get-FileHash "$work\$zipName" -Algorithm SHA256).Hash.ToLower())"
   Expand-Archive "$work\$zipName" -DestinationPath "$work\exiftool" -Force
 }catch{Log "FATAL download $($_.Exception.Message)";exit 1}
