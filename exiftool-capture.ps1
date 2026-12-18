@@ -89,11 +89,30 @@ if($eh -ne [IntPtr]::Zero){$null=[U32]::MoveWindow($eh,20,20,960,600,$true);Fron
 Mouse;Shot 'a0-folder';Log 'a0-folder'
 
 # ---- 4. PowerShell at the exiftool folder ----
-$ps=Start-Process powershell.exe -ArgumentList '-NoExit','-NoLogo','-Command',"Set-Location '$work\exiftool'; `$Host.UI.RawUI.WindowTitle='ExifTool'|Out-Null" -PassThru
-Start-Sleep 6
-$ph=[IntPtr]::Zero;$t=0
-while($t -lt 60){$p=Get-Process -Id $ps.Id -ErrorAction SilentlyContinue;if($p -and $p.MainWindowHandle -ne [IntPtr]::Zero){$ph=$p.MainWindowHandle;break};Start-Sleep 2;$t+=2}
-if($ph -eq [IntPtr]::Zero){Log 'FATAL no console window';exit 1}
+Start-Process powershell.exe -WindowStyle Normal -ArgumentList '-NoExit','-NoLogo','-Command',"Set-Location '$work\exiftool'; `$Host.UI.RawUI.WindowTitle='ExifTool'|Out-Null" | Out-Null
+Start-Sleep 8
+$ph=[IntPtr]::Zero;$t=0;$cp=$null
+while($t -lt 90){
+  $cp=Get-Process powershell -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Sort-Object StartTime -Descending | Select-Object -First 1
+  if($cp){$ph=$cp.MainWindowHandle;break}
+  Start-Sleep 3;$t+=3
+}
+if($ph -eq [IntPtr]::Zero){
+  # the process object often reports no window handle for a console; look the window up by its title instead
+  Add-Type @"
+using System;using System.Runtime.InteropServices;
+public class WinFind{ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title); }
+"@ -ErrorAction SilentlyContinue
+  $t=0
+  while($t -lt 45){ $h=[WinFind]::FindWindow($null,'ExifTool'); if($h -ne [IntPtr]::Zero){$ph=$h;break}; Start-Sleep 3;$t+=3 }
+  Log "console by title hwnd=$ph"
+}
+if($ph -eq [IntPtr]::Zero){
+  $diag=(Get-Process powershell -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id):$($_.MainWindowHandle)" }) -join ','
+  Log "FATAL no console window; powershell pids=$diag"
+  exit 1
+}
+Log "console hwnd=$ph pid=$(if($cp){$cp.Id}else{0})"
 $null=[U32]::MoveWindow($ph,10,10,1000,700,$true);Front $ph;Start-Sleep 2
 function Cmd($text){[System.Windows.Forms.SendKeys]::SendWait($text);Start-Sleep -Milliseconds 300;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3}
 
