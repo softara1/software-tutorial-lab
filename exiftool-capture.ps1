@@ -98,21 +98,37 @@ while($t -lt 90){
   Start-Sleep 3;$t+=3
 }
 if($ph -eq [IntPtr]::Zero){
-  # the process object often reports no window handle for a console; look the window up by its title instead
+  # Server 2025 may hand the console to a terminal host, so process handles stay zero.
+  # Enumerate visible top-level windows and match the title we set.
   Add-Type @"
-using System;using System.Runtime.InteropServices;
-public class WinFind{ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title); }
+using System;using System.Text;using System.Runtime.InteropServices;using System.Collections.Generic;
+public class WinEnum{
+ public delegate bool EnumProc(IntPtr h, IntPtr l);
+ [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+ [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+ public static IntPtr Find(string needle){
+   IntPtr found=IntPtr.Zero;
+   EnumWindows((h,l)=>{ if(!IsWindowVisible(h)) return true; var sb=new StringBuilder(512); GetWindowText(h,sb,512); var t=sb.ToString(); if(t.IndexOf(needle,StringComparison.OrdinalIgnoreCase)>=0){found=h;return false;} return true;}, IntPtr.Zero);
+   return found;
+ }
+ public static string All(){
+   var o=new List<string>();
+   EnumWindows((h,l)=>{ if(IsWindowVisible(h)){ var sb=new StringBuilder(512); GetWindowText(h,sb,512); var t=sb.ToString(); if(t.Length>0) o.Add(t);} return true;}, IntPtr.Zero);
+   return string.Join(" | ", o);
+ }
+}
 "@ -ErrorAction SilentlyContinue
   $t=0
-  while($t -lt 45){ $h=[WinFind]::FindWindow($null,'ExifTool'); if($h -ne [IntPtr]::Zero){$ph=$h;break}; Start-Sleep 3;$t+=3 }
+  while($t -lt 60){ $h=[WinEnum]::Find('ExifTool'); if($h -eq [IntPtr]::Zero){ $h=[WinEnum]::Find('Windows Terminal') }; if($h -ne [IntPtr]::Zero){$ph=$h;break}; Start-Sleep 3;$t+=3 }
   Log "console by title hwnd=$ph"
+  if($ph -eq [IntPtr]::Zero){ Log ("visible windows: " + [WinEnum]::All()) }
 }
 if($ph -eq [IntPtr]::Zero){
-  $diag=(Get-Process powershell -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id):$($_.MainWindowHandle)" }) -join ','
-  Log "FATAL no console window; powershell pids=$diag"
+  Log 'FATAL no console window'
   exit 1
 }
-Log "console hwnd=$ph pid=$(if($cp){$cp.Id}else{0})"
+Log "console hwnd=$ph"
 $null=[U32]::MoveWindow($ph,10,10,1000,700,$true);Front $ph;Start-Sleep 2
 function Cmd($text){[System.Windows.Forms.SendKeys]::SendWait($text);Start-Sleep -Milliseconds 300;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3}
 
