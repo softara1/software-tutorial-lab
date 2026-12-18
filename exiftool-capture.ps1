@@ -98,6 +98,8 @@ $g.Dispose()
 $bmp.Save("$work\original.jpg",[Drawing.Imaging.ImageFormat]::Jpeg)
 $bmp.Dispose()
 & $exe -overwrite_original -Make=SampleCam -Model=Demo '-GPSLatitude=24.4539' '-GPSLatitudeRef=N' '-GPSLongitude=54.3773' '-GPSLongitudeRef=E' "$work\original.jpg" | Out-Null
+$h0=(Get-FileHash "$work\original.jpg" -Algorithm SHA256).Hash
+Log "original sha256 before=$h0"
 Log "seed gps=$(& $exe -G1 -a -s -GPS:all "$work\original.jpg" | Out-String)"
 
 # ---- 3. Explorer on the working folder ----
@@ -152,7 +154,7 @@ Cmd 'exiftool -ver'
 Mouse;Shot 'a1-version';Log 'a1-version'
 
 # a2: what the original carries before it is shared
-Cmd 'exiftool -G1 -a -s -GPS:all original.jpg'
+Cmd 'exiftool -G1 -a -s -Make -GPS:all original.jpg'
 Mouse;Shot 'a2-original-gps';Log 'a2-original-gps'
 
 # a3: write a copy without the GPS group, original untouched
@@ -160,7 +162,7 @@ Cmd 'exiftool -gps:all= -o clean.jpg original.jpg'
 Mouse;Shot 'a3-clean';Log 'a3-clean'
 
 # a4: the copy answers with nothing
-Cmd 'exiftool -G1 -a -s -GPS:all clean.jpg'
+Cmd 'exiftool -G1 -a -s -Make -GPS:all clean.jpg'
 Mouse;Shot 'a4-clean-gps';Log 'a4-clean-gps'
 
 # a5: the whole tag list of the copy, from the top of a cleared screen
@@ -168,7 +170,23 @@ Cmd 'cls'
 Cmd 'exiftool -G1 -a -s clean.jpg'
 Mouse;Shot 'a5-alltags';Log 'a5-alltags'
 
-# ---- 5. both files in Explorer ----
+# ---- 5. the copy kept the pixels and the original was not touched ----
+$h1=(Get-FileHash "$work\original.jpg" -Algorithm SHA256).Hash
+Log "original sha256 after=$h1 same=$($h0 -eq $h1)"
+function PixHash($p){
+ $img=[Drawing.Image]::FromFile($p);$bmp=New-Object Drawing.Bitmap $img;$w=$bmp.Width;$h=$bmp.Height
+ $rect=New-Object Drawing.Rectangle 0,0,$w,$h
+ $d=$bmp.LockBits($rect,[Drawing.Imaging.ImageLockMode]::ReadOnly,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
+ $bytes=New-Object byte[] ($d.Stride*$h);[Runtime.InteropServices.Marshal]::Copy($d.Scan0,$bytes,0,$bytes.Length);$bmp.UnlockBits($d)
+ $sha=[Security.Cryptography.SHA256]::Create().ComputeHash($bytes)
+ $bmp.Dispose();$img.Dispose()
+ return ("{0}x{1} {2}" -f $w,$h,[BitConverter]::ToString($sha))
+}
+$po=PixHash "$work\original.jpg";Log "pixels original=$po"
+$pc=PixHash "$work\clean.jpg";Log "pixels clean=$pc"
+Log "pixels same=$($po -eq $pc)"
+
+# ---- 6. both files in Explorer ----
 $eh2=[WinEnum]::Find('demo')
 if($eh2 -eq [IntPtr]::Zero){$eh2=$eh}
 if($eh2 -ne [IntPtr]::Zero){
