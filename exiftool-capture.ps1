@@ -24,7 +24,7 @@ function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
 function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 
-$work="$PWD\exiftool-work";New-Item -ItemType Directory -Force $work|Out-Null
+$work=Join-Path $env:USERPROFILE 'Pictures\exiftool-demo';New-Item -ItemType Directory -Force $work|Out-Null
 Set-Location $work
 
 # ---- 1. the tool itself ----
@@ -129,10 +129,12 @@ if($ph -eq [IntPtr]::Zero){
   exit 1
 }
 Log "console hwnd=$ph"
-$null=[U32]::MoveWindow($ph,10,10,1000,700,$true);Front $ph;Start-Sleep 2
+$null=[U32]::MoveWindow($ph,0,0,1024,740,$true);$null=[U32]::ShowWindow($ph,3);Front $ph;Start-Sleep 2
 function Cmd($text){[System.Windows.Forms.SendKeys]::SendWait($text);Start-Sleep -Milliseconds 300;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3}
 
-# a1: prove the executable runs from its folder
+# a1: clean title, then prove the executable runs from its folder
+Cmd '$Host.UI.RawUI.WindowTitle="ExifTool - GPS removal"'
+Start-Sleep 1
 Cmd '.\exiftool -ver'
 Mouse;Shot 'a1-version';Log 'a1-version'
 
