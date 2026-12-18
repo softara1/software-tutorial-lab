@@ -22,10 +22,32 @@ function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
 function Mouse(){[System.Windows.Forms.Cursor]::Position=New-Object Drawing.Point(1000,760)}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
 
-$work='C:\demo';New-Item -ItemType Directory -Force $work|Out-Null
+Add-Type @"
+using System;using System.Text;using System.Runtime.InteropServices;using System.Collections.Generic;
+public class WinEnum{
+ public delegate bool EnumProc(IntPtr h, IntPtr l);
+ [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+ [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+ public static IntPtr Find(string needle){
+ IntPtr found=IntPtr.Zero;
+ EnumWindows((h,l)=>{ if(!IsWindowVisible(h)) return true; var sb=new StringBuilder(512); GetWindowText(h,sb,512); var t=sb.ToString(); if(t.IndexOf(needle,StringComparison.OrdinalIgnoreCase)>=0){found=h;return false;} return true;}, IntPtr.Zero);
+ return found;
+ }
+ public static string All(){
+ var o=new List<string>();
+ EnumWindows((h,l)=>{ if(IsWindowVisible(h)){ var sb=new StringBuilder(512); GetWindowText(h,sb,512); var t=sb.ToString(); if(t.Length>0) o.Add(t);} return true;}, IntPtr.Zero);
+ return string.Join(" | ", o);
+ }
+}
+"@
+$work='C:\demo';$bin='C:\et'
+New-Item -ItemType Directory -Force $work|Out-Null
 Get-ChildItem $work -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force "$work\bin"|Out-Null
+New-Item -ItemType Directory -Force $bin|Out-Null
 Set-Location $work
+# Explorer should show the real names, so file name extensions stay visible
+try{Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' -Name HideFileExt -Value 0}catch{}
 
 # ---- 1. the tool itself ----
 # exiftool.org links its Windows zip to SourceForge, which answers GitHub runners with 403,
@@ -55,7 +77,7 @@ if(-not $etScript){
 }
 if(-not $etScript){ Log 'FATAL exiftool script not found after cpanm'; exit 1 }
 Log "perl=$perlExe script=$etScript"
-$exe = "$work\bin\exiftool.cmd"
+$exe = "$bin\exiftool.cmd"
 Set-Content -Path $exe -Encoding ASCII -Value ('@"' + $perlExe + '" "' + $etScript + '" %*')
 if(!(Test-Path $exe)){Log 'FATAL exiftool wrapper missing';exit 1}
 Log "ver=$(& $exe -ver)"
@@ -82,7 +104,8 @@ Log "seed gps=$(& $exe -G1 -a -s -GPS:all "$work\original.jpg" | Out-String)"
 Start-Process explorer.exe -ArgumentList $work
 Start-Sleep 5
 $eh=[IntPtr]::Zero;$t=0
-while($t -lt 60){$p=Get-Process explorer -ErrorAction SilentlyContinue|Where-Object{$_.MainWindowHandle -ne [IntPtr]::Zero}|Select-Object -First 1;if($p){$eh=$p.MainWindowHandle;break};Start-Sleep 2;$t+=2}
+while($t -lt 60){$h=[WinEnum]::Find('demo');if($h -ne [IntPtr]::Zero){$eh=$h;break};Start-Sleep 2;$t+=2}
+if($eh -eq [IntPtr]::Zero){Log ("no explorer window; visible: " + [WinEnum]::All())}
 if($eh -ne [IntPtr]::Zero){$null=[U32]::MoveWindow($eh,20,20,960,600,$true);Front $eh;Start-Sleep 2}
 Mouse;Shot 'a0-folder';Log 'a0-folder'
 
@@ -146,8 +169,12 @@ Cmd 'exiftool -G1 -a -s clean.jpg'
 Mouse;Shot 'a5-alltags';Log 'a5-alltags'
 
 # ---- 5. both files in Explorer ----
-Start-Sleep 2
-if($eh -ne [IntPtr]::Zero){$null=[U32]::MoveWindow($eh,20,20,960,600,$true);Front $eh;Start-Sleep 3}
+$eh2=[WinEnum]::Find('demo')
+if($eh2 -eq [IntPtr]::Zero){$eh2=$eh}
+if($eh2 -ne [IntPtr]::Zero){
+ $null=[U32]::ShowWindow($eh2,9);$null=[U32]::MoveWindow($eh2,20,20,960,600,$true)
+ $null=[U32]::SetForegroundWindow($eh2);Start-Sleep 4
+}else{Log ("no explorer window at the end; visible: " + [WinEnum]::All())}
 Mouse;Shot 'a6-both-files';Log 'a6-both-files'
 
 # sidecars so the workflow can carry the shots even if the git push fails
