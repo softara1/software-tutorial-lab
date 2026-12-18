@@ -65,7 +65,7 @@ foreach($n in 'notes.txt','report.csv','todo.md'){ Set-Content -Path "$work\$n" 
 Set-Content -Path "$work\notes.txt" -Value ("عوض تك" + [Environment]::NewLine + "PowerShell 7 demo") -Encoding UTF8
 
 # ---- 2. a console running PowerShell 7 ----
-$cmd = "`$env:PATH='$dest;'+`$env:PATH; Set-Location '$work'; `$Host.UI.RawUI.WindowTitle='PowerShell 7 - نسخة'"
+$cmd = "`$env:PATH='$dest;'+`$env:PATH; Set-Location '$work'; `$Host.UI.RawUI.WindowTitle='PowerShell 7'"
 Start-Process $pwsh -ArgumentList '-NoLogo','-NoExit','-Command',$cmd | Out-Null
 Start-Sleep 10
 $ph=[IntPtr]::Zero
