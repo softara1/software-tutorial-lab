@@ -1,24 +1,24 @@
-2026-12-18T16:17:14 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
-2026-12-18T16:17:33 cpanm: --> Working on Image::ExifTool
-2026-12-18T16:17:33 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
-2026-12-18T16:17:33 cpanm: Configuring Image-ExifTool-13.68 ... OK
-2026-12-18T16:17:33 cpanm: Building Image-ExifTool-13.68 ... OK
-2026-12-18T16:17:33 cpanm: Successfully installed Image-ExifTool-13.68
-2026-12-18T16:17:33 cpanm: 1 distribution installed
-2026-12-18T16:17:33 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
-2026-12-18T16:17:33 ver=13.68
-2026-12-18T16:17:34 seed gps=[GPS]           GPSVersionID                    : 2.3.0.0
+2026-12-18T16:19:53 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
+2026-12-18T16:20:09 cpanm: --> Working on Image::ExifTool
+2026-12-18T16:20:09 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
+2026-12-18T16:20:09 cpanm: Configuring Image-ExifTool-13.68 ... OK
+2026-12-18T16:20:09 cpanm: Building Image-ExifTool-13.68 ... OK
+2026-12-18T16:20:09 cpanm: Successfully installed Image-ExifTool-13.68
+2026-12-18T16:20:09 cpanm: 1 distribution installed
+2026-12-18T16:20:10 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
+2026-12-18T16:20:10 ver=13.68
+2026-12-18T16:20:11 seed gps=[GPS]           GPSVersionID                    : 2.3.0.0
 [GPS]           GPSLatitudeRef                  : North
 [GPS]           GPSLatitude                     : 24 deg 27' 14.04"
 [GPS]           GPSLongitudeRef                 : East
 [GPS]           GPSLongitude                    : 54 deg 22' 38.28"
 
-2026-12-18T16:17:44 a0-folder
-2026-12-18T16:17:55 console hwnd=131762
-2026-12-18T16:18:07 a1-version
-2026-12-18T16:18:13 a2-original-gps
-2026-12-18T16:18:20 a3-clean
-2026-12-18T16:18:26 a4-clean-gps
-2026-12-18T16:18:35 a5-alltags
-2026-12-18T16:18:41 a6-both-files
-2026-12-18T16:18:41 finished
+2026-12-18T16:20:21 a0-folder
+2026-12-18T16:20:31 console hwnd=66208
+2026-12-18T16:20:43 a1-version
+2026-12-18T16:20:50 a2-original-gps
+2026-12-18T16:20:56 a3-clean
+2026-12-18T16:21:02 a4-clean-gps
+2026-12-18T16:21:12 a5-alltags
+2026-12-18T16:21:20 a6-both-files
+2026-12-18T16:21:20 finished
