@@ -1,24 +1,29 @@
-2026-12-18T16:19:53 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
-2026-12-18T16:20:09 cpanm: --> Working on Image::ExifTool
-2026-12-18T16:20:09 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
-2026-12-18T16:20:09 cpanm: Configuring Image-ExifTool-13.68 ... OK
-2026-12-18T16:20:09 cpanm: Building Image-ExifTool-13.68 ... OK
-2026-12-18T16:20:09 cpanm: Successfully installed Image-ExifTool-13.68
-2026-12-18T16:20:09 cpanm: 1 distribution installed
-2026-12-18T16:20:10 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
-2026-12-18T16:20:10 ver=13.68
-2026-12-18T16:20:11 seed gps=[GPS]           GPSVersionID                    : 2.3.0.0
+2026-12-18T16:25:14 source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)
+2026-12-18T16:25:28 cpanm: --> Working on Image::ExifTool
+2026-12-18T16:25:28 cpanm: Fetching http://www.cpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz ... OK
+2026-12-18T16:25:28 cpanm: Configuring Image-ExifTool-13.68 ... OK
+2026-12-18T16:25:28 cpanm: Building Image-ExifTool-13.68 ... OK
+2026-12-18T16:25:28 cpanm: Successfully installed Image-ExifTool-13.68
+2026-12-18T16:25:28 cpanm: 1 distribution installed
+2026-12-18T16:25:28 perl=C:\Strawberry\perl\bin\perl.exe script=C:\Strawberry\perl\site\bin\exiftool
+2026-12-18T16:25:28 ver=13.68
+2026-12-18T16:25:29 original sha256 before=8168AD6C30C757AA59D44610E057803E13D6655AB554FABB51D834EBC05DCB8F
+2026-12-18T16:25:29 seed gps=[GPS]           GPSVersionID                    : 2.3.0.0
 [GPS]           GPSLatitudeRef                  : North
 [GPS]           GPSLatitude                     : 24 deg 27' 14.04"
 [GPS]           GPSLongitudeRef                 : East
 [GPS]           GPSLongitude                    : 54 deg 22' 38.28"
 
-2026-12-18T16:20:21 a0-folder
-2026-12-18T16:20:31 console hwnd=66208
-2026-12-18T16:20:43 a1-version
-2026-12-18T16:20:50 a2-original-gps
-2026-12-18T16:20:56 a3-clean
-2026-12-18T16:21:02 a4-clean-gps
-2026-12-18T16:21:12 a5-alltags
-2026-12-18T16:21:20 a6-both-files
-2026-12-18T16:21:20 finished
+2026-12-18T16:25:40 a0-folder
+2026-12-18T16:25:50 console hwnd=66168
+2026-12-18T16:26:02 a1-version
+2026-12-18T16:26:08 a2-original-gps
+2026-12-18T16:26:15 a3-clean
+2026-12-18T16:26:21 a4-clean-gps
+2026-12-18T16:26:31 a5-alltags
+2026-12-18T16:26:31 original sha256 after=8168AD6C30C757AA59D44610E057803E13D6655AB554FABB51D834EBC05DCB8F same=True
+2026-12-18T16:26:31 pixels original=1400x900 4F-99-8F-2C-B4-B8-84-63-15-C1-81-00-CC-21-FA-23-D8-B9-5B-65-37-EC-12-B1-E2-4B-F5-AD-37-AE-21-54
+2026-12-18T16:26:31 pixels clean=1400x900 4F-99-8F-2C-B4-B8-84-63-15-C1-81-00-CC-21-FA-23-D8-B9-5B-65-37-EC-12-B1-E2-4B-F5-AD-37-AE-21-54
+2026-12-18T16:26:31 pixels same=True
+2026-12-18T16:26:39 a6-both-files
+2026-12-18T16:26:39 finished
