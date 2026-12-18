@@ -15,7 +15,7 @@ public class U32{
  public struct RECT{public int Left;public int Top;public int Right;public int Bottom;}
 }
 "@
-$out="$PWD\exiftool-shots";New-Item -ItemType Directory -Force $out|Out-Null;Remove-Item "$out\*" -Force -ErrorAction SilentlyContinue
+$out="$PWD\ps7-shots";New-Item -ItemType Directory -Force $out|Out-Null;Remove-Item "$out\*" -Force -ErrorAction SilentlyContinue
 $sh=New-Object -ComObject Shell.Application;$sh.MinimizeAll()
 function Shot($n){Start-Sleep 2;$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($bmp);$g.CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size);$bmp.Save("$out\$n.png");$g.Dispose();$bmp.Dispose()}
 function Log($m){Add-Content "$out\log.txt" "$(Get-Date -Format s) $m"}
