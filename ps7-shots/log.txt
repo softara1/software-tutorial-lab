@@ -1,0 +1,11 @@
+2026-12-18T17:43:45 source=GitHub PowerShell/PowerShell release v7.7.1 (win-x64 zip)
+2026-12-18T17:45:25 downloaded zip=115465936 bytes
+2026-12-18T17:45:40 pwsh=C:\ps7\pwsh.exe
+2026-12-18T17:45:40 ver=7.7.1
+2026-12-18T17:45:51 console hwnd=328180
+2026-12-18T17:46:05 a1-version
+2026-12-18T17:46:12 a2-listing
+2026-12-18T17:46:18 a3-content
+2026-12-18T17:46:25 a4-measure
+2026-12-18T17:46:34 a5-psversiontable
+2026-12-18T17:46:34 finished
