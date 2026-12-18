@@ -76,7 +76,7 @@ $g.FillRectangle($sand,0,780,1400,120)
 $g.Dispose()
 $bmp.Save("$work\sample.jpg",[Drawing.Imaging.ImageFormat]::Jpeg)
 $bmp.Dispose()
-& $exe -overwrite_original -Make=SampleCam -Model=Demo -GPSLatitude=24.4539 -GPSLatitudeRef=N -GPSLongitude=54.3773 -GPSLongitudeRef=E "$work\sample.jpg" | Out-Null
+& $exe -overwrite_original -Make=SampleCam -Model=Demo '-GPSLatitude=24.4539' '-GPSLatitudeRef=N' '-GPSLongitude=54.3773' '-GPSLongitudeRef=E' "$work\sample.jpg" | Out-Null
 Log "sample tags=$(& $exe -G1 -a -s -Make -GPS:all "$work\sample.jpg" | Out-String)"
 
 # ---- 3. Explorer on the folder ----
