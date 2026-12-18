@@ -27,37 +27,38 @@ function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawin
 $work="$PWD\exiftool-work";New-Item -ItemType Directory -Force $work|Out-Null
 Set-Location $work
 
-# ---- 1. official package from exiftool.org (name read from the live page, never hardcoded) ----
-try{
-  $page=(Invoke-WebRequest 'https://exiftool.org/' -UseBasicParsing -UserAgent 'Mozilla/5.0' -TimeoutSec 300).Content
-  # The page prints the file name but links it off-site (SourceForge today), so read the href and never compose the URL.
-  $m=[regex]::Match($page,'href="([^"]*exiftool-[\d.]+_64\.zip[^"]*)"')
-  if(!$m.Success){Log 'FATAL zip link not found on exiftool.org';exit 1}
-  $zipUrl=$m.Groups[1].Value
-  if($zipUrl -notmatch '^https?://'){ $zipUrl = 'https://exiftool.org/' + $zipUrl.TrimStart('/') }
-  $zipName=[regex]::Match($zipUrl,'exiftool-[\d.]+_64\.zip').Value
-  if(!$zipName){ Log 'FATAL zip name not parseable from link'; exit 1 }
-  Log "zip=$zipName url=$zipUrl"
-  $ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Safari/537.36'
-  $hdr=@{ 'Referer'='https://exiftool.org/' }
-  $alts=@($zipUrl, "https://downloads.sourceforge.net/project/exiftool/$zipName", "https://exiftool.org/$zipName")
-  $ok=$false
-  foreach($u in $alts){
-    try{
-      Invoke-WebRequest $u -OutFile "$work\$zipName" -UseBasicParsing -UserAgent $ua -Headers $hdr -TimeoutSec 600 -MaximumRedirection 10
-      if((Get-Item "$work\$zipName").Length -gt 1000000){ Log "downloaded from $u"; $ok=$true; break }
-      Log "too small from $u"
-    }catch{ Log "download failed $u :: $($_.Exception.Message)" }
-  }
-  if(-not $ok){ Log 'FATAL all download sources failed'; exit 1 }
-  Log "sha256=$((Get-FileHash "$work\$zipName" -Algorithm SHA256).Hash.ToLower())"
-  Expand-Archive "$work\$zipName" -DestinationPath "$work\exiftool" -Force
-}catch{Log "FATAL download $($_.Exception.Message)";exit 1}
-$exeSrc=(Get-ChildItem "$work\exiftool" -Recurse -Filter 'exiftool(-k).exe' | Select-Object -First 1).FullName
-if(!$exeSrc){$exeSrc=(Get-ChildItem "$work\exiftool" -Recurse -Filter '*.exe' | Select-Object -First 1).FullName}
-Copy-Item $exeSrc "$work\exiftool\exiftool.exe" -Force
-$exe="$work\exiftool\exiftool.exe"
-if(!(Test-Path $exe)){Log 'FATAL exiftool.exe missing';exit 1}
+# ---- 1. the tool itself ----
+# exiftool.org now links its Windows zip to SourceForge, which answers GitHub runners with 403,
+# so the Windows copy comes from CPAN (Image::ExifTool) on Strawberry Perl. Recorded in the log and on screen.
+Log 'source=CPAN Image::ExifTool on Strawberry Perl (exiftool.org zip is SourceForge-hosted and returns 403 to runners)'
+$env:PERL_MM_USE_DEFAULT='1'
+$installed=$false
+if(Get-Command cpanm -ErrorAction SilentlyContinue){
+  try{
+    $cpanlog = & cpanm --notest Image::ExifTool 2>&1 | Out-String
+    $installed=$true
+    ($cpanlog -split "`n") | Where-Object { $_ -match '\S' } | Select-Object -Last 6 | ForEach-Object { Log ("cpanm: " + $_.Trim()) }
+  }catch{ Log "cpanm failed: $($_.Exception.Message)" }
+}
+if(-not $installed){
+  Log 'cpanm unavailable; falling back to perl -MCPAN'
+  try{
+    $cpanlog = & perl -MCPAN -e "install Image::ExifTool" 2>&1 | Out-String
+    ($cpanlog -split "`n") | Where-Object { $_ -match '\S' } | Select-Object -Last 6 | ForEach-Object { Log ("cpan: " + $_.Trim()) }
+  }catch{ Log "FATAL cpan $($_.Exception.Message)"; exit 1 }
+}
+$perlExe = (Get-Command perl.exe -ErrorAction SilentlyContinue).Source
+if(-not $perlExe){ $perlExe = 'C:\Strawberry\perl\bin\perl.exe' }
+$etScript = @('C:\Strawberry\perl\site\bin\exiftool','C:\Strawberry\perl\bin\exiftool') | Where-Object { Test-Path $_ } | Select-Object -First 1
+if(-not $etScript){
+  $etScript = (Get-ChildItem 'C:\Strawberry' -Recurse -Filter 'exiftool' -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match '\\bin\\' } | Select-Object -First 1).FullName
+}
+if(-not $etScript){ Log 'FATAL exiftool script not found after cpanm'; exit 1 }
+Log "perl=$perlExe script=$etScript"
+New-Item -ItemType Directory -Force "$work\exiftool" | Out-Null
+$exe = "$work\exiftool\exiftool.cmd"
+Set-Content -Path $exe -Encoding ASCII -Value ('@"' + $perlExe + '" "' + $etScript + '" %*')
+if(!(Test-Path $exe)){Log 'FATAL exiftool wrapper missing';exit 1}
 Log "ver=$(& $exe -ver)"
 
 # ---- 2. a synthetic photo, then fake GPS added with exiftool itself ----
@@ -84,7 +85,7 @@ Start-Sleep 5
 $eh=[IntPtr]::Zero;$t=0
 while($t -lt 60){$p=Get-Process explorer -ErrorAction SilentlyContinue|Where-Object{$_.MainWindowHandle -ne [IntPtr]::Zero}|Select-Object -First 1;if($p){$eh=$p.MainWindowHandle;break};Start-Sleep 2;$t+=2}
 if($eh -ne [IntPtr]::Zero){$null=[U32]::MoveWindow($eh,20,20,960,600,$true);Front $eh;Start-Sleep 2}
-# open the exiftool folder so exiftool.exe and exiftool_files are visible next to the image
+# open the exiftool folder so the exiftool wrapper sits next to the image
 Mouse;Shot 'a0-folder';Log 'a0-folder'
 
 # ---- 4. PowerShell at the exiftool folder ----
@@ -97,23 +98,23 @@ $null=[U32]::MoveWindow($ph,10,10,1000,700,$true);Front $ph;Start-Sleep 2
 function Cmd($text){[System.Windows.Forms.SendKeys]::SendWait($text);Start-Sleep -Milliseconds 300;[System.Windows.Forms.SendKeys]::SendWait('{ENTER}');Start-Sleep 3}
 
 # a1: prove the executable runs from its folder
-Cmd '.\exiftool.exe -ver'
+Cmd '.\exiftool -ver'
 Mouse;Shot 'a1-version';Log 'a1-version'
 
 # a2/a3: inspect before sharing (GPS tags plus Make)
-Cmd '.\exiftool.exe -G1 -a -s -Make -GPS:all ..\sample.jpg'
+Cmd '.\exiftool -G1 -a -s -Make -GPS:all ..\sample.jpg'
 Mouse;Shot 'a2-check-out';Log 'a2-check-out'
 
 # a4: write a new file without the GPS group, original untouched
-Cmd '.\exiftool.exe -gps:all= -o ..\share.jpg ..\sample.jpg'
+Cmd '.\exiftool -gps:all= -o ..\share.jpg ..\sample.jpg'
 Mouse;Shot 'a3-strip-out';Log 'a3-strip-out'
 
 # a5: verify the new file
-Cmd '.\exiftool.exe -G1 -a -s -Make -GPS:all ..\share.jpg'
+Cmd '.\exiftool -G1 -a -s -Make -GPS:all ..\share.jpg'
 Mouse;Shot 'a4-verify-out';Log 'a4-verify-out'
 
 # a6: every tag in the new file (GPS is not the only way a place can show)
-Cmd '.\exiftool.exe -G1 -a -s ..\share.jpg'
+Cmd '.\exiftool -G1 -a -s ..\share.jpg'
 Mouse;Shot 'a5-alltags-out';Log 'a5-alltags-out'
 
 # ---- 5. both files side by side in Explorer ----
