@@ -2,7 +2,8 @@
 # Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
 # v1 died on the exe name (DiskMark64.exe). v2/v3 pressed All by coordinate and nothing happened.
 # v4 re-ran elevated. v5 found the All button as a real child Button window and pressed it with
-# window messages (synthetic mouse clicks never reached it). v6 waits for the real end of the run.
+# window messages (synthetic mouse clicks never reached it). v7 waits on CrystalDiskMark's own
+# DiskSpd child process and keeps a shot every two minutes.
 # window message to the child control, BM_CLICK, and a real mouse click after AppActivate.
 param([string]$WorkDir='')
 if($WorkDir){ Set-Location $WorkDir }
@@ -124,20 +125,21 @@ Log "started=$started"
 Shot 'cdm-03-running'
 
 # ---- 5. wait for the run to finish ----
-# A 1 GiB / 3-pass All run on a cloud VM takes minutes, and the rows only repaint once per pass,
-# so a short "stable" window is not proof of completion (v5 stopped at 60 s mid-run). The drive
-# combo shows free space: it drops while the test file exists and comes back when the run ends.
-$stable=0;$last=$pre;$elapsed=0
-while($elapsed -lt 900){
+# The free-space figure in the drive box drops to its final value the moment the test file is
+# created, so it is not a progress signal (v6 proved that). Watch CrystalDiskMark's own DiskSpd
+# child process instead, take a shot every 2 minutes, and keep the final one.
+$stable=0;$last=$pre;$elapsed=0;$seenSpd=$false
+while($elapsed -lt 1500){
   Start-Sleep 20;$elapsed+=20
   $cur=HashCrop(($r.Left+120),($r.Top+120),560,420)
   if($cur -ne $last){$started=$true;$stable=0}else{$stable++}
   $last=$cur
-  $sbd=New-Object System.Text.StringBuilder 256; [U32]::GetWindowText($dwin,$sbd,256)|Out-Null
-  $dtxt=$sbd.ToString()
-  if(($elapsed % 60) -eq 0){Log "t=$elapsed stable=$stable drive=$dtxt"}
-  if($drive0 -ne '' -and $elapsed -ge 180 -and $dtxt -eq $drive0){Log "free space back to start after ~$elapsed s";break}
-  if($elapsed -ge 420 -and $stable -ge 9){Log "grid stable 180 s after ~$elapsed s";break}
+  $spd=@(Get-Process -Name 'diskspd*' -ErrorAction SilentlyContinue)
+  if($spd.Count -gt 0){$seenSpd=$true}
+  if(($elapsed % 60) -eq 0){Log "t=$elapsed stable=$stable diskspd=$($spd.Count)"}
+  if(($elapsed % 120) -eq 0){Shot "cdm-run-$elapsed"}
+  if($seenSpd -and $spd.Count -eq 0 -and $stable -ge 6){Log "diskspd gone and grid stable after ~$elapsed s";break}
+  if($elapsed -ge 900 -and $stable -ge 9){Log "grid stable 180 s after ~$elapsed s";break}
 }
 Start-Sleep 5
 Shot 'cdm-04-results'
