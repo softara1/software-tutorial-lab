@@ -1,7 +1,8 @@
 # crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
 # Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
 # v1 died on the exe name (DiskMark64.exe). v2/v3 pressed All by coordinate and nothing happened.
-# v4 re-ran elevated. v5 diagnoses the control under the All button and presses it three ways:
+# v4 re-ran elevated. v5 found the All button as a real child Button window and pressed it with
+# window messages (synthetic mouse clicks never reached it). v6 waits for the real end of the run.
 # window message to the child control, BM_CLICK, and a real mouse click after AppActivate.
 param([string]$WorkDir='')
 if($WorkDir){ Set-Location $WorkDir }
@@ -102,6 +103,11 @@ Shot 'cdm-02-app'
 $r=New-Object U32+RECT;[U32]::GetWindowRect($h,[ref]$r)|Out-Null
 Log "window rect=$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"
 $pre=HashCrop(($r.Left+120),($r.Top+120),560,420)
+$dpt=New-Object U32+POINT; $dpt.X=$r.Left+320; $dpt.Y=$r.Top+78
+$dwin=[U32]::WindowFromPoint($dpt)
+$sb0=New-Object System.Text.StringBuilder 256; [U32]::GetWindowText($dwin,$sb0,256)|Out-Null
+$drive0=$sb0.ToString()
+Log "drive text before press: $drive0"
 $started=$false
 try{Add-Type -AssemblyName Microsoft.VisualBasic;[Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)|Out-Null;Log 'appactivated'}catch{Log "appactivate failed $($_.Exception.Message)"}
 Start-Sleep 1
@@ -118,15 +124,22 @@ Log "started=$started"
 Shot 'cdm-03-running'
 
 # ---- 5. wait for the run to finish ----
+# A 1 GiB / 3-pass All run on a cloud VM takes minutes, and the rows only repaint once per pass,
+# so a short "stable" window is not proof of completion (v5 stopped at 60 s mid-run). The drive
+# combo shows free space: it drops while the test file exists and comes back when the run ends.
 $stable=0;$last=$pre;$elapsed=0
-while($elapsed -lt 420){
+while($elapsed -lt 900){
   Start-Sleep 20;$elapsed+=20
   $cur=HashCrop(($r.Left+120),($r.Top+120),560,420)
   if($cur -ne $last){$started=$true;$stable=0}else{$stable++}
   $last=$cur
-  if($started -and $stable -ge 3){Log "test finished after ~$elapsed s";break}
+  $sbd=New-Object System.Text.StringBuilder 256; [U32]::GetWindowText($dwin,$sbd,256)|Out-Null
+  $dtxt=$sbd.ToString()
+  if(($elapsed % 60) -eq 0){Log "t=$elapsed stable=$stable drive=$dtxt"}
+  if($drive0 -ne '' -and $elapsed -ge 180 -and $dtxt -eq $drive0){Log "free space back to start after ~$elapsed s";break}
+  if($elapsed -ge 420 -and $stable -ge 9){Log "grid stable 180 s after ~$elapsed s";break}
 }
-Start-Sleep 3
+Start-Sleep 5
 Shot 'cdm-04-results'
 
 # ---- 6. log text and combo values ----
