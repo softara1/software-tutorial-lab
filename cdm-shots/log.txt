@@ -1,16 +1,20 @@
-2026-12-19T17:06:17 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0 admin=True
-2026-12-19T17:06:26 site shot exists=True
-2026-12-19T17:12:55 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
-2026-12-19T17:12:55 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
-2026-12-19T17:13:10 shot cdm-02-app
-2026-12-19T17:13:10 window rect=10,10,910,710
-2026-12-19T17:13:11 appactivated
-2026-12-19T17:13:12 under 57,88 -> hwnd=328178 class=Button text=All
-2026-12-19T17:13:12 sent BM_CLICK
-2026-12-19T17:13:12 sent WM_LBUTTONDOWN/UP to client 36,24
-2026-12-19T17:13:16 grid changed after message press at 57,88
-2026-12-19T17:13:16 started=True
-2026-12-19T17:13:16 shot cdm-03-running
-2026-12-19T17:14:16 test finished after ~60 s
-2026-12-19T17:14:19 shot cdm-04-results
-2026-12-19T17:14:19 done
+2026-12-19T17:23:06 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0 admin=True
+2026-12-19T17:23:15 site shot exists=True
+2026-12-19T17:27:31 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
+2026-12-19T17:27:31 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
+2026-12-19T17:27:46 shot cdm-02-app
+2026-12-19T17:27:46 window rect=10,10,910,710
+2026-12-19T17:27:46 drive text before press:  CrystalDiskMark 9.0.3 x64 [Admin] 
+2026-12-19T17:27:46 appactivated
+2026-12-19T17:27:47 under 57,88 -> hwnd=393678 class=Button text=All
+2026-12-19T17:27:47 sent BM_CLICK
+2026-12-19T17:27:48 sent WM_LBUTTONDOWN/UP to client 36,24
+2026-12-19T17:27:52 grid changed after message press at 57,88
+2026-12-19T17:27:52 started=True
+2026-12-19T17:27:52 shot cdm-03-running
+2026-12-19T17:28:52 t=60 stable=3 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
+2026-12-19T17:29:52 t=120 stable=6 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
+2026-12-19T17:30:52 t=180 stable=9 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
+2026-12-19T17:30:52 free space back to start after ~180 s
+2026-12-19T17:30:57 shot cdm-04-results
+2026-12-19T17:30:57 done
