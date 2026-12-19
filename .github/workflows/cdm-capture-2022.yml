@@ -1,10 +1,8 @@
+# Inert on purpose: winget produced no package on the windows-2022 image, so this workflow is kept
+# manual-only and never runs on a push. Use cdm-capture.yml on windows-latest instead.
 name: cdm-capture-2022
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '**cdm-capture-2022*'
-      - '**crystaldiskmark-capture*'
 permissions:
   contents: write
 jobs:
