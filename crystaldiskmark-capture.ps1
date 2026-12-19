@@ -1,7 +1,9 @@
 # crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
 # Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
-# v2: CDM's binary is DiskMark64.exe / DiskMark32.exe, not CrystalDiskMark.exe (v1 died here);
-#     wider exe search roots, longer wait for the Edge screenshot.
+# v2: CDM's binary is DiskMark64.exe / DiskMark32.exe, not CrystalDiskMark.exe (v1 died here).
+# v3: UIA exposes no buttons, so press All by coordinate at the button centre measured from the
+#     real window (47,78 from the window origin); force a repaint after MoveWindow and hide the
+#     console so the frame is clean; try several nearby points until the results grid changes.
 $ErrorActionPreference='Continue'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
@@ -61,6 +63,11 @@ if($h -eq 0){Start-Sleep 6;$p.Refresh();$h=$p.MainWindowHandle}
 if($h -eq 0){Log 'FATAL no main window';exit 1}
 [U32]::MoveWindow($h,10,10,900,700,$true)|Out-Null
 Front $h
+Start-Sleep 1
+$null=[U32]::ShowWindow($h,6); Start-Sleep 1; $null=[U32]::ShowWindow($h,9); Start-Sleep 1
+$con=(Get-Process -Id $PID).MainWindowHandle
+if($con -ne 0 -and $con -ne $h){$null=[U32]::ShowWindow($con,6); Log 'console minimized'}
+Front $h
 Start-Sleep 2
 Shot 'cdm-02-app'
 
@@ -75,25 +82,27 @@ $names=@();foreach($b in $btns){$names+=$b.Current.Name}
 Log "uia buttons: $($names -join ' | ')"
 $all=$btns|Where-Object{$_.Current.Name -eq 'All'}|Select-Object -First 1
 $r=New-Object U32+RECT;[U32]::GetWindowRect($h,[ref]$r)|Out-Null
+Log "window rect=$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"
 $pre=HashCrop(($r.Left+120),($r.Top+120),560,420)
+$started=$false
+$points=@(@(47,78),@(57,88),@(40,80),@(60,95))
 if($all){
   Log "All button rect=$($all.Current.BoundingRectangle)"
   try{$all.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke();Log 'invoked All via UIA'}catch{Log "invoke failed $($_.Exception.Message)"}
-}else{
-  Log 'no UIA All button; coordinate click'
-  ClickAt ($r.Left+60) ($r.Top+120)
-}
-Start-Sleep 8
-$post=HashCrop(($r.Left+120),($r.Top+120),560,420)
-$started=($pre -ne $post)
-Log "grid changed=$started"
-if(-not $started){
-  Log 'first press changed nothing; second attempt via coordinate click'
-  ClickAt ($r.Left+60) ($r.Top+120)
   Start-Sleep 8
   $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
-  $started=($pre -ne $post)
-  Log "grid changed after second press=$started"
+  $started=($pre -ne $post); Log "grid changed after uia=$started"
+}
+if(-not $started){
+  foreach($pt in $points){
+    $x=$r.Left+$pt[0]; $y=$r.Top+$pt[1]
+    Log "coordinate click at $x,$y"
+    ClickAt $x $y
+    Start-Sleep 6
+    $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
+    $started=($pre -ne $post); Log "grid changed=$started"
+    if($started){break}
+  }
 }
 Shot 'cdm-03-running'
 
