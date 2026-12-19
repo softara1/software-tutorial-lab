@@ -1,0 +1,3 @@
+2026-12-19T15:45:42 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0
+2026-12-19T15:45:46 site shot exists=False
+2026-12-19T15:51:03 FATAL CrystalDiskMark.exe not found after winget
