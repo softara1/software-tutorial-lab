@@ -1,3 +1,15 @@
+# v4: CrystalDiskMark re-launches itself elevated ("[Admin]" in the title), and Windows UIPI drops
+#     synthetic mouse input from a non-elevated process - that is why every click in v3 did nothing.
+#     The script now re-runs itself elevated, then presses All.
+param([string]$WorkDir='')
+if($WorkDir){ Set-Location $WorkDir }
+$isAdmin=([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if(-not $isAdmin){
+  $a=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$PSCommandPath+'"'),'-WorkDir',('"'+$PWD.Path+'"'))
+  $p=Start-Process powershell -Verb RunAs -ArgumentList $a -PassThru
+  if($p){ $null=$p.WaitForExit(1200000) }
+  exit
+}
 # crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
 # Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
 # v2: CDM's binary is DiskMark64.exe / DiskMark32.exe, not CrystalDiskMark.exe (v1 died here).
