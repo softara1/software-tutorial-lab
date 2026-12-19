@@ -1,20 +1,39 @@
-2026-12-19T17:23:06 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0 admin=True
-2026-12-19T17:23:15 site shot exists=True
-2026-12-19T17:27:31 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
-2026-12-19T17:27:31 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
-2026-12-19T17:27:46 shot cdm-02-app
-2026-12-19T17:27:46 window rect=10,10,910,710
-2026-12-19T17:27:46 drive text before press:  CrystalDiskMark 9.0.3 x64 [Admin] 
-2026-12-19T17:27:46 appactivated
-2026-12-19T17:27:47 under 57,88 -> hwnd=393678 class=Button text=All
-2026-12-19T17:27:47 sent BM_CLICK
-2026-12-19T17:27:48 sent WM_LBUTTONDOWN/UP to client 36,24
-2026-12-19T17:27:52 grid changed after message press at 57,88
-2026-12-19T17:27:52 started=True
-2026-12-19T17:27:52 shot cdm-03-running
-2026-12-19T17:28:52 t=60 stable=3 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
-2026-12-19T17:29:52 t=120 stable=6 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
-2026-12-19T17:30:52 t=180 stable=9 drive= CrystalDiskMark 9.0.3 x64 [Admin] 
-2026-12-19T17:30:52 free space back to start after ~180 s
-2026-12-19T17:30:57 shot cdm-04-results
-2026-12-19T17:30:57 done
+2026-12-19T17:39:52 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0 admin=True
+2026-12-19T17:40:01 site shot exists=True
+2026-12-19T17:50:41 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
+2026-12-19T17:50:41 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
+2026-12-19T17:50:56 shot cdm-02-app
+2026-12-19T17:50:56 window rect=10,10,910,710
+2026-12-19T17:50:56 drive text before press:  CrystalDiskMark 9.0.3 x64 [Admin] 
+2026-12-19T17:50:57 appactivated
+2026-12-19T17:50:58 under 57,88 -> hwnd=328082 class=Button text=All
+2026-12-19T17:50:58 sent BM_CLICK
+2026-12-19T17:50:58 sent WM_LBUTTONDOWN/UP to client 36,24
+2026-12-19T17:51:02 grid changed after message press at 57,88
+2026-12-19T17:51:02 started=True
+2026-12-19T17:51:02 shot cdm-03-running
+2026-12-19T17:52:02 t=60 stable=3 diskspd=0
+2026-12-19T17:53:02 t=120 stable=6 diskspd=0
+2026-12-19T17:53:02 shot cdm-run-120
+2026-12-19T17:54:02 t=180 stable=9 diskspd=0
+2026-12-19T17:55:02 t=240 stable=12 diskspd=0
+2026-12-19T17:55:02 shot cdm-run-240
+2026-12-19T17:56:02 t=300 stable=15 diskspd=0
+2026-12-19T17:57:02 t=360 stable=18 diskspd=0
+2026-12-19T17:57:02 shot cdm-run-360
+2026-12-19T17:58:02 t=420 stable=21 diskspd=0
+2026-12-19T17:59:02 t=480 stable=24 diskspd=0
+2026-12-19T17:59:02 shot cdm-run-480
+2026-12-19T18:00:02 t=540 stable=27 diskspd=0
+2026-12-19T18:01:02 t=600 stable=30 diskspd=0
+2026-12-19T18:01:02 shot cdm-run-600
+2026-12-19T18:02:02 t=660 stable=33 diskspd=0
+2026-12-19T18:03:02 t=720 stable=36 diskspd=0
+2026-12-19T18:03:02 shot cdm-run-720
+2026-12-19T18:04:02 t=780 stable=39 diskspd=0
+2026-12-19T18:05:02 t=840 stable=42 diskspd=0
+2026-12-19T18:05:02 shot cdm-run-840
+2026-12-19T18:06:03 t=900 stable=45 diskspd=0
+2026-12-19T18:06:03 grid stable 180 s after ~900 s
+2026-12-19T18:06:08 shot cdm-04-results
+2026-12-19T18:06:08 done
