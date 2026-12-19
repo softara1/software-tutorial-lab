@@ -1,5 +1,7 @@
 # crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
 # Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
+# v2: CDM's binary is DiskMark64.exe / DiskMark32.exe, not CrystalDiskMark.exe (v1 died here);
+#     wider exe search roots, longer wait for the Edge screenshot.
 $ErrorActionPreference='Continue'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
@@ -29,14 +31,26 @@ Log "runner=$env:COMPUTERNAME os=$([System.Environment]::OSVersion.VersionString
 $edge=@("C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe","C:\Program Files\Microsoft\Edge\Application\msedge.exe")|Where-Object{Test-Path $_}|Select-Object -First 1
 if($edge){
   & $edge --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=8000 --window-size=1200,900 --screenshot="$out\cdm-01-site.png" "https://crystalmark.info/en/download/" 2>$null
-  Start-Sleep 4
+  for($i=0;$i -lt 6;$i++){ if(Test-Path "$out\cdm-01-site.png"){break}; Start-Sleep 3 }
   Log "site shot exists=$([bool](Test-Path "$out\cdm-01-site.png"))"
 }else{Log 'FATAL msedge not found'}
 
 # ---- 2. install CrystalDiskMark from winget (official package) ----
 winget install --id CrystalDewWorld.CrystalDiskMark -e --silent --accept-package-agreements --accept-source-agreements 2>&1 | Tee-Object -FilePath "$out\winget.txt" | Out-Null
-$exe=Get-ChildItem "C:\Program Files","C:\Program Files (x86)" -Recurse -Filter 'CrystalDiskMark*.exe' -ErrorAction SilentlyContinue | Where-Object{$_.Name -notmatch 'unins|setup'} | Select-Object -First 1
-if(!$exe){Log 'FATAL CrystalDiskMark.exe not found after winget';exit 1}
+Start-Sleep 5
+$roots=@("$env:ProgramFiles","${env:ProgramFiles(x86)}","$env:LOCALAPPDATA\Programs","$env:LOCALAPPDATA\Microsoft\WinGet\Packages","$env:ProgramData")
+$cands=@()
+foreach($r in $roots){
+  if($r -and (Test-Path $r)){
+    foreach($f in @('DiskMark*.exe','CrystalDiskMark*.exe')){
+      $cands += Get-ChildItem $r -Recurse -Filter $f -ErrorAction SilentlyContinue | Where-Object{$_.Name -notmatch 'unins|setup'}
+    }
+  }
+}
+Log "exe candidates: $(($cands | ForEach-Object{$_.FullName}) -join ' ; ')"
+$exe=$cands | Where-Object{$_.Name -match '^(DiskMark|CrystalDiskMark)(64)?\.exe$'} | Select-Object -First 1
+if(!$exe){$exe=$cands | Select-Object -First 1}
+if(!$exe){Log 'FATAL CrystalDiskMark exe not found after winget';exit 1}
 Log "exe=$($exe.FullName) ver=$($exe.VersionInfo.FileVersion)"
 
 # ---- 3. launch, park the window at a fixed rect for stable crops ----
@@ -71,12 +85,21 @@ if($all){
 }
 Start-Sleep 8
 $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
-Log "grid changed=$($pre -ne $post)"
+$started=($pre -ne $post)
+Log "grid changed=$started"
+if(-not $started){
+  Log 'first press changed nothing; second attempt via coordinate click'
+  ClickAt ($r.Left+60) ($r.Top+120)
+  Start-Sleep 8
+  $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
+  $started=($pre -ne $post)
+  Log "grid changed after second press=$started"
+}
 Shot 'cdm-03-running'
 
 # ---- 5. wait for the run to finish (grid stable for 3 checks after changing) ----
-$stable=0;$last=$post;$started=($pre -ne $post);$elapsed=0
-while($elapsed -lt 900){
+$stable=0;$last=$post;$elapsed=0
+while($elapsed -lt 600){
   Start-Sleep 20;$elapsed+=20
   $cur=HashCrop(($r.Left+120),($r.Top+120),560,420)
   if($cur -ne $last){$started=$true;$stable=0}else{$stable++}
@@ -92,4 +115,13 @@ try{
   $texts=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$tc)
   foreach($t in $texts){ if($t.Current.Name){Log "txt: $($t.Current.Name)"} }
 }catch{Log "uia text error $($_.Exception.Message)"}
+try{
+  $cc=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::ComboBox)
+  $cbs=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)
+  foreach($cb in $cbs){
+    $v=''
+    try{$v=$cb.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}catch{}
+    Log "combo: $($cb.Current.Name) = $v"
+  }
+}catch{Log "uia combo error $($_.Exception.Message)"}
 Log 'done'
