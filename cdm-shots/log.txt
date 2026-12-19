@@ -1,25 +1,4 @@
-2026-12-19T18:13:28 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0 admin=True
-2026-12-19T18:13:37 site shot exists=True
-2026-12-19T18:18:42 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
-2026-12-19T18:18:42 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
-2026-12-19T18:18:57 shot cdm-02-app
-2026-12-19T18:18:57 window rect=10,10,910,710
-2026-12-19T18:18:57 cdm dir: CdmResource , License , DiskMark64.exe , DiskMark64.ini , unins000.dat , unins000.exe , unins000.msg
-2026-12-19T18:18:57 cpu0=0.25
-2026-12-19T18:18:58 button hwnd=196752 class=Button ctrlid=1003
-2026-12-19T18:18:58 appactivated
-2026-12-19T18:18:59 uia invoke failed Exception calling "GetCurrentPattern" with "1" argument(s): "Unsupported Pattern."
-2026-12-19T18:19:05 after uia: changed=True cpu=0.25
-2026-12-19T18:19:05 started=True
-2026-12-19T18:19:05 shot cdm-03-running
-2026-12-19T18:20:05 t=60 stable=3 cpu=0.25 d=0 diskspd=0
-2026-12-19T18:20:05 shot cdm-run-60
-2026-12-19T18:21:05 t=120 stable=6 cpu=0.25 d=0 diskspd=0
-2026-12-19T18:21:05 shot cdm-run-120
-2026-12-19T18:22:05 t=180 stable=9 cpu=0.25 d=0 diskspd=0
-2026-12-19T18:22:06 shot cdm-run-180
-2026-12-19T18:23:06 t=240 stable=12 cpu=0.25 d=0 diskspd=0
-2026-12-19T18:23:06 shot cdm-run-240
-2026-12-19T18:23:06 settled after ~240 s
-2026-12-19T18:23:11 shot cdm-04-results
-2026-12-19T18:23:11 done
+2026-12-19T18:31:04 runner=runnervm4wwbs os=Microsoft Windows NT 10.0.20348.0 admin=True
+2026-12-19T18:31:13 site shot exists=True
+2026-12-19T18:37:16 exe candidates: 
+2026-12-19T18:37:16 FATAL CrystalDiskMark exe not found after winget
