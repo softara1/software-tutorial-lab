@@ -3,7 +3,8 @@
 # v1 died on the exe name (DiskMark64.exe). v2/v3 pressed All by coordinate and nothing happened.
 # v4 re-ran elevated. v5 found the All button as a real child Button window and pressed it with
 # window messages (synthetic mouse clicks never reached it). v7 waits on CrystalDiskMark's own
-# DiskSpd child process and keeps a shot every two minutes.
+# DiskSpd child process and keeps a shot every two minutes. v8 presses the button four ways
+# (UIA invoke, BM_CLICK, WM_COMMAND, parent mouse messages) and reads the app's CPU time as proof.
 # window message to the child control, BM_CLICK, and a real mouse click after AppActivate.
 param([string]$WorkDir='')
 if($WorkDir){ Set-Location $WorkDir }
@@ -31,6 +32,7 @@ public class U32{
  [DllImport("user32.dll", CharSet=CharSet.Auto)]public static extern int GetClassName(IntPtr h, StringBuilder sb, int n);
  [DllImport("user32.dll", CharSet=CharSet.Auto)]public static extern int GetWindowText(IntPtr h, StringBuilder sb, int n);
  [DllImport("user32.dll")]public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+ [DllImport("user32.dll")]public static extern int GetDlgCtrlID(IntPtr h);
  public struct RECT{public int Left;public int Top;public int Right;public int Bottom;}
  public struct POINT{public int X;public int Y;}
 }
@@ -103,43 +105,87 @@ Shot 'cdm-02-app'
 # ---- 4. press All ----
 $r=New-Object U32+RECT;[U32]::GetWindowRect($h,[ref]$r)|Out-Null
 Log "window rect=$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"
+$cdmdir=Split-Path $exe.FullName
+Log "cdm dir: $((Get-ChildItem $cdmdir -Name -ErrorAction SilentlyContinue) -join ' , ')"
+function CpuSec($pr){try{$pr.Refresh();return [math]::Round($pr.TotalProcessorTime.TotalSeconds,2)}catch{return -1}}
+$cpu0=CpuSec $p
+Log "cpu0=$cpu0"
 $pre=HashCrop(($r.Left+120),($r.Top+120),560,420)
-$dpt=New-Object U32+POINT; $dpt.X=$r.Left+320; $dpt.Y=$r.Top+78
-$dwin=[U32]::WindowFromPoint($dpt)
-$sb0=New-Object System.Text.StringBuilder 256; [U32]::GetWindowText($dwin,$sb0,256)|Out-Null
-$drive0=$sb0.ToString()
-Log "drive text before press: $drive0"
+$ptb=New-Object U32+POINT; $ptb.X=$r.Left+47; $ptb.Y=$r.Top+78
+$btn=[U32]::WindowFromPoint($ptb)
+$cid=[U32]::GetDlgCtrlID($btn)
+$sbb=New-Object System.Text.StringBuilder 256; [U32]::GetClassName($btn,$sbb,256)|Out-Null
+Log "button hwnd=$btn class=$($sbb.ToString()) ctrlid=$cid"
 $started=$false
 try{Add-Type -AssemblyName Microsoft.VisualBasic;[Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)|Out-Null;Log 'appactivated'}catch{Log "appactivate failed $($_.Exception.Message)"}
 Start-Sleep 1
-foreach($pt in @(@(47,78),@(57,88))){
-  $x=$r.Left+$pt[0]; $y=$r.Top+$pt[1]
-  MsgClick $x $y
-  Start-Sleep 4
-  if((HashCrop ($r.Left+120) ($r.Top+120) 560 420) -ne $pre){$started=$true;Log "grid changed after message press at $x,$y";break}
-  ClickAt $x $y
-  Start-Sleep 5
-  if((HashCrop ($r.Left+120) ($r.Top+120) 560 420) -ne $pre){$started=$true;Log "grid changed after mouse press at $x,$y";break}
+
+# attempt 1: UI Automation invoke on the button handle
+try{
+  $ae=[System.Windows.Automation.AutomationElement]::FromHandle($btn)
+  $iv=$ae.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+  $iv.Invoke(); Log 'uia invoke sent'
+}catch{Log "uia invoke failed $($_.Exception.Message)"}
+Start-Sleep 6
+$cpu=CpuSec $p
+$ch=(HashCrop ($r.Left+120) ($r.Top+120) 560 420)
+Log "after uia: changed=$($ch -ne $pre) cpu=$cpu"
+if(($ch -ne $pre) -or ($cpu -gt $cpu0+0.3)){$started=$true}
+
+# attempt 2: BM_CLICK
+if(-not $started){
+  [U32]::SendMessage($btn,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null; Log 'bm_click sent'
+  Start-Sleep 6
+  $cpu=CpuSec $p
+  $ch=(HashCrop ($r.Left+120) ($r.Top+120) 560 420)
+  Log "after bm_click: changed=$($ch -ne $pre) cpu=$cpu"
+  if(($ch -ne $pre) -or ($cpu -gt $cpu0+0.3)){$started=$true}
+}
+
+# attempt 3: WM_COMMAND to the main window with the button id
+if(-not $started){
+  [U32]::SendMessage($h,0x0111,[IntPtr]$cid,$btn)|Out-Null; Log "wm_command sent id=$cid"
+  Start-Sleep 6
+  $cpu=CpuSec $p
+  $ch=(HashCrop ($r.Left+120) ($r.Top+120) 560 420)
+  Log "after wm_command: changed=$($ch -ne $pre) cpu=$cpu"
+  if(($ch -ne $pre) -or ($cpu -gt $cpu0+0.3)){$started=$true}
+}
+
+# attempt 4: mouse messages to the main window in its client coordinates
+if(-not $started){
+  $cp=New-Object U32+POINT; $cp.X=$r.Left+47; $cp.Y=$r.Top+78
+  [U32]::ScreenToClient($h,[ref]$cp)|Out-Null
+  $lp=[IntPtr](($cp.Y -shl 16) -bor ($cp.X -band 0xFFFF))
+  [U32]::SendMessage($h,0x0200,[IntPtr]0,$lp)|Out-Null
+  [U32]::SendMessage($h,0x0201,[IntPtr]1,$lp)|Out-Null
+  Start-Sleep -Milliseconds 120
+  [U32]::SendMessage($h,0x0202,[IntPtr]0,$lp)|Out-Null
+  Log "parent mouse messages sent at client $($cp.X),$($cp.Y)"
+  Start-Sleep 6
+  $cpu=CpuSec $p
+  $ch=(HashCrop ($r.Left+120) ($r.Top+120) 560 420)
+  Log "after parent mouse: changed=$($ch -ne $pre) cpu=$cpu"
+  if(($ch -ne $pre) -or ($cpu -gt $cpu0+0.3)){$started=$true}
 }
 Log "started=$started"
 Shot 'cdm-03-running'
 
 # ---- 5. wait for the run to finish ----
-# The free-space figure in the drive box drops to its final value the moment the test file is
-# created, so it is not a progress signal (v6 proved that). Watch CrystalDiskMark's own DiskSpd
-# child process instead, take a shot every 2 minutes, and keep the final one.
-$stable=0;$last=$pre;$elapsed=0;$seenSpd=$false
-while($elapsed -lt 1500){
+$stable=0;$last=$pre;$elapsed=0;$cpuLast=(CpuSec $p)
+while($elapsed -lt 1200){
   Start-Sleep 20;$elapsed+=20
   $cur=HashCrop(($r.Left+120),($r.Top+120),560,420)
-  if($cur -ne $last){$started=$true;$stable=0}else{$stable++}
+  if($cur -ne $last){$stable=0}else{$stable++}
   $last=$cur
-  $spd=@(Get-Process -Name 'diskspd*' -ErrorAction SilentlyContinue)
-  if($spd.Count -gt 0){$seenSpd=$true}
-  if(($elapsed % 60) -eq 0){Log "t=$elapsed stable=$stable diskspd=$($spd.Count)"}
-  if(($elapsed % 120) -eq 0){Shot "cdm-run-$elapsed"}
-  if($seenSpd -and $spd.Count -eq 0 -and $stable -ge 6){Log "diskspd gone and grid stable after ~$elapsed s";break}
-  if($elapsed -ge 900 -and $stable -ge 9){Log "grid stable 180 s after ~$elapsed s";break}
+  $cpuNow=CpuSec $p
+  $spd=@(Get-Process -Name 'diskspd*' -ErrorAction SilentlyContinue).Count
+  if(($elapsed % 60) -eq 0){
+    Log "t=$elapsed stable=$stable cpu=$cpuNow d=$([math]::Round($cpuNow-$cpuLast,2)) diskspd=$spd"
+    Shot "cdm-run-$elapsed"
+  }
+  if($elapsed -ge 240 -and $stable -ge 6 -and ($cpuNow-$cpuLast) -lt 0.2 -and $spd -eq 0){Log "settled after ~$elapsed s";break}
+  if($elapsed % 60 -eq 0){$cpuLast=$cpuNow}
 }
 Start-Sleep 5
 Shot 'cdm-04-results'
