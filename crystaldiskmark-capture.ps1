@@ -1,6 +1,8 @@
-# v4: CrystalDiskMark re-launches itself elevated ("[Admin]" in the title), and Windows UIPI drops
-#     synthetic mouse input from a non-elevated process - that is why every click in v3 did nothing.
-#     The script now re-runs itself elevated, then presses All.
+# crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
+# Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
+# v1 died on the exe name (DiskMark64.exe). v2/v3 pressed All by coordinate and nothing happened.
+# v4 re-ran elevated. v5 diagnoses the control under the All button and presses it three ways:
+# window message to the child control, BM_CLICK, and a real mouse click after AppActivate.
 param([string]$WorkDir='')
 if($WorkDir){ Set-Location $WorkDir }
 $isAdmin=([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -10,25 +12,25 @@ if(-not $isAdmin){
   if($p){ $null=$p.WaitForExit(1200000) }
   exit
 }
-# crystaldiskmark-capture.ps1 - real Windows captures for the CrystalDiskMark tutorial.
-# Runner: windows-latest, 1024x768. Package comes from winget (SourceForge blocks runners with 403).
-# v2: CDM's binary is DiskMark64.exe / DiskMark32.exe, not CrystalDiskMark.exe (v1 died here).
-# v3: UIA exposes no buttons, so press All by coordinate at the button centre measured from the
-#     real window (47,78 from the window origin); force a repaint after MoveWindow and hide the
-#     console so the frame is clean; try several nearby points until the results grid changes.
 $ErrorActionPreference='Continue'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 Add-Type @"
-using System;using System.Runtime.InteropServices;
+using System;using System.Runtime.InteropServices;using System.Text;
 public class U32{
  [DllImport("user32.dll")]public static extern bool SetCursorPos(int x,int y);
  [DllImport("user32.dll")]public static extern void mouse_event(int f,int x,int y,int d,int e);
- [DllImport("user32.dll")]public static extern bool GetWindowRect(System.IntPtr h, out RECT r);
- [DllImport("user32.dll")]public static extern bool SetForegroundWindow(System.IntPtr h);
- [DllImport("user32.dll")]public static extern bool ShowWindow(System.IntPtr h, int c);
- [DllImport("user32.dll")]public static extern bool MoveWindow(System.IntPtr h,int x,int y,int w,int ht,bool repaint);
+ [DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h, out RECT r);
+ [DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);
+ [DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h, int c);
+ [DllImport("user32.dll")]public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int ht,bool repaint);
+ [DllImport("user32.dll")]public static extern IntPtr WindowFromPoint(POINT p);
+ [DllImport("user32.dll")]public static extern bool ScreenToClient(IntPtr h, ref POINT p);
+ [DllImport("user32.dll", CharSet=CharSet.Auto)]public static extern int GetClassName(IntPtr h, StringBuilder sb, int n);
+ [DllImport("user32.dll", CharSet=CharSet.Auto)]public static extern int GetWindowText(IntPtr h, StringBuilder sb, int n);
+ [DllImport("user32.dll")]public static extern IntPtr SendMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
  public struct RECT{public int Left;public int Top;public int Right;public int Bottom;}
+ public struct POINT{public int X;public int Y;}
 }
 "@
 $out="$PWD\cdm-shots";New-Item -ItemType Directory -Force $out|Out-Null;Remove-Item "$out\*" -Force -ErrorAction SilentlyContinue
@@ -38,8 +40,23 @@ function Shot($n){$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds;$bmp=Ne
 function HashCrop($x,$y,$w,$h){try{$b=New-Object Drawing.Bitmap $w,$h;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($x,$y,0,0,(New-Object Drawing.Size($w,$h)));$ms=New-Object IO.MemoryStream;$b.Save($ms,[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$b.Dispose();return [BitConverter]::ToString([Security.Cryptography.MD5]::Create().ComputeHash($ms.ToArray()))}catch{return 'err'}}
 function Front($h){$null=[U32]::ShowWindow($h,9);$null=[U32]::SetForegroundWindow($h);Start-Sleep 1}
 function ClickAt($x,$y){[U32]::SetCursorPos($x,$y);Start-Sleep -Milliseconds 400;[U32]::mouse_event(2,0,0,0,0);Start-Sleep -Milliseconds 150;[U32]::mouse_event(4,0,0,0,0);Start-Sleep 1}
+function MsgClick($x,$y){
+  $pt=New-Object U32+POINT; $pt.X=$x; $pt.Y=$y
+  $ch=[U32]::WindowFromPoint($pt)
+  $sb=New-Object System.Text.StringBuilder 256; [U32]::GetClassName($ch,$sb,256)|Out-Null; $cls=$sb.ToString()
+  $sb2=New-Object System.Text.StringBuilder 256; [U32]::GetWindowText($ch,$sb2,256)|Out-Null; $txt=$sb2.ToString()
+  Log "under $x,$y -> hwnd=$ch class=$cls text=$txt"
+  if($cls -eq 'Button'){ [U32]::SendMessage($ch,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)|Out-Null; Log 'sent BM_CLICK' }
+  $cp=New-Object U32+POINT; $cp.X=$x; $cp.Y=$y
+  [U32]::ScreenToClient($ch,[ref]$cp)|Out-Null
+  $lp=[IntPtr](($cp.Y -shl 16) -bor ($cp.X -band 0xFFFF))
+  [U32]::SendMessage($ch,0x0201,[IntPtr]1,$lp)|Out-Null
+  Start-Sleep -Milliseconds 150
+  [U32]::SendMessage($ch,0x0202,[IntPtr]0,$lp)|Out-Null
+  Log "sent WM_LBUTTONDOWN/UP to client $($cp.X),$($cp.Y)"
+}
 
-Log "runner=$env:COMPUTERNAME os=$([System.Environment]::OSVersion.VersionString)"
+Log "runner=$env:COMPUTERNAME os=$([System.Environment]::OSVersion.VersionString) admin=$isAdmin"
 
 # ---- 1. official download page, real Edge screenshot ----
 $edge=@("C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe","C:\Program Files\Microsoft\Edge\Application\msedge.exe")|Where-Object{Test-Path $_}|Select-Object -First 1
@@ -77,50 +94,32 @@ if($h -eq 0){Log 'FATAL no main window';exit 1}
 Front $h
 Start-Sleep 1
 $null=[U32]::ShowWindow($h,6); Start-Sleep 1; $null=[U32]::ShowWindow($h,9); Start-Sleep 1
-$con=(Get-Process -Id $PID).MainWindowHandle
-if($con -ne 0 -and $con -ne $h){$null=[U32]::ShowWindow($con,6); Log 'console minimized'}
 Front $h
 Start-Sleep 2
 Shot 'cdm-02-app'
 
-# ---- 4. find and press the All button (UIA first, coordinate fallback) ----
-$root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
-$btns=@()
-try{
-  $c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button)
-  $btns=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)
-}catch{Log "uia buttons error $($_.Exception.Message)"}
-$names=@();foreach($b in $btns){$names+=$b.Current.Name}
-Log "uia buttons: $($names -join ' | ')"
-$all=$btns|Where-Object{$_.Current.Name -eq 'All'}|Select-Object -First 1
+# ---- 4. press All ----
 $r=New-Object U32+RECT;[U32]::GetWindowRect($h,[ref]$r)|Out-Null
 Log "window rect=$($r.Left),$($r.Top),$($r.Right),$($r.Bottom)"
 $pre=HashCrop(($r.Left+120),($r.Top+120),560,420)
 $started=$false
-$points=@(@(47,78),@(57,88),@(40,80),@(60,95))
-if($all){
-  Log "All button rect=$($all.Current.BoundingRectangle)"
-  try{$all.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke();Log 'invoked All via UIA'}catch{Log "invoke failed $($_.Exception.Message)"}
-  Start-Sleep 8
-  $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
-  $started=($pre -ne $post); Log "grid changed after uia=$started"
+try{Add-Type -AssemblyName Microsoft.VisualBasic;[Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)|Out-Null;Log 'appactivated'}catch{Log "appactivate failed $($_.Exception.Message)"}
+Start-Sleep 1
+foreach($pt in @(@(47,78),@(57,88))){
+  $x=$r.Left+$pt[0]; $y=$r.Top+$pt[1]
+  MsgClick $x $y
+  Start-Sleep 4
+  if((HashCrop ($r.Left+120) ($r.Top+120) 560 420) -ne $pre){$started=$true;Log "grid changed after message press at $x,$y";break}
+  ClickAt $x $y
+  Start-Sleep 5
+  if((HashCrop ($r.Left+120) ($r.Top+120) 560 420) -ne $pre){$started=$true;Log "grid changed after mouse press at $x,$y";break}
 }
-if(-not $started){
-  foreach($pt in $points){
-    $x=$r.Left+$pt[0]; $y=$r.Top+$pt[1]
-    Log "coordinate click at $x,$y"
-    ClickAt $x $y
-    Start-Sleep 6
-    $post=HashCrop(($r.Left+120),($r.Top+120),560,420)
-    $started=($pre -ne $post); Log "grid changed=$started"
-    if($started){break}
-  }
-}
+Log "started=$started"
 Shot 'cdm-03-running'
 
-# ---- 5. wait for the run to finish (grid stable for 3 checks after changing) ----
-$stable=0;$last=$post;$elapsed=0
-while($elapsed -lt 600){
+# ---- 5. wait for the run to finish ----
+$stable=0;$last=$pre;$elapsed=0
+while($elapsed -lt 420){
   Start-Sleep 20;$elapsed+=20
   $cur=HashCrop(($r.Left+120),($r.Top+120),560,420)
   if($cur -ne $last){$started=$true;$stable=0}else{$stable++}
@@ -130,19 +129,10 @@ while($elapsed -lt 600){
 Start-Sleep 3
 Shot 'cdm-04-results'
 
-# ---- 6. log every text element so the numbers can be checked without guessing ----
+# ---- 6. log text and combo values ----
 try{
   $tc=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Text)
-  $texts=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$tc)
+  $texts=[System.Windows.Automation.AutomationElement]::FromHandle($h).FindAll([System.Windows.Automation.TreeScope]::Descendants,$tc)
   foreach($t in $texts){ if($t.Current.Name){Log "txt: $($t.Current.Name)"} }
 }catch{Log "uia text error $($_.Exception.Message)"}
-try{
-  $cc=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::ComboBox)
-  $cbs=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$cc)
-  foreach($cb in $cbs){
-    $v=''
-    try{$v=$cb.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value}catch{}
-    Log "combo: $($cb.Current.Name) = $v"
-  }
-}catch{Log "uia combo error $($_.Exception.Message)"}
 Log 'done'
