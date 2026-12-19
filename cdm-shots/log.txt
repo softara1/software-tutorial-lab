@@ -1,18 +1,18 @@
-2026-12-19T16:26:46 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0
-2026-12-19T16:26:55 site shot exists=True
-2026-12-19T16:30:21 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
-2026-12-19T16:30:21 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
-2026-12-19T16:30:37 shot cdm-02-app
-2026-12-19T16:30:37 uia buttons: 
-2026-12-19T16:30:37 window rect=10,10,910,710
-2026-12-19T16:30:37 coordinate click at 57,88
-2026-12-19T16:30:45 grid changed=False
-2026-12-19T16:30:45 coordinate click at 67,98
-2026-12-19T16:30:53 grid changed=False
-2026-12-19T16:30:53 coordinate click at 50,90
-2026-12-19T16:31:00 grid changed=False
-2026-12-19T16:31:00 coordinate click at 70,105
-2026-12-19T16:31:08 grid changed=False
-2026-12-19T16:31:08 shot cdm-03-running
-2026-12-19T16:41:11 shot cdm-04-results
-2026-12-19T16:41:11 done
+2026-12-19T16:45:21 runner=runnervm8z2it os=Microsoft Windows NT 10.0.26100.0
+2026-12-19T16:45:30 site shot exists=True
+2026-12-19T16:51:09 exe candidates: C:\Program Files\CrystalDiskMark9\DiskMark64.exe
+2026-12-19T16:51:09 exe=C:\Program Files\CrystalDiskMark9\DiskMark64.exe ver=9.0.3.0
+2026-12-19T16:51:26 shot cdm-02-app
+2026-12-19T16:51:27 uia buttons: 
+2026-12-19T16:51:27 window rect=10,10,910,710
+2026-12-19T16:51:27 coordinate click at 57,88
+2026-12-19T16:51:34 grid changed=False
+2026-12-19T16:51:34 coordinate click at 67,98
+2026-12-19T16:51:42 grid changed=False
+2026-12-19T16:51:42 coordinate click at 50,90
+2026-12-19T16:51:50 grid changed=False
+2026-12-19T16:51:50 coordinate click at 70,105
+2026-12-19T16:51:57 grid changed=False
+2026-12-19T16:51:57 shot cdm-03-running
+2026-12-19T17:02:00 shot cdm-04-results
+2026-12-19T17:02:00 done
