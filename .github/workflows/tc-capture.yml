@@ -63,7 +63,7 @@ jobs:
           [U]::ShowWindow($h,9)|Out-Null;[U]::SetForegroundWindow($h)|Out-Null
           Start-Sleep 3
           ShotWin $h 'tc-02-app-empty'
-          function Names($el,$ct){try{$c=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$ct);@($el.FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)|ForEach-Object{$_.Current.Name})}catch{@()}}
+          function Names($el,$ct){try{$c=New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,$ct);@($el.FindAll([System.Windows.Automation.TreeScope]::Descendants,$c)|ForEach-Object{$_.Current.Name})}catch{@()}}
           $root=[System.Windows.Automation.AutomationElement]::FromHandle($h)
           $btns=@(Names $root ([System.Windows.Automation.ControlType]::Button)|Where-Object{$_})
           Log ("buttons="+($btns -join '|'))
@@ -71,11 +71,11 @@ jobs:
           [U]::SetForegroundWindow($h)|Out-Null;Start-Sleep 1
           [System.Windows.Forms.SendKeys]::SendWait('^v');Start-Sleep 3
           ShotWin $h 'tc-03-source'
-          $ec=New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
+          $ec=New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit)
           $eds=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$ec)
           if($eds.Count -gt 0){try{$eds[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($dst);Log 'target_set=1'}catch{Log 'target_set=0'}}else{Log 'target_set=0'}
           $cb=$null
-          foreach($b in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,(New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button))){if($b.Current.Name -match '^Copy'){$cb=$b;break}}
+          foreach($b in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants,(New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button))){if($b.Current.Name -match '^Copy'){$cb=$b;break}}
           if($cb){try{$cb.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke();Log 'copy_invoked=1'}catch{Log 'copy_invoked=0'}}else{Log 'copy_invoked=0'}
           $mid=$false;$done=0;$t=0
           while($t -lt 300){
@@ -89,8 +89,8 @@ jobs:
           Start-Sleep 3
           ShotWin ([U]::GetForegroundWindow()) 'tc-05-copy-done'
           $ver=$null
-          foreach($w in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,(New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Window)))){
-           foreach($b in $w.FindAll([System.Windows.Automation.TreeScope]::Descendants,(New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button))){if($b.Current.Name -match 'Verify'){$ver=$b;break}}
+          foreach($w in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,(New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Window)))){
+           foreach($b in $w.FindAll([System.Windows.Automation.TreeScope]::Descendants,(New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Button))){if($b.Current.Name -match 'Verify'){$ver=$b;break}}
            if($ver){break}
           }
           if($ver){try{$ver.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke();Log 'verify_invoked=1'}catch{Log 'verify_invoked=0'}}else{Log 'verify_invoked=0'}
@@ -99,7 +99,7 @@ jobs:
           $hint='none';$t=0
           while($t -lt 90){
            Start-Sleep 3;$t+=3
-           foreach($w in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,(New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Window)))){
+           foreach($w in [System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,(New-Object System.Windows.Automation.PropertyCondition -ArgumentList @([System.Windows.Automation.AutomationElement]::ControlTypeProperty,[System.Windows.Automation.ControlType]::Window)))){
             foreach($s in (Names $w ([System.Windows.Automation.ControlType]::Text))){
              if($s -match 'mismatch|failed'){$hint='error'}elseif($s -match 'verified|verification complete'){$hint='verified'}
             }
