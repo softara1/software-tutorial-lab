@@ -1,0 +1,70 @@
+name: cdi-probe2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cdi-probe2.yml'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read NVMe health log page, numbers only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Continue'
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class Nv{
+           [DllImport("kernel32.dll",SetLastError=true,CharSet=CharSet.Auto)]
+           static extern IntPtr CreateFile(string n,uint a,uint s,IntPtr sec,uint c,uint f,IntPtr t);
+           [DllImport("kernel32.dll",SetLastError=true)]
+           static extern bool DeviceIoControl(IntPtr h,uint code,byte[] i,uint il,byte[] o,uint ol,out uint br,IntPtr ov);
+           [DllImport("kernel32.dll")]static extern bool CloseHandle(IntPtr h);
+           public static string Probe(int drv){
+            IntPtr h=CreateFile("\\\\.\\PhysicalDrive"+drv,0,3,IntPtr.Zero,3,0,IntPtr.Zero);
+            if(h==new IntPtr(-1))return "open_fail:"+Marshal.GetLastWin32Error();
+            byte[] i=new byte[48];
+            BitConverter.GetBytes(49u).CopyTo(i,0);
+            BitConverter.GetBytes(0u).CopyTo(i,4);
+            int p=8;
+            BitConverter.GetBytes(3u).CopyTo(i,p);
+            BitConverter.GetBytes(2u).CopyTo(i,p+4);
+            BitConverter.GetBytes(2u).CopyTo(i,p+8);
+            BitConverter.GetBytes(0u).CopyTo(i,p+12);
+            BitConverter.GetBytes(40u).CopyTo(i,p+16);
+            BitConverter.GetBytes(512u).CopyTo(i,p+20);
+            byte[] o=new byte[560]; uint br;
+            bool ok=DeviceIoControl(h,0x002D1400,i,(uint)i.Length,o,(uint)o.Length,out br,IntPtr.Zero);
+            int e=Marshal.GetLastWin32Error(); CloseHandle(h);
+            if(!ok)return "ioctl_fail:"+e;
+            int d=48;
+            int tempK=o[d+1]|(o[d+2]<<8);
+            int spare=o[d+3];
+            int used=o[d+5];
+            long poh=0; for(int k=7;k>=0;k--){poh=(poh<<8)|o[d+128+k];}
+            long cyc=0; for(int k=7;k>=0;k--){cyc=(cyc<<8)|o[d+112+k];}
+            long dw=0; for(int k=5;k>=0;k--){dw=(dw<<8)|o[d+48+k];}
+            return "ok:ret="+br+",tempK="+tempK+",spare="+spare+",usedPct="+used+",poh="+poh+",cycles="+cyc+",writtenUnits="+dw;
+           }
+          }
+          "@
+          $r=[ordered]@{}
+          $r.nvme=@(0..1 | ForEach-Object{ [Nv]::Probe($_) })
+          $d=@(Get-PhysicalDisk -ErrorAction SilentlyContinue)
+          $r.model=(@($d | ForEach-Object{ $_.FriendlyName -replace '[^A-Za-z ]','' } | Select-Object -Unique) -join ',')
+          $r | ConvertTo-Json | Set-Content smart-probe2.json
+          Get-Content smart-probe2.json
+      - name: Store result
+        if: always()
+        shell: bash
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add smart-probe2.json
+          git commit -m 'nvme probe result' || true
+          git push origin HEAD:main || true
