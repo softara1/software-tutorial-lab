@@ -1,0 +1,7 @@
+{
+  "nvme": [
+    "ioctl_fail:1",
+    "ioctl_fail:1"
+  ],
+  "model": "Msft Virtual Disk"
+}
